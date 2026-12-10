@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8e0716">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Билетен радар">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Армейски билетен радар</title>
+<meta name="claude:search" content="Неофициален фенски радар за билетите за футболния мач ЦСКА София – Тюн в Лигата на конференциите. Показва дали билетите са в продажба, обратно броене, прогноза колко билета са продадени и кога ще свършат, цени по сектори, отчети и новини, с бутон за известия при реална промяна в статуса, тестово известие и добавяне на телефона. Червен дизайн със стъклени панели, леки анимации и развети български трикольори.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: matchday fan radar, loud but polished
+   IDEA a glowing stadium ticket under floodlights, seen through frosted glass
+   PICTURE the glass ticket with live status, countdown and a sell-out meter; waving tricolours above
+   COLOUR deep club red fields, white glass, Bulgarian green as "open/live" accent
+   TYPE Sofia Sans Condensed 900 display + Sofia Sans text
+   LAYOUT laptop: flags, title + subscribe, ticket full width, then forecast/reports and prices/timeline in two columns; phone stacks */
+:root{color-scheme:light dark;--red:#c8102e;--g:#00a676;--ink:light-dark(#1d0b0d,#fbefef);--mut:light-dark(#6e5456,#d4b8ba);--bg:light-dark(#fff5f5,#120405);--glass:light-dark(rgba(255,255,255,.62),rgba(40,10,14,.55));--edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));--line:light-dark(rgba(120,20,30,.14),rgba(255,255,255,.12))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,.cond{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.hero{position:relative;overflow:hidden;color:#fff;background:#8e0716}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:520px;height:520px;background:#ff2a45;left:-120px;top:-160px}
+.b2{width:460px;height:460px;background:#5c0010;right:-80px;top:120px;animation-delay:-6s}
+.b3{width:380px;height:380px;background:#e0142f;left:40%;bottom:-200px;animation-delay:-12s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
+.flags{display:block;width:100%;height:clamp(78px,10vw,112px);margin:-6px 0 12px}
+.flag{transform-box:fill-box;transform-origin:left center;animation:wave 3.2s ease-in-out infinite}
+@keyframes wave{50%{transform:skewY(-3deg) scaleX(.96)}}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 24px;align-items:flex-end;margin-bottom:clamp(18px,3vw,32px)}
+.top h1{font-size:clamp(36px,6vw,64px);font-weight:900;text-wrap:balance}
+.top p{margin:6px 0 0;font-size:17px;opacity:.92;max-width:60ch}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font-size:14px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 12px;white-space:nowrap;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sub{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.2);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);color:#fff;font:700 17px "Sofia Sans",sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 24px rgba(60,0,8,.35);transition:transform .2s,background .2s}
+.sub:hover{transform:translateY(-2px);background:rgba(255,255,255,.3)}
+.sub:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sub.on{background:#fff;color:#8e0716}
+.sub svg{width:20px;height:20px}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 var(--edge),0 20px 50px rgba(90,0,15,.18);border-radius:22px}
+.ticket{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);color:var(--ink);overflow:hidden;background:light-dark(rgba(255,255,255,.78),rgba(30,8,11,.62))}
+.main{padding:clamp(20px,3vw,36px);border-right:2px dashed var(--line)}
+.stub{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.match{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(24px,3vw,32px)}
+.match .vs{color:var(--red)}
+.meta{color:var(--mut);font-size:15px}
+.status{display:inline-flex;align-items:center;gap:10px;margin:18px 0 8px;padding:8px 16px;border-radius:99px;font-weight:700;font-size:17px;background:rgba(200,16,46,.12);color:light-dark(#8e0716,#ff9aa8)}
+.status i{width:11px;height:11px;border-radius:50%;background:currentColor;flex:none;animation:pulse 1.6s infinite}
+.status.open{background:rgba(0,166,118,.15);color:light-dark(#00704f,#5fe0b5)}
+.status.subs{background:rgba(255,170,0,.18);color:light-dark(#7a4b00,#ffcf70)}
+.status.out{background:#1d0b0d;color:#fff}
+@keyframes pulse{50%{opacity:.25}}
+.cdl{font-size:15px;color:var(--mut);margin-top:12px}
+.cd{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cd div{background:linear-gradient(160deg,#2a0d10,#120405);color:#fff;border-radius:14px;padding:8px 12px;text-align:center;min-width:74px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.cd b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:clamp(30px,4.4vw,48px);line-height:1;font-variant-numeric:tabular-nums}
+.cd b.tick{animation:tick .35s ease-out}
+@keyframes tick{from{transform:translateY(-6px);opacity:.3}}
+.cd span{font-size:13px;opacity:.8}
+.buy{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 16px;min-height:56px;border-radius:14px;background:linear-gradient(180deg,#e01a3a,#a50a20);color:#fff;text-decoration:none;font:800 19px "Sofia Sans Condensed",sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px rgba(200,16,46,.35);transition:transform .2s}
+.buy:hover{transform:translateY(-2px)}.buy:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:700;text-align:right}
+.small{font-size:13px;color:var(--mut)}
+.meter{margin-top:18px}
+.meter .bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+.meter .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,#00a676,#ffd23f 60%,#e01a3a);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.meter .rng{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.45);border-left:2px solid #fff;border-right:2px solid #fff}
+.meter .lab{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut);margin-top:6px;flex-wrap:wrap}
+.meter .lab b{color:var(--ink);font-size:16px}
+main .band:nth-child(even){background:light-dark(#fde9ea,#1b0608)}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:900;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.card{padding:clamp(18px,2.4vw,28px)}
+.fc{font-size:17px;margin:0 0 14px}
+.big{font-family:"Sofia Sans Condensed",sans-serif;font-weight:900;font-size:clamp(44px,7vw,76px);line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-height:520px;overflow:auto}
+.feed li{padding:12px 14px;border-radius:14px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05));border:1px solid var(--line)}
+.feed li.new{animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.96);background:rgba(0,166,118,.25)}}
+.feed b{display:block}
+.feed p{margin:2px 0 0}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:var(--line)}
+.tl li{position:relative;padding:0 0 20px 40px}
+.tl li:before{content:"";position:absolute;left:2px;top:4px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.tl li.done:before{background:var(--red);border-color:var(--red)}
+.tl li.now:before{background:var(--g);border-color:var(--g);box-shadow:0 0 0 6px rgba(0,166,118,.25)}
+.tl time{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:23px;white-space:nowrap;display:block;line-height:1.1}
+.tl p{margin:2px 0 0;color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.p{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.news{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.news small{color:var(--mut);display:block;font-size:13px}
+.news a{font-weight:700;text-decoration:none}.news a:hover{text-decoration:underline}
+.rules{margin:0;padding-left:20px}.rules li{margin-bottom:8px}
+.tri{height:8px;background:linear-gradient(#fff 0 33.3%,var(--g) 0 66.6%,var(--red) 0)}
+footer{background:#1d0b0d;color:#f2dede;font-size:14px}
+footer p{margin:0 0 6px}
+.sheet{position:fixed;inset:0;z-index:10;display:grid;place-items:end center;background:rgba(20,2,4,.45);padding:16px}
+.sheet[hidden]{display:none}
+.sheetin{width:min(560px,100%);max-height:90vh;overflow:auto;color:var(--ink);animation:up .45s cubic-bezier(.2,.8,.2,1)}
+.nsteps{margin:0 0 12px;padding-left:22px;display:grid;gap:14px}
+.lnks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:light-dark(#fff,rgba(255,255,255,.08));color:var(--ink);text-decoration:none;font:600 15px "Sofia Sans",sans-serif;cursor:pointer}
+.pill:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.topic{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.topic code{font-size:15px;padding:10px 12px;border-radius:10px;background:light-dark(#f6e3e5,rgba(255,255,255,.08));overflow-wrap:anywhere}
+.sw2{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+.sw2 input{width:22px;height:22px;accent-color:#c8102e}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.steps ol{margin:6px 0 0;padding-left:20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);width:min(460px,calc(100% - 32px));padding:14px 18px;z-index:9;transition:transform .5s cubic-bezier(.2,.9,.2,1);color:var(--ink)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast b{display:block}
+.up{opacity:0;transform:translateY(22px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* HOLOGLASS */
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.glass{position:relative;isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),#ff2a45,#ffffff,#00c48c,#7df9ff,#ff9de2,#ffd23f,#ff2a45);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 9s linear infinite;pointer-events:none;opacity:.75;z-index:2}
+.holo-sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:1;mix-blend-mode:soft-light;background:radial-gradient(420px circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.55),transparent 60%),linear-gradient(115deg,transparent 25%,rgba(255,255,255,.35) 42%,rgba(125,249,255,.28) 48%,rgba(255,157,226,.28) 54%,rgba(255,210,63,.18) 58%,transparent 72%);background-size:100% 100%,260% 100%;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%{background-position:0 0,120% 0}100%{background-position:0 0,-120% 0}}
+.tilt{perspective:1400px}
+.tilt>.ticket{transition:transform .25s ease-out;transform-style:preserve-3d}
+.tilt.on>.ticket{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.ticket .main,.ticket .stub{position:relative;z-index:3}
+.hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from var(--a),rgba(255,255,255,0),rgba(255,255,255,.12),rgba(0,196,140,.14),rgba(125,249,255,.10),rgba(255,157,226,.12),rgba(255,255,255,0));animation:spin 40s linear infinite;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px);mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.b4{width:300px;height:300px;background:#00c48c;right:22%;top:-140px;opacity:.35;animation-delay:-9s}
+.b5{width:260px;height:260px;background:#fff;left:12%;bottom:-160px;opacity:.22;animation-delay:-3s}
+.hero .wrap{z-index:1}
+.top h1{background:linear-gradient(100deg,#fff 0%,#fff 35%,#ffd3da 45%,#c8fff0 52%,#fff 62%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen2 6s ease-in-out infinite;filter:drop-shadow(0 4px 18px rgba(60,0,8,.45))}
+@keyframes sheen2{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.livechip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;border-radius:99px;padding:6px 12px;background:rgba(0,196,140,.22);border:1px solid rgba(160,255,220,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
+.livechip i{width:9px;height:9px;border-radius:50%;background:#5fffc4;box-shadow:0 0 0 0 rgba(95,255,196,.7);animation:ring 1.8s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 9px rgba(95,255,196,0)}100%{box-shadow:0 0 0 0 rgba(95,255,196,0)}}
+.cd div{position:relative;overflow:hidden}
+.cd div::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#ff2a45,#fff,#00c48c,#7df9ff,#ff9de2)}
+.sub{position:relative;overflow:hidden}
+.sub::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:swipe 4.5s ease-in-out infinite}
+@keyframes swipe{60%,100%{transform:translateX(120%)}}
+.meter .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:run 2.4s linear infinite}
+@keyframes run{from{background-position:-40% 0}to{background-position:140% 0}}
+@media(prefers-reduced-motion:reduce){.glass::before,.holo-sheen,.hero::before,.top h1,.sub::after,.meter .fill::after,.livechip i{animation:none!important}.tilt.on>.ticket{transform:none}}
+@media(prefers-reduced-motion:reduce){.up,.blob,.flag,.status i,.cd b.tick,.feed li.new{animation:none!important;opacity:1;transform:none}.meter .fill{transition:none}}
+@media(max-width:820px){.ticket{grid-template-columns:minmax(0,1fr)}.main{border-right:0;border-bottom:2px dashed var(--line)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){th,td{padding:9px 4px;font-size:14px}.cd div{min-width:62px;padding:6px 8px}.sub{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div>
+  <div class="wrap">
+    <svg class="flags up" id="flags" aria-hidden="true"></svg>
+    <div class="top up" style="animation-delay:.1s">
+      <div>
+        <h1>Армейски билетен радар</h1>
+        <p>Билетите за ЦСКА – Тюн на живо: статус от реални проверки на tickets.cska.bg, прогноза за продажбите и отчети на всеки 30 минути. Фенски проект, не е официален сайт на клуба.</p>
+      </div>
+      <div class="acts">
+        <span class="livechip" id="livechip"><i></i><span id="livet">На живо</span></span>
+        <span class="chip" id="clock">София, --:--</span>
+        <button class="sub" id="inst" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span id="instt">Инсталирай като приложение</span></button>
+        <button class="sub" id="phone" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Добави на телефона</span></button>
+        <button class="sub" id="sub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="subt">Абонирай се за известия</span></button>
+      </div>
+    </div>
+    <div class="tilt up" id="tilt" style="animation-delay:.2s"><article class="ticket glass"><div class="holo-sheen" id="sheen"></div>
+      <div class="main">
+        <div class="match"><span>ЦСКА София</span><span class="vs">срещу</span><span>Тюн</span></div>
+        <div class="meta">Лига на конференциите · чет., 17 декември, 22:00 · ст. „Българска армия“</div>
+        <div class="status" id="status"><i></i><span id="stxt">Проверявам…</span></div>
+        <div id="sdesc"></div>
+        <div class="cdl" id="cdl">До свободната продажба</div>
+        <div class="cd" id="cd"></div>
+        <div class="meter">
+          <div class="bar"><div class="rng" id="rng"></div><div class="fill" id="fill"></div></div>
+          <div class="lab"><span>Продадени (прогноза): <b id="estTxt">–</b></span><span>Капацитет за УЕФА: <b>16 819</b></span></div>
+        </div>
+      </div>
+      <aside class="stub">
+        <a class="buy" href="https://tickets.cska.bg/bg/">Към tickets.cska.bg</a>
+        <dl class="kv">
+          <dt>Статус в системата</dt><dd id="kStatus">–</dd>
+          <dt>Само за абонати</dt><dd id="kSubs">–</dd>
+          <dt>Запълване (от сайта)</dt><dd id="kOcc">–</dd>
+          <dt>Обявени продадени</dt><dd id="kSold">–</dd>
+        </dl>
+        <div class="small" id="kUpd">Сайтът на ЦСКА се проверява на всеки 20 секунди.</div>
+        <div class="small">Купува се и през приложението MyCSKA. Нужна е активна фен карта.</div>
+        
+      </aside>
+    </article></div>
+  </div>
+</header>
+<div class="tri"></div>
+
+<main>
+<section class="band">
+  <div class="wrap grid2">
+    <div class="glass card up" style="animation-delay:.3s">
+      <h2>Прогноза</h2>
+      <div class="big" id="bigEst">–</div>
+      <p class="small" style="margin:4px 0 14px" id="bigSub">продадени билети по оценка</p>
+      <p class="fc" id="fc">–</p>
+      <p class="small">Оценката се прави от обявени бройки, данните на сайта и темпото при предишните мачове на новия стадион. Не е официална цифра.</p>
+    </div>
+    <div class="glass card up" style="animation-delay:.4s">
+      <h2>Отчети</h2>
+      <ul class="feed" id="feed"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid2">
+    <div class="up" style="animation-delay:.5s">
+      <h2>Как върви продажбата</h2>
+      <ol class="tl" id="tl"></ol>
+    </div>
+    <div class="glass card up" style="animation-delay:.55s">
+      <h2>Цени по сектори</h2>
+      <table>
+        <thead><tr><th>Сектор</th><th>Вход / ниво</th><th style="text-align:right">Цена</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sw" style="background:#00a676"></span>Г</td><td>Най-евтиният</td><td class="p">14 €</td></tr>
+          <tr><td><span class="sw" style="background:#c8102e"></span>Б</td><td>Домакинска част</td><td class="p">18 €</td></tr>
+          <tr><td><span class="sw" style="background:#e0606f"></span>В</td><td>Централна трибуна</td><td class="p">24 €</td></tr>
+          <tr><td><span class="sw" style="background:#7a0a17"></span>А</td><td>Bronze, вход A5</td><td class="p">36 €</td></tr>
+          <tr><td><span class="sw" style="background:#7a0a17"></span>А</td><td>Bronze с кетъринг, A1</td><td class="p">60 €</td></tr>
+          <tr><td><span class="sw" style="background:#1d0b0d"></span>А</td><td>Silver</td><td class="p">150 €</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin:10px 0 0">Инвалидни места: блокове B11 и G17, с право на придружител.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid2">
+    <div class="up" style="animation-delay:.6s">
+      <h2>Последни новини</h2>
+      <ul class="news" id="news"></ul>
+    </div>
+    <div class="up" style="animation-delay:.65s">
+      <h2>Важно преди покупка</h2>
+      <ol class="rules">
+        <li>Всеки на стадиона, включително децата, трябва да има фен регистрация и собствен билет.</li>
+        <li>Билет се прехвърля само на човек с активна фен карта и само веднъж.</li>
+        <li>Билет, купен от абонат за сезон 2025/26, не може да се прехвърля.</li>
+        <li>Билет на пълнолетен не се прехвърля на непълнолетен и обратното.</li>
+        <li>Придружителите на деца под 18 г. носят попълнена декларация.</li>
+        <li>Входовете отварят в 20:00 ч. в деня на мача.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+<div class="tri"></div>
+<footer class="band">
+  <div class="wrap">
+    <p>Неофициална фенска страница. Не е свързана с ПФК ЦСКА София. Купувай само от tickets.cska.bg или MyCSKA.</p>
+    <p>Източници: публичните данни на tickets.cska.bg, новините на cska.bg и спортните медии.</p>
+  </div>
+</footer>
+<div class="sheet" id="sheet" hidden><div class="glass card sheetin" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <h2 id="shT" style="font-size:30px">Радарът на телефона</h2>
+  <p style="margin:0 0 12px">Така ще имаш иконка на началния екран и ще го отваряш като приложение. Не ти трябва профил.</p>
+  <div class="steps"><div><b>iPhone (Safari)</b><ol><li>Отвори линка в Safari.</li><li>Натисни бутона „Сподели“ (квадратче със стрелка нагоре).</li><li>Избери „Добави към началния екран“ и после „Добави“.</li></ol></div>
+  <div><b>Android (Chrome)</b><ol><li>Отвори линка в Chrome.</li><li>Натисни трите точки горе вдясно.</li><li>Избери „Добавяне към началния екран“ или „Инсталиране“.</li></ol></div></div>
+  <button class="buy" id="shClose" type="button" style="width:100%;border:0;cursor:pointer;margin-top:14px">Разбрах</button>
+</div></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"><b id="toastT"></b><span id="toastB"></span></div>
+
+<!--RADAR-DATA-->
+<script type="application/json" id="radar-data">{"status": 3, "onlyLastSeason": true, "occupancy": 0, "sold": "Няма публикувана бройка", "estSold": 800, "estLow": 480, "estHigh": 1160, "updated": "2026-12-10T11:20:17+02:00", "forecast": "Оценка към 11:20: ≈ 800 продадени от абонатите. В 16:30 продажбата се отваря за всички с фен карта и темпото рязко се ускорява: първият ден вероятно завършва с 8–11 хил., а стадионът се пълни преди 17 декември.", "news": [{"d": "10.12", "s": "gol.bg", "t": "ЦСКА пуска днес билетите за Тюн", "u": "https://www.gol.bg/a/113-cska/464858-tsska-puska-dnes-biletite-za-tyun"}, {"d": "10.12", "s": "football24.bg", "t": "ЦСКА пуска билетите за Тюн на 10 декември, цените започват от 14 евро", "u": "https://football24.bg/novina/tsska-puska-biletite-za-tyun-na-10-dekemvri-tsenite-zapochvat-ot-14-evro-1000002491/"}, {"d": "09.12 · 21:05", "s": "cska.bg", "t": "Сборен пункт за феновете на ЦСКА преди мача с КуПС", "u": "https://cska.bg/news/posts/2026120919055342053"}, {"d": "09.12 · 20:15", "s": "cska.bg", "t": "Билетите за мача срещу Тюн ще са в продажба от 10 декември", "u": "https://cska.bg/news/posts/2026120918105899638"}, {"d": "02.12", "s": "football24.bg", "t": "За мача със Септември: близо 7000 продадени още в първия ден", "u": "https://football24.bg/novina/tsska-septemvri-blizo-7000-prodadeni-bileta-oshte-v-parviya-den-1000001620/"}], "reports": [{"at": "2026-12-10T11:20:17+02:00", "title": "≈ 800 продадени (оценка)", "body": "Реална проверка в 11:20: tickets.cska.bg — в продажба само за абонати. Без промяна от предишната проверка."}, {"at": "2026-12-10T11:16:54+02:00", "title": "Радарът е обновен", "body": "Нов hologlass дизайн. Статусът се обновява с реални проверки на всеки 20 минути, а от 16:20 до 16:50 на всеки 3 минути. Отчетите идват на всеки 30 минути."}, {"at": "2026-12-10T10:34:00+02:00", "title": "≈ 800 продадени (оценка)", "body": "В 10:29 tickets.cska.bg пусна билетите за абонатите от 2025/26. Бройка още не е обявена; свободната продажба за всички с фен карта е в 16:30."}, {"at": "2026-12-10T08:40:00+02:00", "title": "Проверка преди старта", "body": "Статус в tickets.cska.bg: Очаквайте скоро. В 10:30 купуват абонатите, от 16:30 всички с фен карта."}, {"at": "2026-12-09T21:24:00+02:00", "title": "Радарът е активен", "body": "Статус в tickets.cska.bg: Очаквайте скоро. 10:30 купуват абонатите, от 16:30 всички с фен карта."}], "checked": "2026-12-10T11:20:13+02:00", "checks": 17}</script>
+<!--/RADAR-DATA-->
+<script>
+{
+const T = s => new Date(s);
+const SUBS = T("2026-12-10T10:30:00+02:00"), FREE = T("2026-12-10T16:30:00+02:00"), KICK = T("2026-12-17T22:00:00+02:00"), CAP = 16819;
+let seed = {status:7, onlyLastSeason:true, occupancy:0, sold:"", estSold:0, estLow:0, estHigh:0, forecast:"", updated:"", news:[], reports:[]};
+try { seed = Object.assign(seed, JSON.parse(document.getElementById("radar-data").textContent)); } catch(e) {}
+const END = new Date(KICK.getTime() + 2*3600e3);
+let live = seed, firstLoad = true, seen = new Set();
+const $ = id => document.getElementById(id);
+const nf = n => Number(n||0).toLocaleString("bg-BG");
+const fmtT = d => d.toLocaleTimeString("bg-BG",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Sofia"});
+const fmtD = d => d.toLocaleString("bg-BG",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Sofia"});
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+
+function phase(now){
+  if (now >= END) return "played";
+  if (now >= KICK) return "live";
+  if (live.status === 3) return live.onlyLastSeason === false ? "open" : "subs";
+  if (live.status && live.status !== 7) return "out";
+  return "soon";
+}
+const P = {
+  soon:{c:"",t:"Очаквайте скоро",d:"Според последната проверка на tickets.cska.bg билетите още не са пуснати. Обявено: абонати от 10:30, всички с фен карта от 16:30.",to:FREE,l:"До обявения час за свободна продажба"},
+  subs:{c:"subs",t:"Само за абонати",d:"Според последната проверка на tickets.cska.bg купуват само абонатите от 2025/26. Свободната продажба е обявена за 16:30.",to:FREE,l:"До обявения час за свободна продажба"},
+  open:{c:"open",t:"В свободна продажба",d:"Потвърдено от tickets.cska.bg: всеки с активна фен карта може да купи. Влизай!",to:KICK,l:"До началото на мача"},
+  out:{c:"out",t:"Изчерпани или спрени",d:"Системата вече не показва билета като наличен. Следи за освободени места.",to:KICK,l:"До началото на мача"},
+  live:{c:"open",t:"Мачът се играе",d:"ЦСКА – Тюн тече в момента на „Българска армия“.",to:null,l:""},
+  played:{c:"out",t:"Мачът е изигран",d:"Благодарим, армейци!",to:null,l:""}
+};
+const stName = s => ({3:"Купи (в продажба)",7:"Очаквайте скоро"})[s] || ("Код " + s);
+let prev = [];
+const FAST_A = T("2026-12-10T16:20:00+02:00"), FAST_B = T("2026-12-10T16:50:00+02:00");
+const inFast = d => d >= FAST_A && d <= FAST_B;
+function render(){
+  const now = new Date(), p = P[phase(now)];
+  const chk = live.checked || live.updated;
+  if (chk) { const m = Math.max(0, Math.round((now - new Date(chk))/60000)); $("livet").textContent = now >= END ? "Наблюдението приключи" : (m < 1 ? "На живо · проверено току-що" : "На живо · проверено преди " + m + " мин"); }
+  $("status").className = "status " + p.c;
+  $("stxt").textContent = p.t; $("sdesc").textContent = p.d; $("cdl").textContent = p.l;
+  $("clock").textContent = "София, " + fmtT(now);
+  const cd = $("cd");
+  if (!p.to){ cd.innerHTML = ""; prev = []; return; }
+  const s = Math.floor(Math.max(0, p.to - now)/1000);
+  const parts = [[Math.floor(s/86400),"дни"],[Math.floor(s%86400/3600),"часа"],[Math.floor(s%3600/60),"мин"],[s%60,"сек"]].filter((x,i)=> i>0 || x[0]>0);
+  if (cd.children.length !== parts.length) { cd.innerHTML = parts.map(x=>`<div><b></b><span>${x[1]}</span></div>`).join(""); prev = []; }
+  parts.forEach((x,i)=>{ const b = cd.children[i].firstChild, v = String(x[0]).padStart(2,"0"); if (prev[i] !== v){ b.textContent = v; b.classList.remove("tick"); void b.offsetWidth; b.classList.add("tick"); } prev[i] = v; });
+}
+function timeline(){
+  const now = new Date();
+  const steps = [
+    {at:T("2026-12-09T20:15:00+02:00"), t:"09.12 · 20:15", d:"Клубът обявява продажбата и цените"},
+    {at:SUBS, t:"10.12 · 10:30", d:"Старт за абонатите от сезон 2025/26"},
+    {at:FREE, t:"10.12 · 16:30", d:"Свободна продажба за всички с фен карта"},
+    {at:T("2026-12-17T20:00:00+02:00"), t:"17.12 · 20:00", d:"Отварят входовете на стадиона"},
+    {at:KICK, t:"17.12 · 22:00", d:"Начален сигнал: ЦСКА – Тюн"}
+  ];
+  let cur = -1; steps.forEach((x,i)=>{ if (now >= x.at) cur = i; });
+  $("tl").innerHTML = steps.map((x,i)=>`<li class="${i<cur?"done":i===cur?"now":""}"><time>${x.t}</time><p>${x.d}</p></li>`).join("");
+}
+let prevKey = null;
+function renderData(){
+  const key = live.status + "|" + live.onlyLastSeason;
+  if (prevKey !== null && key !== prevKey) {
+    const t = live.status === 3 ? (live.onlyLastSeason === false ? "🟢 Потвърдено: билетите са в свободна продажба" : "🟡 Потвърдено: продажбата за абонати започна") : live.status === 7 ? "Билетите отново са „Очаквайте скоро“" : "🔴 Статусът се промени: вероятно изчерпани";
+    notify({title:t, body:"Проверено в tickets.cska.bg. ЦСКА – Тюн."});
+  }
+  prevKey = key;
+  $("kStatus").textContent = stName(live.status);
+  $("kSubs").textContent = live.onlyLastSeason === true ? "Да" : live.onlyLastSeason === false ? "Не, за всички" : "–";
+  $("kOcc").textContent = live.occupancy ? nf(live.occupancy) : "Няма данни";
+  $("kSold").textContent = live.sold || "Няма публикувана бройка";
+  const chk = live.checked || live.updated;
+  if (chk) $("kUpd").textContent = "Проверено: " + fmtD(new Date(chk)) + " ч. Приложението проверява tickets.cska.bg на всеки " + (inFast(new Date()) ? "3 секунди." : "20 секунди.");
+  const est = Number(live.estSold)||0, lo = Number(live.estLow)||est, hi = Number(live.estHigh)||est;
+  $("estTxt").textContent = est ? "≈ " + nf(est) : "още няма";
+  $("bigEst").textContent = est ? "≈ " + nf(est) : "0";
+  $("bigSub").textContent = est ? `продадени по оценка (между ${nf(lo)} и ${nf(hi)}, ${Math.round(est/CAP*100)} % от стадиона)` : "продажбата още не е започнала";
+  requestAnimationFrame(()=>{ $("fill").style.width = Math.min(100, est/CAP*100) + "%"; const r = $("rng"); r.style.left = Math.min(100,lo/CAP*100)+"%"; r.style.width = Math.max(0,Math.min(100,hi/CAP*100)-Math.min(100,lo/CAP*100))+"%"; r.style.display = hi>lo ? "" : "none"; });
+  $("fc").textContent = live.forecast || "Прогнозата се появява след първия отчет.";
+  const rep = Array.isArray(live.reports) ? live.reports.slice(0,20) : [];
+  const fresh = rep.filter(r => !seen.has(r.at));
+  $("feed").innerHTML = rep.length ? rep.map(r=>`<li class="${!firstLoad && !seen.has(r.at) ? "new" : ""}"><small class="small">${esc(fmtD(new Date(r.at)))}</small><b>${esc(r.title)}</b><p>${esc(r.body)}</p></li>`).join("") : "<li>Първият отчет идва на 10 декември в 10:30.</li>";
+  if (!firstLoad && fresh.length) notify(fresh[0]);
+  rep.forEach(r => seen.add(r.at));
+  const n = Array.isArray(live.news) ? live.news : [];
+  $("news").innerHTML = n.length ? n.slice(0,6).map(x=>`<li class="glass card" style="padding:12px 16px;border-radius:14px"><small>${esc(x.d)} · ${esc(x.s)}</small>${/^https:\/\//.test(x.u||"") ? `<a href="${esc(x.u)}">${esc(x.t)}</a>` : esc(x.t)}</li>`).join("") : "<li>Няма нови публикации.</li>";
+  timeline(); render(); appStatus();
+}
+
+let subscribed = false, actx = null;
+try { subscribed = localStorage.getItem("radarSub") === "1"; } catch(e) {}
+function subUI(){ $("sub").classList.toggle("on", subscribed); $("subt").textContent = subscribed ? "Известия: включени ✓" : "Абонирай се за известия"; }
+function toast(t,b){ $("toastT").textContent = t; $("toastB").textContent = b; $("toast").classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(()=>$("toast").classList.remove("show"), 7000); }
+function ding(){ try { actx = actx || new AudioContext(); [0,.18,.36].forEach((d,i)=>{ const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = [880,1175,1568][i]; g.gain.setValueAtTime(.2, actx.currentTime+d); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+d+.25); o.connect(g).connect(actx.destination); o.start(actx.currentTime+d); o.stop(actx.currentTime+d+.3); }); } catch(e) {} }
+function notify(r){
+  toast(r.title, r.body);
+  if (!subscribed) return;
+  ding(); blink(r.title); try { navigator.vibrate?.([200,100,200]); } catch(e) {}
+  swNotify(r.title, r.body);
+}
+async function swNotify(title, body){
+  try {
+    if (!window.Notification || Notification.permission !== "granted") return false;
+    const reg = await navigator.serviceWorker?.ready;
+    if (reg) { await reg.showNotification(title, {body, icon:"icon-192.png", badge:"icon-192.png", tag:"radar-" + Date.now(), vibrate:[200,100,200]}); return true; }
+    new Notification(title, {body}); return true;
+  } catch(e) { return false; }
+}
+const sysNotify = swNotify;
+function alarm(times){ let i = 0; const go = () => { ding(); if (++i < times) setTimeout(go, 900); }; go(); }
+$("sub").addEventListener("click", async () => {
+  if (subscribed) {
+    subscribed = false; subUI();
+    try { localStorage.setItem("radarSub", "0"); } catch(e) {}
+    toast("Известията са спрени", "Натисни пак, за да ги включиш.");
+    return;
+  }
+  subscribed = true; subUI(); ding();
+  try { localStorage.setItem("radarSub", "1"); } catch(e) {}
+  try { if (window.Notification && Notification.permission === "default") await Notification.requestPermission(); } catch(e) {}
+  toast("Известията са включени", "След 3 секунди идва тестово известие.");
+  setTimeout(async () => {
+    const t = "✅ Известията работят", b = "Ще те известим само при реална промяна: нов статус на билетите в tickets.cska.bg или нов отчет.";
+    await sysNotify(t, b);
+    alarm(2); try { navigator.vibrate?.([200,100,200]); } catch(e) {}
+    toast(t, b);
+  }, 3000);
+});
+// мигащо заглавие в таба, когато сайтът е във фонов режим
+const baseTitle = document.title; let blinkT = null;
+function blink(msg){ if (!document.hidden) return; clearInterval(blinkT); let on = false; blinkT = setInterval(() => { document.title = (on = !on) ? "🔔 " + msg : baseTitle; }, 1000); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { clearInterval(blinkT); document.title = baseTitle; } });
+subUI();
+document.addEventListener("pointerdown", () => { if (subscribed && !actx) { try { actx = new AudioContext(); } catch(e) {} } }, {once:true});
+
+let desk = null, trayPng = null;
+function canvasIcon(size, tray){
+  const c = document.createElement("canvas"); c.width = c.height = size; const x = c.getContext("2d"), u = size/256;
+  if (tray){ x.fillStyle = "#000"; x.beginPath(); x.arc(128*u,128*u,110*u,0,7); x.fill(); x.globalCompositeOperation = "destination-out"; x.fillRect(70*u,88*u,116*u,26*u); x.fillRect(70*u,142*u,116*u,26*u); return c.toDataURL("image/png"); }
+  const g = x.createLinearGradient(0,0,0,size); g.addColorStop(0,"#e01a3a"); g.addColorStop(1,"#7a0614"); x.fillStyle = g; x.fillRect(0,0,size,size);
+  [["#fff",0],["#00966e",1],["#d62612",2]].forEach(([col,i])=>{ x.fillStyle = col; x.fillRect(56*u, (48 + i*32)*u, 156*u, 33*u); });
+  x.fillStyle = "#fff"; x.fillRect(46*u, 40*u, 9*u, 140*u);
+  x.font = `900 ${44*u}px "Sofia Sans Condensed", "Arial Narrow", sans-serif`; x.textAlign = "center"; x.fillText("БИЛЕТИ", 128*u, 222*u);
+  return c.toDataURL("image/png");
+}
+function appStatus(){
+  if (!desk?.tray) return;
+  const est = Number(live.estSold)||0, t = P[phase(new Date())].t;
+  trayPng = trayPng || canvasIcon(36, true);
+  desk.tray.set({title:(est ? "≈ " + nf(est) : "ЦСКА").slice(0,30), toolTip:(t + (est ? " · ≈ " + nf(est) + " продадени" : "")).slice(0,100), icon:trayPng, menu:[{label:t, enabled:false},{label:"Отвори tickets.cska.bg", href:"https://tickets.cska.bg/bg/"},{label:"Покажи радара", click:()=>desk.window.show().catch(()=>{})}]}).catch(()=>{});
+  desk.app?.dock?.setBadge(est ? nf(est) : "").catch(()=>{});
+}
+
+function flags(){
+  const s = $("flags"), W = s.clientWidth, H = s.clientHeight;
+  if (!W) return;
+  let sd = 7; const rnd = () => (sd = sd*16807 % 2147483647) / 2147483647;
+  const n = Math.max(4, Math.round(W/150)); let g = "";
+  for (let i=0;i<n;i++){
+    const fw = Math.min(110, W/n*.78) * (.85 + rnd()*.2), fh = fw*.6, x = (i+.5)*W/n - fw/2, y = 8 + rnd()*(H - fh - 16)*.6, k = fh/3;
+    const band = j => `M${x},${y+j*k} q${fw/4},${-8} ${fw/2},0 t${fw/2},0 v${(3-j)*k} q${-fw/4},${-8} ${-fw/2},0 t${-fw/2},0 z`;
+    g += `<rect x="${x-3}" y="${y-6}" width="3" height="${H-y+6}" fill="#fff" opacity=".7"/><g class="flag" style="animation-delay:${(-rnd()*3).toFixed(2)}s"><path d="${band(0)}" fill="#fff"/><path d="${band(1)}" fill="#00966e"/><path d="${band(2)}" fill="#d62612"/></g>`;
+  }
+  s.innerHTML = g;
+}
+{
+  const tw = $("tilt"), sh = $("sheen");
+  if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    tw.addEventListener("pointermove", e => { const r = tw.getBoundingClientRect(), x = (e.clientX - r.left)/r.width, y = (e.clientY - r.top)/r.height; tw.classList.add("on"); tw.style.setProperty("--ry", ((x-.5)*6).toFixed(2)+"deg"); tw.style.setProperty("--rx", ((.5-y)*5).toFixed(2)+"deg"); sh.style.setProperty("--mx", (x*100).toFixed(1)+"%"); sh.style.setProperty("--my", (y*100).toFixed(1)+"%"); });
+    tw.addEventListener("pointerleave", () => tw.classList.remove("on"));
+  }
+}
+const flagObs = new ResizeObserver(flags); flagObs.observe($("flags"));
+
+renderData();
+setInterval(render, 1000);
+setInterval(timeline, 60000);
+
+$("phone").hidden = !matchMedia("(max-width:900px), (pointer:coarse)").matches;
+$("phone").addEventListener("click", () => { $("sheet").hidden = false; $("shClose").focus(); });
+$("shClose").addEventListener("click", () => { $("sheet").hidden = true; });
+$("sheet").addEventListener("click", e => { if (e.target === $("sheet")) $("sheet").hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("sheet").hidden = true; });
+(() => {
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const btn = $("inst"); let ev = null;
+  if (standalone) { btn.hidden = true; $("phone").hidden = true; return; }
+  $("phone").hidden = false;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; btn.hidden = false; $("instt").textContent = "Инсталирай приложението"; $("phone").hidden = true; });
+  btn.addEventListener("click", async () => { if (!ev) { $("sheet").hidden = false; return; } ev.prompt(); try { await ev.userChoice; } catch(e) {} ev = null; btn.hidden = true; });
+  addEventListener("appinstalled", () => { btn.hidden = true; $("phone").hidden = true; toast("Готово", "Радарът е на началния екран."); });
+})();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+const API = "https://tickets.cska.bg/web/api/event/v1/OccurrenceQuery/GetOccurrencesFiltered", EVENT = "V0DDy3bvwblRSj";
+async function pollLive(){
+  try {
+    const r = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({sportSectionIds:["CK-RpmzWzQiU_8"]}), cache:"no-store"});
+    if (!r.ok) throw new Error(r.status);
+    const ev = ((await r.json()).eventDTOs || []).find(e => e.id === EVENT);
+    if (ev) { live = Object.assign({}, live, {status:ev.status, onlyLastSeason:ev.onlyWithLastSeasonTicket, occupancy:ev.stadiumOccupancy, checked:new Date().toISOString()}); renderData(); firstLoad = false; }
+  } catch(e) {}
+  setTimeout(pollLive, inFast(new Date()) ? 3000 : 20000);
+}
+async function pollData(){
+  try {
+    const r = await fetch("data.json?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) return;
+    const d = await r.json();
+    const keep = {status:live.status, onlyLastSeason:live.onlyLastSeason, occupancy:live.occupancy, checked:live.checked};
+    live = Object.assign({}, live, d, keep.checked && new Date(keep.checked) > new Date(d.checked || 0) ? keep : {});
+    renderData(); firstLoad = false;
+  } catch(e) {}
+}
+pollData(); pollLive(); setInterval(pollData, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pollData(); });
+}
+</script>
+</body>
+</html>
