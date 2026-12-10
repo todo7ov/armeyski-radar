@@ -49,7 +49,7 @@ h1,h2,.cond{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;letter-
 .sub:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sub.on{background:#fff;color:#8e0716}
 .sub svg{width:20px;height:20px}
-.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 var(--edge),0 20px 50px rgba(90,0,15,.18);border-radius:22px}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 var(--edge),0 20px 50px rgba(90,0,15,.18);border-radius:22px}
 .ticket{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);color:var(--ink);overflow:hidden;background:light-dark(rgba(255,255,255,.78),rgba(30,8,11,.62))}
 .main{padding:clamp(20px,3vw,36px);border-right:2px dashed var(--line)}
 .stub{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:14px}
@@ -131,49 +131,70 @@ footer p{margin:0 0 6px}
 .up{opacity:0;transform:translateY(22px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
 
+/* КАЛЕНДАР */
+.cal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.fx{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fx li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.05));border:1px solid var(--line)}
+.fx li.cur{border:2px solid var(--red);box-shadow:0 10px 28px rgba(200,16,46,.18)}
+.fx .day{text-align:center;border-radius:12px;padding:6px 0;background:linear-gradient(160deg,#c8102e,#7a0614);color:#fff;line-height:1}
+.fx .day b{display:block;font:900 26px "Sofia Sans Condensed",sans-serif}
+.fx .day span{font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.fx .day.a{background:linear-gradient(160deg,#3a1b1f,#1d0b0d)}
+.fx .opp{font:800 19px "Sofia Sans Condensed",sans-serif}
+.fx .sm{font-size:13px;color:var(--mut)}
+.fx .tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;margin-right:6px;background:rgba(200,16,46,.12);color:light-dark(#8e0716,#ff9aa8)}
+.fx .tag.a{background:var(--line);color:var(--mut)}
+.fx .res{font:900 22px "Sofia Sans Condensed",sans-serif;text-align:right;white-space:nowrap}
+.fx .res.w{color:var(--g)}.fx .res.l{color:var(--red)}.fx .res.d{color:var(--mut)}
+.fx a.tk{font-size:13px;font-weight:800;color:#fff;background:var(--red);padding:6px 10px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.newsi{padding:12px 16px;border-radius:14px;background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.05));border:1px solid var(--line)}
+@media(max-width:820px){.cal{grid-template-columns:minmax(0,1fr)}}
 /* HOLOGLASS */
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes spin{to{--a:360deg}}
 .glass{position:relative;isolation:isolate}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),#ff2a45,#ffffff,#00c48c,#7df9ff,#ff9de2,#ffd23f,#ff2a45);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 9s linear infinite;pointer-events:none;opacity:.75;z-index:2}
-.holo-sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:1;mix-blend-mode:soft-light;background:radial-gradient(420px circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.55),transparent 60%),linear-gradient(115deg,transparent 25%,rgba(255,255,255,.35) 42%,rgba(125,249,255,.28) 48%,rgba(255,157,226,.28) 54%,rgba(255,210,63,.18) 58%,transparent 72%);background-size:100% 100%,260% 100%;animation:sheen 7s ease-in-out infinite}
-@keyframes sheen{0%{background-position:0 0,120% 0}100%{background-position:0 0,-120% 0}}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from 210deg,#ff2a45,#ffffff,#00c48c,#7df9ff,#ff9de2,#ffd23f,#ff2a45);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7;z-index:2}
+
+.holo-sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:1;overflow:hidden;background:radial-gradient(420px circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.35),transparent 60%)}
+.holo-sheen::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(115deg,transparent 10%,rgba(255,255,255,.28) 40%,rgba(125,249,255,.18) 50%,rgba(255,157,226,.18) 60%,transparent 90%);transform:translateX(-120%);animation:sweep 7s ease-in-out infinite;will-change:transform}
+@keyframes sweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(260%)}}
 .tilt{perspective:1400px}
 .tilt>.ticket{transition:transform .25s ease-out;transform-style:preserve-3d}
 .tilt.on>.ticket{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .ticket .main,.ticket .stub{position:relative;z-index:3}
-.hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from var(--a),rgba(255,255,255,0),rgba(255,255,255,.12),rgba(0,196,140,.14),rgba(125,249,255,.10),rgba(255,157,226,.12),rgba(255,255,255,0));animation:spin 40s linear infinite;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from var(--a),rgba(255,255,255,0),rgba(255,255,255,.12),rgba(0,196,140,.14),rgba(125,249,255,.10),rgba(255,157,226,.12),rgba(255,255,255,0));pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px);mask-image:linear-gradient(180deg,#000,transparent 80%)}
 .b4{width:300px;height:300px;background:#00c48c;right:22%;top:-140px;opacity:.35;animation-delay:-9s}
 .b5{width:260px;height:260px;background:#fff;left:12%;bottom:-160px;opacity:.22;animation-delay:-3s}
 .hero .wrap{z-index:1}
-.top h1{background:linear-gradient(100deg,#fff 0%,#fff 35%,#ffd3da 45%,#c8fff0 52%,#fff 62%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen2 6s ease-in-out infinite;filter:drop-shadow(0 4px 18px rgba(60,0,8,.45))}
+.top h1{background:linear-gradient(100deg,#fff 0%,#fff 35%,#ffd3da 45%,#c8fff0 52%,#fff 62%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 @keyframes sheen2{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .livechip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;border-radius:99px;padding:6px 12px;background:rgba(0,196,140,.22);border:1px solid rgba(160,255,220,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
-.livechip i{width:9px;height:9px;border-radius:50%;background:#5fffc4;box-shadow:0 0 0 0 rgba(95,255,196,.7);animation:ring 1.8s infinite}
-@keyframes ring{70%{box-shadow:0 0 0 9px rgba(95,255,196,0)}100%{box-shadow:0 0 0 0 rgba(95,255,196,0)}}
+.livechip i{width:9px;height:9px;border-radius:50%;background:#5fffc4;animation:pulse 1.6s infinite}
 .cd div{position:relative;overflow:hidden}
 .cd div::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#ff2a45,#fff,#00c48c,#7df9ff,#ff9de2)}
 .sub{position:relative;overflow:hidden}
 .sub::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:swipe 4.5s ease-in-out infinite}
 @keyframes swipe{60%,100%{transform:translateX(120%)}}
-.meter .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:run 2.4s linear infinite}
-@keyframes run{from{background-position:-40% 0}to{background-position:140% 0}}
-@media(prefers-reduced-motion:reduce){.glass::before,.holo-sheen,.hero::before,.top h1,.sub::after,.meter .fill::after,.livechip i{animation:none!important}.tilt.on>.ticket{transform:none}}
+.meter .fill{overflow:hidden}.meter .fill::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:run 2.4s linear infinite;will-change:transform}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(350%)}}
+@media(prefers-reduced-motion:reduce){.glass::before,.holo-sheen::after,.sub::after,.meter .fill::after,.livechip i{animation:none!important}.tilt.on>.ticket{transform:none}}
+/* телефони: по-леки ефекти, без трептене */
+@media(max-width:820px),(pointer:coarse){.blob{animation:none;filter:blur(40px)}.b4,.b5{display:none}.glass{backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4)}.flag{animation:none}.sub::after{animation:none}.chip,.livechip{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.up,.blob,.flag,.status i,.cd b.tick,.feed li.new{animation:none!important;opacity:1;transform:none}.meter .fill{transition:none}}
 @media(max-width:820px){.ticket{grid-template-columns:minmax(0,1fr)}.main{border-right:0;border-bottom:2px dashed var(--line)}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){th,td{padding:9px 4px;font-size:14px}.cd div{min-width:62px;padding:6px 8px}.sub{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
-<header class="band hero">
+<header class="band hero" id="top">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div>
   <div class="wrap">
     <svg class="flags up" id="flags" aria-hidden="true"></svg>
     <div class="top up" style="animation-delay:.1s">
       <div>
         <h1>Армейски билетен радар</h1>
-        <p>Билетите за ЦСКА – Тюн на живо: статус от реални проверки на tickets.cska.bg, прогноза за продажбите и отчети на всеки 30 минути. Фенски проект, не е официален сайт на клуба.</p>
+        <p>Билетите за домакинските мачове на ЦСКА на живо: статус от реални проверки на tickets.cska.bg, прогноза за продажбите, отчети на всеки 30 минути и календар на мачовете. Фенски проект, не е официален сайт на клуба.</p>
       </div>
       <div class="acts">
         <span class="livechip" id="livechip"><i></i><span id="livet">На живо</span></span>
@@ -185,8 +206,8 @@ footer p{margin:0 0 6px}
     </div>
     <div class="tilt up" id="tilt" style="animation-delay:.2s"><article class="ticket glass"><div class="holo-sheen" id="sheen"></div>
       <div class="main">
-        <div class="match"><span>ЦСКА София</span><span class="vs">срещу</span><span>Тюн</span></div>
-        <div class="meta">Лига на конференциите · чет., 17 декември, 22:00 · ст. „Българска армия“</div>
+        <div class="match"><span id="mHome">ЦСКА София</span><span class="vs">срещу</span><span id="mAway">Тюн</span></div>
+        <div class="meta" id="mMeta">Лига на конференциите · чет., 17 декември, 22:00 · ст. „Българска армия“</div>
         <div class="status" id="status"><i></i><span id="stxt">Проверявам…</span></div>
         <div id="sdesc"></div>
         <div class="cdl" id="cdl">До свободната продажба</div>
@@ -230,6 +251,17 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
+<section class="band" id="calendar">
+  <div class="wrap">
+    <h2 class="up" style="animation-delay:.45s">Календар на мачовете</h2>
+    <div class="cal">
+      <div class="up" style="animation-delay:.5s"><h3 class="cond" style="font-size:24px;margin:0 0 12px">Предстоящи</h3><ul class="fx" id="fxNext"></ul></div>
+      <div class="up" style="animation-delay:.55s"><h3 class="cond" style="font-size:24px;margin:0 0 12px">Последни мачове в Европа</h3><ul class="fx" id="fxPast"></ul></div>
+    </div>
+    <p class="small" style="margin:14px 0 0" id="fxNote">Когато клубът пусне билети за следващ домакински мач, радарът минава към него сам.</p>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap grid2">
     <div class="up" style="animation-delay:.5s">
@@ -240,7 +272,7 @@ footer p{margin:0 0 6px}
       <h2>Цени по сектори</h2>
       <table>
         <thead><tr><th>Сектор</th><th>Вход / ниво</th><th style="text-align:right">Цена</th></tr></thead>
-        <tbody>
+        <tbody id="prices">
           <tr><td><span class="sw" style="background:#00a676"></span>Г</td><td>Най-евтиният</td><td class="p">14 €</td></tr>
           <tr><td><span class="sw" style="background:#c8102e"></span>Б</td><td>Домакинска част</td><td class="p">18 €</td></tr>
           <tr><td><span class="sw" style="background:#e0606f"></span>В</td><td>Централна трибуна</td><td class="p">24 €</td></tr>
@@ -291,14 +323,18 @@ footer p{margin:0 0 6px}
 <div class="toast glass" id="toast" role="status" aria-live="polite"><b id="toastT"></b><span id="toastB"></span></div>
 
 <!--RADAR-DATA-->
-<script type="application/json" id="radar-data">{"status": 3, "onlyLastSeason": true, "occupancy": 0, "sold": "Няма публикувана бройка", "estSold": 800, "estLow": 480, "estHigh": 1160, "updated": "2026-12-10T11:20:17+02:00", "forecast": "Оценка към 11:20: ≈ 800 продадени от абонатите. В 16:30 продажбата се отваря за всички с фен карта и темпото рязко се ускорява: първият ден вероятно завършва с 8–11 хил., а стадионът се пълни преди 17 декември.", "news": [{"d": "10.12", "s": "gol.bg", "t": "ЦСКА пуска днес билетите за Тюн", "u": "https://www.gol.bg/a/113-cska/464858-tsska-puska-dnes-biletite-za-tyun"}, {"d": "10.12", "s": "football24.bg", "t": "ЦСКА пуска билетите за Тюн на 10 декември, цените започват от 14 евро", "u": "https://football24.bg/novina/tsska-puska-biletite-za-tyun-na-10-dekemvri-tsenite-zapochvat-ot-14-evro-1000002491/"}, {"d": "09.12 · 21:05", "s": "cska.bg", "t": "Сборен пункт за феновете на ЦСКА преди мача с КуПС", "u": "https://cska.bg/news/posts/2026120919055342053"}, {"d": "09.12 · 20:15", "s": "cska.bg", "t": "Билетите за мача срещу Тюн ще са в продажба от 10 декември", "u": "https://cska.bg/news/posts/2026120918105899638"}, {"d": "02.12", "s": "football24.bg", "t": "За мача със Септември: близо 7000 продадени още в първия ден", "u": "https://football24.bg/novina/tsska-septemvri-blizo-7000-prodadeni-bileta-oshte-v-parviya-den-1000001620/"}], "reports": [{"at": "2026-12-10T11:20:17+02:00", "title": "≈ 800 продадени (оценка)", "body": "Реална проверка в 11:20: tickets.cska.bg — в продажба само за абонати. Без промяна от предишната проверка."}, {"at": "2026-12-10T11:16:54+02:00", "title": "Радарът е обновен", "body": "Нов hologlass дизайн. Статусът се обновява с реални проверки на всеки 20 минути, а от 16:20 до 16:50 на всеки 3 минути. Отчетите идват на всеки 30 минути."}, {"at": "2026-12-10T10:34:00+02:00", "title": "≈ 800 продадени (оценка)", "body": "В 10:29 tickets.cska.bg пусна билетите за абонатите от 2025/26. Бройка още не е обявена; свободната продажба за всички с фен карта е в 16:30."}, {"at": "2026-12-10T08:40:00+02:00", "title": "Проверка преди старта", "body": "Статус в tickets.cska.bg: Очаквайте скоро. В 10:30 купуват абонатите, от 16:30 всички с фен карта."}, {"at": "2026-12-09T21:24:00+02:00", "title": "Радарът е активен", "body": "Статус в tickets.cska.bg: Очаквайте скоро. 10:30 купуват абонатите, от 16:30 всички с фен карта."}], "checked": "2026-12-10T11:20:13+02:00", "checks": 17}</script>
+<script type="application/json" id="radar-data">{"status": 3, "onlyLastSeason": true, "occupancy": 0, "sold": "Няма публикувана бройка", "estSold": 960, "estLow": 570, "estHigh": 1390, "updated": "2026-12-10T11:49:41+02:00", "forecast": "Оценка към 11:49: ≈ 960 продадени от абонатите. В 16:30 продажбата се отваря за всички с фен карта и темпото рязко се ускорява: първият ден вероятно завършва с 8–11 хил., а стадионът се пълни преди 17 декември.", "news": [{"d": "10.12", "s": "gol.bg", "t": "ЦСКА пуска днес билетите за Тюн", "u": "https://www.gol.bg/a/113-cska/464858-tsska-puska-dnes-biletite-za-tyun"}, {"d": "10.12", "s": "football24.bg", "t": "ЦСКА пуска билетите за Тюн на 10 декември, цените започват от 14 евро", "u": "https://football24.bg/novina/tsska-puska-biletite-za-tyun-na-10-dekemvri-tsenite-zapochvat-ot-14-evro-1000002491/"}, {"d": "09.12 · 21:05", "s": "cska.bg", "t": "Сборен пункт за феновете на ЦСКА преди мача с КуПС", "u": "https://cska.bg/news/posts/2026120919055342053"}, {"d": "09.12 · 20:15", "s": "cska.bg", "t": "Билетите за мача срещу Тюн ще са в продажба от 10 декември", "u": "https://cska.bg/news/posts/2026120918105899638"}, {"d": "02.12", "s": "football24.bg", "t": "За мача със Септември: близо 7000 продадени още в първия ден", "u": "https://football24.bg/novina/tsska-septemvri-blizo-7000-prodadeni-bileta-oshte-v-parviya-den-1000001620/"}], "reports": [{"at": "2026-12-10T11:49:41+02:00", "title": "Нов календар", "body": "Добавих календар с предстоящите и изиграните мачове. Радарът вече минава сам към следващия домакински мач, щом клубът пусне билети за него. Сайтът е олекотен и не лагва."}, {"at": "2026-12-10T11:40:34+02:00", "title": "≈ 890 продадени (оценка)", "body": "Реална проверка в 11:40: tickets.cska.bg — в продажба само за абонати. Без промяна от предишната проверка."}, {"at": "2026-12-10T11:20:17+02:00", "title": "≈ 800 продадени (оценка)", "body": "Реална проверка в 11:20: tickets.cska.bg — в продажба само за абонати. Без промяна от предишната проверка."}, {"at": "2026-12-10T11:16:54+02:00", "title": "Радарът е обновен", "body": "Нов hologlass дизайн. Статусът се обновява с реални проверки на всеки 20 минути, а от 16:20 до 16:50 на всеки 3 минути. Отчетите идват на всеки 30 минути."}, {"at": "2026-12-10T10:34:00+02:00", "title": "≈ 800 продадени (оценка)", "body": "В 10:29 tickets.cska.bg пусна билетите за абонатите от 2025/26. Бройка още не е обявена; свободната продажба за всички с фен карта е в 16:30."}, {"at": "2026-12-10T08:40:00+02:00", "title": "Проверка преди старта", "body": "Статус в tickets.cska.bg: Очаквайте скоро. В 10:30 купуват абонатите, от 16:30 всички с фен карта."}, {"at": "2026-12-09T21:24:00+02:00", "title": "Радарът е активен", "body": "Статус в tickets.cska.bg: Очаквайте скоро. 10:30 купуват абонатите, от 16:30 всички с фен карта."}], "checked": "2026-12-10T11:49:23+02:00", "checks": 6, "match": {"id": "V0DDy3bvwblRSj", "home": "ЦСКА София", "away": "Тюн", "comp": "Лига на конференциите", "kick": "2026-12-17T22:00:00+02:00", "venue": "ст. „Българска армия“", "gates": "2026-12-17T20:00:00+02:00", "subs": "2026-12-10T10:30:00+02:00", "free": "2026-12-10T16:30:00+02:00", "announced": {"at": "2026-12-09T20:15:00+02:00", "t": "Клубът обявява продажбата и цените"}, "prices": [["Г", "Най-евтиният", "14 €", "#00a676"], ["Б", "Домакинска част", "18 €", "#c8102e"], ["В", "Централна трибуна", "24 €", "#e0606f"], ["А", "Bronze, вход A5", "36 €", "#7a0a17"], ["А", "Bronze с кетъринг, A1", "60 €", "#7a0a17"], ["А", "Silver", "150 €", "#1d0b0d"]]}, "fixtures": [{"d": "2026-10-15T19:45:00+03:00", "ha": "H", "opp": "Монако", "comp": "Лига на конференциите", "score": "1:2"}, {"d": "2026-10-22T19:45:00+03:00", "ha": "A", "opp": "Нордшеланд", "comp": "Лига на конференциите", "score": "2:2"}, {"d": "2026-11-05T19:45:00+02:00", "ha": "A", "opp": "Панатинайкос", "comp": "Лига на конференциите", "score": "2:1"}, {"d": "2026-11-26T19:45:00+02:00", "ha": "H", "opp": "Трабзонспор", "comp": "Лига на конференциите", "score": "1:2"}, {"d": "2026-12-10T19:45:00+02:00", "ha": "A", "opp": "КуПС", "comp": "Лига на конференциите", "venue": "ст. „Тамела“, Тампере"}, {"d": "2026-12-17T22:00:00+02:00", "ha": "H", "opp": "Тюн", "comp": "Лига на конференциите", "venue": "ст. „Българска армия“", "id": "V0DDy3bvwblRSj"}]}</script>
 <!--/RADAR-DATA-->
 <script>
 {
 const T = s => new Date(s);
-const SUBS = T("2026-12-10T10:30:00+02:00"), FREE = T("2026-12-10T16:30:00+02:00"), KICK = T("2026-12-17T22:00:00+02:00"), CAP = 16819;
-let seed = {status:7, onlyLastSeason:true, occupancy:0, sold:"", estSold:0, estLow:0, estHigh:0, forecast:"", updated:"", news:[], reports:[]};
+const CAP = 16819;
+let seed = {status:7, onlyLastSeason:true, occupancy:0, sold:"", estSold:0, estLow:0, estHigh:0, forecast:"", updated:"", news:[], reports:[], fixtures:[]};
 try { seed = Object.assign(seed, JSON.parse(document.getElementById("radar-data").textContent)); } catch(e) {}
+const M = Object.assign({id:"V0DDy3bvwblRSj", home:"ЦСКА София", away:"Тюн", comp:"Лига на конференциите", kick:"2026-12-17T22:00:00+02:00", venue:"ст. „Българска армия“", gates:"2026-12-17T20:00:00+02:00",
+  subs:"2026-12-10T10:30:00+02:00", free:"2026-12-10T16:30:00+02:00", announced:{at:"2026-12-09T20:15:00+02:00", t:"Клубът обявява продажбата и цените"}, prices:null}, seed.match || {});
+const KICK = T(M.kick), SUBS = M.subs ? T(M.subs) : null, FREE = M.free ? T(M.free) : null;
+const VS = M.home.replace(/ София$/,"") + " – " + M.away;
 const END = new Date(KICK.getTime() + 2*3600e3);
 let live = seed, firstLoad = true, seen = new Set();
 const $ = id => document.getElementById(id);
@@ -314,12 +350,15 @@ function phase(now){
   if (live.status && live.status !== 7) return "out";
   return "soon";
 }
+const fmtW = d => d.toLocaleString("bg-BG",{weekday:"short", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit", timeZone:"Europe/Sofia"});
+const plan = (SUBS ? "абонати от " + fmtW(SUBS) : "") + (SUBS && FREE ? ", " : "") + (FREE ? "всички с фен карта от " + fmtW(FREE) : "");
+const futFree = FREE && FREE > new Date();
 const P = {
-  soon:{c:"",t:"Очаквайте скоро",d:"Според последната проверка на tickets.cska.bg билетите още не са пуснати. Обявено: абонати от 10:30, всички с фен карта от 16:30.",to:FREE,l:"До обявения час за свободна продажба"},
-  subs:{c:"subs",t:"Само за абонати",d:"Според последната проверка на tickets.cska.bg купуват само абонатите от 2025/26. Свободната продажба е обявена за 16:30.",to:FREE,l:"До обявения час за свободна продажба"},
+  soon:{c:"",t:"Очаквайте скоро",d:plan ? "Според последната проверка на tickets.cska.bg билетите още не са пуснати. Обявено: " + plan + "." : "Клубът още не е пуснал билетите. Радарът проверява tickets.cska.bg на всеки 20 секунди и ще те извести веднага.",to:futFree ? FREE : KICK,l:futFree ? "До обявения час за свободна продажба" : "До началото на мача"},
+  subs:{c:"subs",t:"Само за абонати",d:"Според последната проверка на tickets.cska.bg купуват само абонатите." + (FREE ? " Свободната продажба е обявена за " + fmtW(FREE) + "." : ""),to:futFree ? FREE : KICK,l:futFree ? "До обявения час за свободна продажба" : "До началото на мача"},
   open:{c:"open",t:"В свободна продажба",d:"Потвърдено от tickets.cska.bg: всеки с активна фен карта може да купи. Влизай!",to:KICK,l:"До началото на мача"},
   out:{c:"out",t:"Изчерпани или спрени",d:"Системата вече не показва билета като наличен. Следи за освободени места.",to:KICK,l:"До началото на мача"},
-  live:{c:"open",t:"Мачът се играе",d:"ЦСКА – Тюн тече в момента на „Българска армия“.",to:null,l:""},
+  live:{c:"open",t:"Мачът се играе",d:VS + " тече в момента.",to:null,l:""},
   played:{c:"out",t:"Мачът е изигран",d:"Благодарим, армейци!",to:null,l:""}
 };
 const stName = s => ({3:"Купи (в продажба)",7:"Очаквайте скоро"})[s] || ("Код " + s);
@@ -342,13 +381,14 @@ function render(){
 }
 function timeline(){
   const now = new Date();
+  const tt = d => d.toLocaleString("bg-BG",{day:"2-digit", month:"2-digit", timeZone:"Europe/Sofia"}) + " · " + fmtT(d);
   const steps = [
-    {at:T("2026-12-09T20:15:00+02:00"), t:"09.12 · 20:15", d:"Клубът обявява продажбата и цените"},
-    {at:SUBS, t:"10.12 · 10:30", d:"Старт за абонатите от сезон 2025/26"},
-    {at:FREE, t:"10.12 · 16:30", d:"Свободна продажба за всички с фен карта"},
-    {at:T("2026-12-17T20:00:00+02:00"), t:"17.12 · 20:00", d:"Отварят входовете на стадиона"},
-    {at:KICK, t:"17.12 · 22:00", d:"Начален сигнал: ЦСКА – Тюн"}
-  ];
+    M.announced && {at:T(M.announced.at), d:M.announced.t},
+    SUBS && {at:SUBS, d:"Старт за абонатите"},
+    FREE && {at:FREE, d:"Свободна продажба за всички с фен карта"},
+    M.gates && {at:T(M.gates), d:"Отварят входовете на стадиона"},
+    {at:KICK, d:"Начален сигнал: " + VS}
+  ].filter(Boolean).map(x => Object.assign(x, {t:tt(x.at)}));
   let cur = -1; steps.forEach((x,i)=>{ if (now >= x.at) cur = i; });
   $("tl").innerHTML = steps.map((x,i)=>`<li class="${i<cur?"done":i===cur?"now":""}"><time>${x.t}</time><p>${x.d}</p></li>`).join("");
 }
@@ -357,7 +397,7 @@ function renderData(){
   const key = live.status + "|" + live.onlyLastSeason;
   if (prevKey !== null && key !== prevKey) {
     const t = live.status === 3 ? (live.onlyLastSeason === false ? "🟢 Потвърдено: билетите са в свободна продажба" : "🟡 Потвърдено: продажбата за абонати започна") : live.status === 7 ? "Билетите отново са „Очаквайте скоро“" : "🔴 Статусът се промени: вероятно изчерпани";
-    notify({title:t, body:"Проверено в tickets.cska.bg. ЦСКА – Тюн."});
+    notify({title:t, body:"Проверено в tickets.cska.bg. " + VS + "."});
   }
   prevKey = key;
   $("kStatus").textContent = stName(live.status);
@@ -378,9 +418,31 @@ function renderData(){
   if (!firstLoad && fresh.length) notify(fresh[0]);
   rep.forEach(r => seen.add(r.at));
   const n = Array.isArray(live.news) ? live.news : [];
-  $("news").innerHTML = n.length ? n.slice(0,6).map(x=>`<li class="glass card" style="padding:12px 16px;border-radius:14px"><small>${esc(x.d)} · ${esc(x.s)}</small>${/^https:\/\//.test(x.u||"") ? `<a href="${esc(x.u)}">${esc(x.t)}</a>` : esc(x.t)}</li>`).join("") : "<li>Няма нови публикации.</li>";
-  timeline(); render(); appStatus();
+  $("news").innerHTML = n.length ? n.slice(0,6).map(x=>`<li class="newsi"><small>${esc(x.d)} · ${esc(x.s)}</small>${/^https:\/\//.test(x.u||"") ? `<a href="${esc(x.u)}">${esc(x.t)}</a>` : esc(x.t)}</li>`).join("") : "<li>Няма нови публикации.</li>";
+  timeline(); render(); appStatus(); fixtures();
+  if (live.match && live.match.id && live.match.id !== M.id && !renderData.reloading) { renderData.reloading = true; setTimeout(() => location.reload(), 1500); }
 }
+const MON = ["яну","фев","мар","апр","май","юни","юли","авг","сеп","окт","ное","дек"];
+function fixtures(){
+  const f = Array.isArray(live.fixtures) ? live.fixtures : [], now = new Date();
+  const row = (x, past) => { const d = new Date(x.d), h = x.ha === "H";
+    const day = d.toLocaleString("bg-BG",{day:"numeric", timeZone:"Europe/Sofia"}), mon = MON[+d.toLocaleString("en-GB",{month:"numeric", timeZone:"Europe/Sofia"})-1];
+    let right = "";
+    if (past && x.score) { const [a,b] = x.score.split(/[:\-]/).map(Number), us = h ? a : b, them = h ? b : a; right = `<div class="res ${us>them?"w":us<them?"l":"d"}">${esc(x.score)}</div>`; }
+    else if (!past && x.id && x.id === M.id) right = `<a class="tk" href="#top">Билети ↑</a>`;
+    else if (!past && h) right = `<span class="sm">билети: очаквайте</span>`;
+    return `<li class="${!past && x.id === M.id ? "cur" : ""}"><div class="day ${h?"":"a"}"><b>${esc(day)}</b><span>${esc(mon)}</span></div><div><div class="opp">${h ? "ЦСКА – " + esc(x.opp) : esc(x.opp) + " – ЦСКА"}</div><div class="sm"><span class="tag ${h?"":"a"}">${h?"Домакин":"Гост"}</span>${esc(x.comp||"")}${past ? "" : " · " + esc(fmtW(d))}${x.venue ? " · " + esc(x.venue) : ""}</div></div>${right}</li>`; };
+  const nx = f.filter(x => new Date(x.d).getTime() + 2*3600e3 > now).sort((a,b) => new Date(a.d) - new Date(b.d));
+  const ps = f.filter(x => new Date(x.d).getTime() + 2*3600e3 <= now).sort((a,b) => new Date(b.d) - new Date(a.d));
+  $("fxNext").innerHTML = nx.length ? nx.map(x => row(x,false)).join("") : "<li><div></div><div>Следващите мачове ще се появят тук, щом бъдат обявени.</div></li>";
+  $("fxPast").innerHTML = ps.length ? ps.map(x => row(x,true)).join("") : "<li><div></div><div>Няма изиграни мачове.</div></li>";
+}
+function header(){
+  $("mHome").textContent = M.home; $("mAway").textContent = M.away;
+  $("mMeta").textContent = [M.comp, fmtW(KICK), M.venue].filter(Boolean).join(" · ");
+  if (Array.isArray(M.prices)) $("prices").innerHTML = M.prices.length ? M.prices.map(p => `<tr><td><span class="sw" style="background:${/^#[0-9a-f]{3,6}$/i.test(p[3]||"") ? p[3] : "#c8102e"}"></span>${esc(p[0])}</td><td>${esc(p[1])}</td><td class="p">${esc(p[2])}</td></tr>`).join("") : `<tr><td colspan="3">Цените ще се появят тук, щом клубът ги обяви.</td></tr>`;
+}
+header();
 
 let subscribed = false, actx = null;
 try { subscribed = localStorage.getItem("radarSub") === "1"; } catch(e) {}
