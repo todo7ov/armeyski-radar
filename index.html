@@ -204,7 +204,6 @@ footer p{margin:0 0 6px}
       <div class="acts">
         <span class="livechip" id="livechip"><i></i><span id="livet">На живо</span></span>
         <span class="chip" id="clock">София, --:--</span>
-        <button class="sub" id="inst" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span id="instt">Инсталирай като приложение</span></button>
         <button class="sub" id="phone" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Добави на телефона</span></button>
         <button class="sub" id="sub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="subt">Абонирай се за известия</span></button>
       </div>
@@ -330,8 +329,8 @@ footer p{margin:0 0 6px}
 <div class="sheet" id="sheet" hidden><div class="glass card sheetin" role="dialog" aria-modal="true" aria-labelledby="shT">
   <h2 id="shT" style="font-size:30px">Радарът на телефона</h2>
   <p style="margin:0 0 12px">Така ще имаш иконка на началния екран и ще го отваряш като приложение. Не ти трябва профил.</p>
-  <div class="steps"><div><b>iPhone (Safari)</b><ol><li>Отвори линка в Safari.</li><li>Натисни бутона „Сподели“ (квадратче със стрелка нагоре).</li><li>Избери „Добави към началния екран“ и после „Добави“.</li></ol></div>
-  <div><b>Android</b><ol><li>Отвори линка в Chrome.</li><li>Натисни трите точки горе вдясно.</li><li>Избери „Инсталиране на приложението“ или „Добавяне към началния екран“.</li><li>В Samsung Internet: менюто ☰ → „Добави страница към“ → „Начален екран“.</li><li>Отвори радара от иконката и натисни „Абонирай се за известия“.</li></ol></div></div>
+  <div class="steps"><div><b>iPhone (Safari)</b><ol><li>Отвори линка в Safari.</li><li>Натисни бутона „Сподели“ (квадратче със стрелка нагоре).</li><li>Избери „Добави към началния екран“ и после „Добави“.</li><li>Отвори радара от новата иконка и натисни „Абонирай се за известия“.</li></ol></div>
+  <div><b>Android (Chrome)</b><ol><li>Отвори линка в Chrome.</li><li>Натисни трите точки горе вдясно.</li><li>Избери „Инсталиране на приложението“ или „Добавяне към началния екран“.</li><li>В Samsung Internet: менюто ☰ → „Добави страница към“ → „Начален екран“.</li><li>Отвори радара от иконката и натисни „Абонирай се за известия“.</li></ol></div></div>
   <button class="buy" id="shClose" type="button" style="width:100%;border:0;cursor:pointer;margin-top:14px">Разбрах</button>
 </div></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"><b id="toastT"></b><span id="toastB"></span></div>
@@ -562,21 +561,18 @@ renderData();
 setInterval(render, 1000);
 setInterval(timeline, 60000);
 
-$("phone").hidden = !matchMedia("(max-width:900px), (pointer:coarse)").matches;
+$("phone").hidden = false;
 $("phone").addEventListener("click", () => { $("sheet").hidden = false; $("shClose").focus(); });
 $("shClose").addEventListener("click", () => { $("sheet").hidden = true; });
 $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) $("sheet").hidden = true; });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("sheet").hidden = true; });
 (() => {
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  const btn = $("inst"); let ev = null;
-  if (standalone) { btn.hidden = true; $("phone").hidden = true; return; }
-  $("phone").hidden = false;
-  const android = /Android/i.test(navigator.userAgent);
-  if (android) { btn.hidden = false; $("instt").textContent = "📲 Изтегли приложението"; $("phone").hidden = true; }
-  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; btn.hidden = false; $("instt").textContent = android ? "📲 Изтегли приложението" : "Инсталирай приложението"; $("phone").hidden = true; });
-  btn.addEventListener("click", async () => { if (!ev) { $("sheet").hidden = false; return; } ev.prompt(); try { await ev.userChoice; } catch(e) {} ev = null; btn.hidden = true; });
-  addEventListener("appinstalled", () => { btn.hidden = true; $("phone").hidden = true; toast("Готово", "Радарът е на началния екран."); });
+  if (standalone) { $("phone").hidden = true; return; }
+  let ev = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; });
+  $("phone").addEventListener("click", async e => { if (!ev) return; e.stopImmediatePropagation(); $("sheet").hidden = true; ev.prompt(); try { await ev.userChoice; } catch(x) {} ev = null; }, true);
+  addEventListener("appinstalled", () => { $("phone").hidden = true; toast("Готово", "Радарът е на началния екран. Отвори го оттам и натисни „Абонирай се“."); });
 })();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 const API = "https://tickets.cska.bg/web/api/event/v1/OccurrenceQuery/GetOccurrencesFiltered", EVENT = "V0DDy3bvwblRSj";
