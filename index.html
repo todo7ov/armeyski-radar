@@ -403,23 +403,38 @@ async function swNotify(title, body){
 }
 const sysNotify = swNotify;
 function alarm(times){ let i = 0; const go = () => { ding(); if (++i < times) setTimeout(go, 900); }; go(); }
+const VAPID = "BJv2xQLsfJmN8qfAfefCufLFzRowsFkZ5GNMRiiI0Fe4xyfcvsEwmFe0otDaRj-OKFsf5nmAsEwfNV8pSEUZ2Uk", INBOX = "https://ntfy.sh/cskr-f1d090463d11c997a8d82b652920e3";
+const b64u = s => { const p = "=".repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+async function sendInbox(act, sub){ await fetch(INBOX, {method:"POST", body:JSON.stringify({act, sub:sub.toJSON()})}); }
 $("sub").addEventListener("click", async () => {
+  const reg = await navigator.serviceWorker?.ready.catch(()=>null);
   if (subscribed) {
     subscribed = false; subUI();
     try { localStorage.setItem("radarSub", "0"); } catch(e) {}
+    try { const s = await reg?.pushManager?.getSubscription(); if (s) { await sendInbox("unsub", s).catch(()=>{}); await s.unsubscribe(); } } catch(e) {}
     toast("Известията са спрени", "Натисни пак, за да ги включиш.");
     return;
   }
-  subscribed = true; subUI(); ding();
-  try { localStorage.setItem("radarSub", "1"); } catch(e) {}
-  try { if (window.Notification && Notification.permission === "default") await Notification.requestPermission(); } catch(e) {}
-  toast("Известията са включени", "След 3 секунди идва тестово известие.");
-  setTimeout(async () => {
-    const t = "✅ Известията работят", b = "Ще те известим само при реална промяна: нов статус на билетите в tickets.cska.bg или нов отчет.";
-    await sysNotify(t, b);
-    alarm(2); try { navigator.vibrate?.([200,100,200]); } catch(e) {}
-    toast(t, b);
-  }, 3000);
+  if (!reg || !reg.pushManager || !window.Notification) {
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    toast(ios ? "Първо добави радара на началния екран" : "Този браузър не поддържа известия", ios ? "На iPhone известията работят само от иконката: Сподели → Добави към началния екран, после отвори оттам и натисни пак." : "Пробвай с Chrome или Safari.");
+    if (ios) $("sheet").hidden = false;
+    return;
+  }
+  ding();
+  let perm = Notification.permission;
+  try { if (perm === "default") perm = await Notification.requestPermission(); } catch(e) {}
+  if (perm !== "granted") { toast("Известията са блокирани", "Разреши известията за този сайт от настройките на браузъра и натисни пак."); return; }
+  try {
+    let s = await reg.pushManager.getSubscription();
+    if (!s) s = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(VAPID)});
+    await sendInbox("sub", s);
+    subscribed = true; subUI();
+    try { localStorage.setItem("radarSub", "1"); } catch(e) {}
+    toast("Известията са включени", "След няколко секунди идва тестово известие на телефона. Можеш да затвориш приложението.");
+  } catch(e) {
+    toast("Не успях да включа известията", "Провери интернета и опитай пак след малко.");
+  }
 });
 // мигащо заглавие в таба, когато сайтът е във фонов режим
 const baseTitle = document.title; let blinkT = null;
