@@ -259,7 +259,7 @@ footer p{margin:0 0 6px}
   <div class="wrap">
     <h2 class="up" style="animation-delay:.45s">Календар на мачовете</h2>
     <div class="cal">
-      <div class="up" style="animation-delay:.5s"><h3 class="cond" style="font-size:24px;margin:0 0 12px">Предстоящи</h3><p class="small" style="margin:-6px 0 10px">Първо е мачът, за който следим билетите; след него останалите по дата.</p><ul class="fx" id="fxNext"></ul></div>
+      <div class="up" style="animation-delay:.5s"><h3 class="cond" style="font-size:24px;margin:0 0 12px">Предстоящи</h3><ul class="fx" id="fxNext"></ul></div>
       <div class="up" style="animation-delay:.55s"><h3 class="cond" style="font-size:24px;margin:0 0 12px">Последни мачове в Европа</h3><ul class="fx" id="fxPast"></ul></div>
     </div>
     <p class="small" style="margin:14px 0 0" id="fxNote">Домакинствата са в червено, гостуванията в тъмно. Програмата е по данни от спортните сайтове и може да се промени. Когато клубът пусне билети за следващ домакински мач, радарът минава към него сам.</p>
@@ -445,7 +445,7 @@ function fixtures(){
     else if (!past && x.id && x.id === M.id) right = `<a class="tk" href="#top">Билети ↑</a>`;
     else if (!past && h) right = `<span class="sm">билети: очаквайте</span>`;
     return `<li class="${!past && x.id === M.id ? "cur" : ""}"><div class="day ${h?"":"a"}"><b>${esc(day)}</b><span>${esc(mon)}</span></div><div><div class="opp">${h ? "ЦСКА – " + esc(x.opp) : esc(x.opp) + " – ЦСКА"}</div><div class="sm"><span class="tag ${h?"":"a"}">${h?"Домакин":"Гост"}</span>${esc(x.comp||"")}${past ? "" : " · " + esc(x.tbc ? d.toLocaleString("bg-BG",{weekday:"short", day:"numeric", month:"long", year:"numeric", timeZone:"Europe/Sofia"}) + " (" + x.tbc + ")" : fmtW(d))}${x.venue ? " · " + esc(x.venue) : ""}</div></div>${right}</li>`; };
-  const nx = f.filter(x => new Date(x.d).getTime() + 2*3600e3 > now).sort((a,b) => (b.id === M.id) - (a.id === M.id) || new Date(a.d) - new Date(b.d));
+  const nx = f.filter(x => new Date(x.d).getTime() + 2*3600e3 > now).sort((a,b) => new Date(a.d) - new Date(b.d));
   const ps = f.filter(x => new Date(x.d).getTime() + 2*3600e3 <= now).sort((a,b) => new Date(b.d) - new Date(a.d));
   $("fxNext").innerHTML = nx.length ? nx.map(x => row(x,false)).join("") : "<li><div></div><div>Следващите мачове ще се появят тук, щом бъдат обявени.</div></li>";
   $("fxPast").innerHTML = ps.length ? ps.map(x => row(x,true)).join("") : "<li><div></div><div>Няма изиграни мачове.</div></li>";
