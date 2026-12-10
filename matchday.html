@@ -335,7 +335,7 @@ main,section,header,footer{overflow-x:clip}
 
 /* СНИМКИ, КОИТО СЕ ПРЕЛИВАТ */
 .slides{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.slides i{position:absolute;inset:-4%;background:center/cover no-repeat;opacity:0;transition:opacity 2.2s ease;animation:kb 18s ease-in-out infinite alternate}
+.slides{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}.hero.ph .slides{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%)}.slides i{position:absolute;inset:-4%;background:center/cover no-repeat;opacity:0;transition:opacity 3.2s cubic-bezier(.45,0,.25,1),filter 3.2s ease;filter:blur(6px) saturate(.9);animation:kb 18s ease-in-out infinite alternate}.slides i.on{filter:none}
 .slides i.on{opacity:1}
 @keyframes kb{to{transform:scale(1.08) translate(-1.5%,-1%)}}
 .hero.ph{background:#5a000c}
@@ -362,7 +362,7 @@ main,section,header,footer{overflow-x:clip}
 </head>
 <body>
 <header class="band hero ph" id="top">
-  <div class="slides" aria-hidden="true"><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia2.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmiaSectorG.jpg?width=1000')"></i></div>
+  <div class="slides" aria-hidden="true"><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia2.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/CSKA-Fans-Balgarska-Armia-Stadium.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/New_Bulgarian_Army_Stadium_31-10-2026.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600')"></i></div>
   <div class="wrap">
     <div class="brand up"><img src="icon-192.png" alt="" width="64" height="64"><span class="bgflag" role="img" aria-label="Знамето на България"><i></i><i></i><i></i></span></div>
     <div class="top up" style="animation-delay:.05s">
@@ -389,7 +389,7 @@ main,section,header,footer{overflow-x:clip}
 </section>
 
 <section class="band photo" id="rules">
-  <div class="slides" aria-hidden="true"><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia2.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmiaSectorG.jpg?width=1000')"></i></div>
+  <div class="slides" aria-hidden="true"><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/CSKA-Fans-Balgarska-Armia-Stadium.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/New_Bulgarian_Army_Stadium_31-10-2026.jpg?width=1600')"></i></div>
   <div class="wrap grid2">
     <div class="rv l">
       <h2>Как протича вечерта</h2>
@@ -434,7 +434,7 @@ main,section,header,footer{overflow-x:clip}
 <footer class="band">
   <div class="wrap">
     <p>Неофициална фенска страница. Не е свързана с ПФК ЦСКА София. Информацията е събрана от публикациите на клуба и медиите и може да се промени.</p>
-    <p>Снимки на стадиона: Nicksss93, Wikimedia Commons, лиценз <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+    <p>Снимки на стадиона: Nicksss93 и Biso, Wikimedia Commons, лицензи <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> и <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
     <p class="contact">При проблем се свържете с мен:<br><a href="mailto:alexandar.photography.bg@gmail.com">alexandar.photography.bg@gmail.com</a></p>
   </div>
 </footer>

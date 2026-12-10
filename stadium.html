@@ -335,7 +335,7 @@ main,section,header,footer{overflow-x:clip}
 
 /* СНИМКИ, КОИТО СЕ ПРЕЛИВАТ */
 .slides{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.slides i{position:absolute;inset:-4%;background:center/cover no-repeat;opacity:0;transition:opacity 2.2s ease;animation:kb 18s ease-in-out infinite alternate}
+.slides{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}.hero.ph .slides{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%)}.slides i{position:absolute;inset:-4%;background:center/cover no-repeat;opacity:0;transition:opacity 3.2s cubic-bezier(.45,0,.25,1),filter 3.2s ease;filter:blur(6px) saturate(.9);animation:kb 18s ease-in-out infinite alternate}.slides i.on{filter:none}
 .slides i.on{opacity:1}
 @keyframes kb{to{transform:scale(1.08) translate(-1.5%,-1%)}}
 .hero.ph{background:#5a000c}
@@ -362,7 +362,7 @@ main,section,header,footer{overflow-x:clip}
 </head>
 <body>
 <header class="band hero ph" id="top">
-  <div class="slides" aria-hidden="true"><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia2.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmiaSectorG.jpg?width=1000')"></i></div>
+  <div class="slides" aria-hidden="true"><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia2.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/CSKA-Fans-Balgarska-Armia-Stadium.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/New_Bulgarian_Army_Stadium_31-10-2026.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600')"></i></div>
   <div class="wrap">
     <div class="brand up"><img src="icon-192.png" alt="" width="64" height="64"><span class="bgflag" role="img" aria-label="Знамето на България"><i></i><i></i><i></i></span></div>
     <div class="top up" style="animation-delay:.05s">
@@ -482,7 +482,7 @@ main,section,header,footer{overflow-x:clip}
 </section>
 
 <section class="band photo" id="facilities">
-  <div class="slides" aria-hidden="true"><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia2.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmiaSectorG.jpg?width=1000')"></i></div>
+  <div class="slides" aria-hidden="true"><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/CSKA-Fans-Balgarska-Armia-Stadium.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Substitutes%27_bench,_%22Bulgarian_Army%22_Stadium,_Sofia,_Bulgaria.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/New_Bulgarian_Army_Stadium_31-10-2026.jpg?width=1600')"></i></div>
   <div class="wrap">
     <h2 class="rv">Тоалетни и храна по сектори</h2>
     <div class="grid2">
@@ -541,7 +541,7 @@ main,section,header,footer{overflow-x:clip}
       <li><a href="https://dsport.bg/v-sarceto-na-balgarska-armia-video~225193.html" target="_blank" rel="noopener">Dsport: В сърцето на „Българска армия“</a> (тоалетни и павилиони)</li>
       <li><a href="https://corner.dir.bg/futbol/tsska-s-novo-spirashto-daha-video-za-stadiona-sektor-g-shte-e-unikalen-za-balgariya" target="_blank" rel="noopener">Dir.bg: Сектор Г</a> (конкорс, тоалетни)</li>
       <li><a href="https://dsport.bg/kak-ste-izglezda-gostuvastiat-sektor-na-armiata-video~225196.html" target="_blank" rel="noopener">Dsport: гостуващият сектор</a></li>
-      <li>Снимки: <a href="https://commons.wikimedia.org/wiki/File:StadionBalgarskaArmia2.jpg" target="_blank" rel="noopener">фасадата</a>, <a href="https://commons.wikimedia.org/wiki/File:SectorG-choreography.jpg" target="_blank" rel="noopener">сектор Г срещу Трабзонспор</a> и <a href="https://commons.wikimedia.org/wiki/File:StadionBalgarskaArmiaSectorG.jpg" target="_blank" rel="noopener">видеоекранът зад Г</a>, автор Nicksss93, Wikimedia Commons, CC BY-SA 4.0.</li>
+      <li>Снимки: <a href="https://commons.wikimedia.org/wiki/File:StadionBalgarskaArmia2.jpg" target="_blank" rel="noopener">фасадата</a>, <a href="https://commons.wikimedia.org/wiki/File:SectorG-choreography.jpg" target="_blank" rel="noopener">сектор Г срещу Трабзонспор</a>, <a href="https://commons.wikimedia.org/wiki/File:StadionBalgarskaArmiaSectorG.jpg" target="_blank" rel="noopener">видеоекранът зад Г</a>, <a href="https://commons.wikimedia.org/wiki/File:CSKA-Fans-Balgarska-Armia-Stadium.jpg" target="_blank" rel="noopener">пълният стадион</a> и <a href="https://commons.wikimedia.org/wiki/File:StadionBalgarskaArmia.jpg" target="_blank" rel="noopener">стадионът отвън</a>, автор Nicksss93, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:New_Bulgarian_Army_Stadium_31-10-2026.jpg" target="_blank" rel="noopener">откриването</a> (CC BY-SA 4.0) и <a href="https://commons.wikimedia.org/wiki/File:Substitutes%27_bench,_%22Bulgarian_Army%22_Stadium,_Sofia,_Bulgaria.jpg" target="_blank" rel="noopener">резервните скамейки</a> (CC BY 4.0), автор Biso. Всички са от Wikimedia Commons.</li>
       <li>Карта: © участниците в <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</li>
     </ol>
   </div>
@@ -551,18 +551,18 @@ main,section,header,footer{overflow-x:clip}
 <footer class="band">
   <div class="wrap">
     <p>Неофициална фенска страница. Не е свързана с ПФК ЦСКА София. Информацията е събрана от публикациите на клуба и медиите и може да се промени.</p>
-    <p>Снимки на стадиона: Nicksss93, Wikimedia Commons, лиценз <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+    <p>Снимки на стадиона: Nicksss93 и Biso, Wikimedia Commons, лицензи <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> и <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
     <p class="contact">При проблем се свържете с мен:<br><a href="mailto:alexandar.photography.bg@gmail.com">alexandar.photography.bg@gmail.com</a></p>
   </div>
 </footer>
 <script>
-const P = {facade:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia2.jpg?width=1600", c:"Фасадата на новия стадион, 13.11.2026"}, gch:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600", c:"Сектор Г срещу Трабзонспор, 26.11.2026"}, gsc:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmiaSectorG.jpg?width=1000", c:"Видеоекранът зад сектор Г"}};
+const P = {facade:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia2.jpg?width=1600", c:"Фасадата на новия стадион, 13.11.2026"}, fans:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/CSKA-Fans-Balgarska-Armia-Stadium.jpg?width=1600", c:"Пълният стадион срещу Трабзонспор, 26.11.2026", a:"Nicksss93, CC BY-SA 4.0", g:1}, open:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/New_Bulgarian_Army_Stadium_31-10-2026.jpg?width=1600", c:"Новата „Армия“ в деня на откриването, 31.10.2026", a:"Biso, CC BY-SA 4.0", g:1}, bench:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/Substitutes%27_bench,_%22Bulgarian_Army%22_Stadium,_Sofia,_Bulgaria.jpg?width=1600", c:"Резервните скамейки пред главната трибуна А, 31.10.2026", a:"Biso, CC BY 4.0"}, ext:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia.jpg?width=1200", c:"Стадионът отвън, 13.11.2026", a:"Nicksss93, CC BY-SA 4.0", g:1}, gch:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600", c:"Сектор Г срещу Трабзонспор, 26.11.2026"}, gsc:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmiaSectorG.jpg?width=1000", c:"Видеоекранът зад сектор Г"}};
 const S = {
-  A:{n:"Сектор А", k:"Главна трибуна, запад · 2841 места", ph:["facade"], d:"Главният вход е откъм северозападната фасада. Тук са пунктът за фен карти, ресторантът, фен магазинът и музеят. Трибуната е на четири нива.", li:["Bronze: 1066 места и две зали (север и юг) с храна и напитки. Входове A1 (с кетъринг) и A5.","Silver: споделено VIP пространство в най-голямата зала.","Gold: 20 VIP ложи с тераси.","Platinum: 8 луксозни ложи с отопляеми седалки на терасите."]},
-  V:{n:"Сектор В", k:"Източна трибуна · 4742 места", ph:["facade"], d:"Червени сгъваеми седалки, а с бели е изписано „ЦСКА“, както на старата „Армия“.", li:["2 входа с турникети откъм изток.","4 павилиона за храна и напитки.","4 мъжки и 2 дамски тоалетни."]},
-  G:{n:"Сектор Г", k:"Северна трибуна, зад вратата · 5617 места", ph:["gch","gsc"], d:"Домът на най-запалените фенове. Зад трибуната е видеоекранът на стадиона.", li:["4835 седящи места за мачовете на УЕФА.","2 входа с турникети и 6 входа към блоковете.","Конкорс от 1172 кв. м с 3 павилиона.","2 мъжки, 2 дамски и 2 тоалетни за хора с увреждания.","Блок G17: места за инвалидни колички."]},
-  B:{n:"Сектор Б", k:"Южна трибуна, домакинска част · 3482 места", ph:["facade"], d:"Източната част на южната трибуна е за домакините. Западната е за гостите.", li:["4 входа към трибуната откъм юг.","Павилион и санитарни помещения в конкорса.","Блок B11: места за инвалидни колички.","Под трибуната минава тунел за спешни коли."]},
-  AW:{n:"Гостуващ сектор", k:"Блокове Б6 и Б7, между А и Б · 1858 места", ph:["facade"], d:"2 блока с 3 пътехода, отделени от домакините с 4-метрова ограда от 12-милиметров плексиглас (Lexan) и предпазна мрежа.", li:["Напълно независим вход с турникети.","Зона с контролиран достъп, собствен павилион и тоалетни.","Билетите се разпространяват от гостуващия клуб."]}
+  A:{n:"Сектор А", k:"Главна трибуна, запад · 2841 места", ph:["bench","facade","ext"], d:"Главният вход е откъм северозападната фасада. Тук са пунктът за фен карти, ресторантът, фен магазинът и музеят. Трибуната е на четири нива.", li:["Bronze: 1066 места и две зали (север и юг) с храна и напитки. Входове A1 (с кетъринг) и A5.","Silver: споделено VIP пространство в най-голямата зала.","Gold: 20 VIP ложи с тераси.","Platinum: 8 луксозни ложи с отопляеми седалки на терасите."]},
+  V:{n:"Сектор В", k:"Източна трибуна · 4742 места", ph:["fans","open"], d:"Червени сгъваеми седалки, а с бели е изписано „ЦСКА“, както на старата „Армия“.", li:["2 входа с турникети откъм изток.","4 павилиона за храна и напитки.","4 мъжки и 2 дамски тоалетни."]},
+  G:{n:"Сектор Г", k:"Северна трибуна, зад вратата · 5617 места", ph:["gch","gsc","fans"], d:"Домът на най-запалените фенове. Зад трибуната е видеоекранът на стадиона.", li:["4835 седящи места за мачовете на УЕФА.","2 входа с турникети и 6 входа към блоковете.","Конкорс от 1172 кв. м с 3 павилиона.","2 мъжки, 2 дамски и 2 тоалетни за хора с увреждания.","Блок G17: места за инвалидни колички."]},
+  B:{n:"Сектор Б", k:"Южна трибуна, домакинска част · 3482 места", ph:["fans","open"], d:"Източната част на южната трибуна е за домакините. Западната е за гостите.", li:["4 входа към трибуната откъм юг.","Павилион и санитарни помещения в конкорса.","Блок B11: места за инвалидни колички.","Под трибуната минава тунел за спешни коли."]},
+  AW:{n:"Гостуващ сектор", k:"Блокове Б6 и Б7, между А и Б · 1858 места", ph:["fans","open"], d:"2 блока с 3 пътехода, отделени от домакините с 4-метрова ограда от 12-милиметров плексиглас (Lexan) и предпазна мрежа.", li:["Напълно независим вход с турникети.","Зона с контролиран достъп, собствен павилион и тоалетни.","Билетите се разпространяват от гостуващия клуб."]}
 };
 const E = {
   main:{n:"Главен вход", k:"Сектор А, северозападна фасада", ph:["facade"], li:["Пункт за фен карти: всеки ден 8:00–19:30 ч.","Входът съвпада със стария главен вход на стадиона."]},
@@ -594,8 +594,8 @@ let cur = null, pi = 0;
 function photo(x){
   const list = (x.ph || []).map(k => P[k]); if (!list.length) return "";
   const p = list[pi % list.length];
-  const own = x.ph.length && x.ph[0] !== "facade";
-  return `<figure class="pimg"><img src="${p.u}" alt="${p.c}" onload="this.classList.add('ld')" onerror="this.parentNode.style.display='none'"><figcaption>${p.c}${own ? "" : ". Свободна снимка точно на това място още няма."} · Nicksss93, CC BY-SA 4.0</figcaption>${list.length > 1 ? `<div class="nav2"><button type="button" data-ph="-1" aria-label="Предишна снимка">‹</button><button type="button" data-ph="1" aria-label="Следваща снимка">›</button></div>` : ""}</figure>`;
+  const gen = p.g || p === P.facade;
+  return `<figure class="pimg"><img src="${p.u}" alt="${p.c}" onload="this.classList.add('ld')" onerror="this.parentNode.style.display='none'"><figcaption>${p.c}${gen ? ". Общ изглед: свободна снимка точно на този сектор още няма." : ""} · ${p.a || "Nicksss93, CC BY-SA 4.0"}</figcaption>${list.length > 1 ? `<div class="nav2"><button type="button" data-ph="-1" aria-label="Предишна снимка">‹</button><button type="button" data-ph="1" aria-label="Следваща снимка">›</button></div>` : ""}</figure>`;
 }
 function show(kind, id, keep){
   const x = kind === "s" ? S[id] : E[id]; if (!x) return;
