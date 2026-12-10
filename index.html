@@ -45,6 +45,7 @@ h1,h2,.cond{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;letter-
 .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .chip{font-size:14px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 12px;white-space:nowrap;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .sub{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.2);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);color:#fff;font:700 17px "Sofia Sans",sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 24px rgba(60,0,8,.35);transition:transform .2s,background .2s}
+.sub[hidden]{display:none}
 .sub:hover{transform:translateY(-2px);background:rgba(255,255,255,.3)}
 .sub:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sub.on{background:#fff;color:#8e0716}
@@ -330,7 +331,7 @@ footer p{margin:0 0 6px}
   <h2 id="shT" style="font-size:30px">Радарът на телефона</h2>
   <p style="margin:0 0 12px">Така ще имаш иконка на началния екран и ще го отваряш като приложение. Не ти трябва профил.</p>
   <div class="steps"><div><b>iPhone (Safari)</b><ol><li>Отвори линка в Safari.</li><li>Натисни бутона „Сподели“ (квадратче със стрелка нагоре).</li><li>Избери „Добави към началния екран“ и после „Добави“.</li></ol></div>
-  <div><b>Android (Chrome)</b><ol><li>Отвори линка в Chrome.</li><li>Натисни трите точки горе вдясно.</li><li>Избери „Добавяне към началния екран“ или „Инсталиране“.</li></ol></div></div>
+  <div><b>Android</b><ol><li>Отвори линка в Chrome.</li><li>Натисни трите точки горе вдясно.</li><li>Избери „Инсталиране на приложението“ или „Добавяне към началния екран“.</li><li>В Samsung Internet: менюто ☰ → „Добави страница към“ → „Начален екран“.</li><li>Отвори радара от иконката и натисни „Абонирай се за известия“.</li></ol></div></div>
   <button class="buy" id="shClose" type="button" style="width:100%;border:0;cursor:pointer;margin-top:14px">Разбрах</button>
 </div></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"><b id="toastT"></b><span id="toastB"></span></div>
@@ -571,7 +572,9 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") $("sheet").h
   const btn = $("inst"); let ev = null;
   if (standalone) { btn.hidden = true; $("phone").hidden = true; return; }
   $("phone").hidden = false;
-  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; btn.hidden = false; $("instt").textContent = "Инсталирай приложението"; $("phone").hidden = true; });
+  const android = /Android/i.test(navigator.userAgent);
+  if (android) { btn.hidden = false; $("instt").textContent = "📲 Изтегли приложението"; $("phone").hidden = true; }
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; btn.hidden = false; $("instt").textContent = android ? "📲 Изтегли приложението" : "Инсталирай приложението"; $("phone").hidden = true; });
   btn.addEventListener("click", async () => { if (!ev) { $("sheet").hidden = false; return; } ev.prompt(); try { await ev.userChoice; } catch(e) {} ev = null; btn.hidden = true; });
   addEventListener("appinstalled", () => { btn.hidden = true; $("phone").hidden = true; toast("Готово", "Радарът е на началния екран."); });
 })();
