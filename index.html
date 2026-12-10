@@ -418,7 +418,7 @@ function renderData(){
   $("kOcc").textContent = live.occupancy ? nf(live.occupancy) : "Няма данни";
   $("kSold").textContent = live.sold || "Няма публикувана бройка";
   const chk = live.checked || live.updated;
-  if (chk) $("kUpd").textContent = "Проверено: " + fmtD(new Date(chk)) + " ч. Приложението проверява tickets.cska.bg на всеки " + (inFast(new Date()) ? "3 секунди." : "20 секунди.");
+  if (chk) $("kUpd").textContent = "Проверено: " + fmtD(new Date(chk)) + " ч. Приложението проверява tickets.cska.bg на всеки 20 секунди, а нашият наблюдател " + (inFast(new Date()) ? "на всеки 3 секунди." : "на всеки 20 секунди.");
   const est = Number(live.estSold)||0, lo = Number(live.estLow)||est, hi = Number(live.estHigh)||est;
   $("estTxt").textContent = est ? "≈ " + nf(est) : "още няма";
   $("bigEst").textContent = est ? "≈ " + nf(est) : "0";
@@ -583,7 +583,7 @@ async function pollLive(){
     const ev = ((await r.json()).eventDTOs || []).find(e => e.id === EVENT);
     if (ev) { live = Object.assign({}, live, {status:ev.status, onlyLastSeason:ev.onlyWithLastSeasonTicket, occupancy:ev.stadiumOccupancy, checked:new Date().toISOString()}); renderData(); firstLoad = false; }
   } catch(e) {}
-  setTimeout(pollLive, inFast(new Date()) ? 3000 : 20000);
+  setTimeout(pollLive, 20000);
 }
 async function pollData(){
   try {
