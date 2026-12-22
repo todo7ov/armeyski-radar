@@ -374,6 +374,7 @@ main,section,header,footer{overflow-x:clip}
 .nav a span{white-space:nowrap}
 @media(max-width:560px){.nav{display:flex;width:100%}.nav a{flex:1 1 auto;min-width:0;justify-content:center;padding:0 8px;font-size:13px;gap:5px}.nav svg{width:15px;height:15px}}@media(max-width:430px){.nav svg{display:none}.nav a{padding:0 6px;font-size:13.5px}}
 </style>
+<link rel="stylesheet" href="conductor.css?v=11">
 </head>
 <body>
 <style>
@@ -430,6 +431,7 @@ main,section,header,footer{overflow-x:clip}
 </header>
 <div class="tri"></div>
 <main>
+<section class="conductor" aria-label="Диригентът на трибуните"><div class="conductor-inner"><div><small>От трибуните</small><h2>Диригентът</h2><p>Хореографията на ЦСКА, вдъхновение за армейския радар.</p><label class="conductor-toggle"><input type="checkbox" checked> Светлинен ефект</label></div><figure class="conductor-art"><img src="assets/conductor.png" alt="Хореография на ЦСКА с диригент в червена маска" width="1100" height="733"></figure></div></section>
 <section class="band" id="map">
   <div class="wrap">
     <h2 class="rv">Схема на стадиона</h2>
@@ -605,18 +607,18 @@ main,section,header,footer{overflow-x:clip}
 <script>
 const P = {facade:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia2.jpg?width=1600", c:"Фасадата на новия стадион, 13.11.2026"}, fans:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/CSKA-Fans-Balgarska-Armia-Stadium.jpg?width=1600", c:"Пълният стадион срещу Трабзонспор, 26.11.2026", a:"Nicksss93, CC BY-SA 4.0", g:1}, open:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/New_Bulgarian_Army_Stadium_31-10-2026.jpg?width=1600", c:"Новата „Армия“ в деня на откриването, 31.10.2026", a:"Biso, CC BY-SA 4.0", g:1}, bench:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/Substitutes%27_bench,_%22Bulgarian_Army%22_Stadium,_Sofia,_Bulgaria.jpg?width=1600", c:"Резервните скамейки пред главната трибуна А, 31.10.2026", a:"Biso, CC BY 4.0"}, ext:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia.jpg?width=1200", c:"Стадионът отвън, 13.11.2026", a:"Nicksss93, CC BY-SA 4.0", g:1}, gch:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600", c:"Сектор Г срещу Трабзонспор, 26.11.2026"}, gsc:{u:"https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmiaSectorG.jpg?width=1000", c:"Видеоекранът зад сектор Г"}};
 const S = {
-  A:{n:"Сектор А", k:"Главна трибуна, запад · 2841 места", ph:["bench","facade","ext"], d:"Главният вход е откъм северозападната фасада. Тук са пунктът за фен карти, ресторантът, фен магазинът и музеят. Трибуната е на четири нива.", li:["Bronze: 1066 места и две зали (север и юг) с храна и напитки. Входове A1 (с кетъринг) и A5.","Silver: споделено VIP пространство в най-голямата зала.","Gold: 20 VIP ложи с тераси.","Platinum: 8 луксозни ложи с отопляеми седалки на терасите."]},
-  V:{n:"Сектор В", k:"Източна трибуна · 4742 места", ph:["fans","open"], d:"Червени сгъваеми седалки, а с бели е изписано „ЦСКА“, както на старата „Армия“.", li:["2 входа с турникети откъм изток.","4 павилиона за храна и напитки.","4 мъжки и 2 дамски тоалетни."]},
-  G:{n:"Сектор Г", k:"Северна трибуна, зад вратата · 5617 места", ph:["gch","gsc","fans"], d:"Домът на най-запалените фенове. Зад трибуната е видеоекранът на стадиона.", li:["4835 седящи места за мачовете на УЕФА.","2 входа с турникети и 6 входа към блоковете.","Конкорс от 1172 кв. м с 3 павилиона.","2 мъжки, 2 дамски и 2 тоалетни за хора с увреждания.","Блок G17: места за инвалидни колички."]},
-  B:{n:"Сектор Б", k:"Южна трибуна, домакинска част · 3482 места", ph:["fans","open"], d:"Източната част на южната трибуна е за домакините. Западната е за гостите.", li:["4 входа към трибуната откъм юг.","Павилион и санитарни помещения в конкорса.","Блок B11: места за инвалидни колички.","Под трибуната минава тунел за спешни коли."]},
-  AW:{n:"Гостуващ сектор", k:"Блокове Б6 и Б7, между А и Б · 1858 места", ph:["fans","open"], d:"2 блока с 3 пътехода, отделени от домакините с 4-метрова ограда от 12-милиметров плексиглас (Lexan) и предпазна мрежа.", li:["Напълно независим вход с турникети.","Зона с контролиран достъп, собствен павилион и тоалетни.","Билетите се разпространяват от гостуващия клуб."]}
+  A:{n:"Сектор А", k:"Главна трибуна, запад · 2841 места", ph:["bench"], d:"Главният вход е откъм северозападната фасада. Тук са пунктът за фен карти, ресторантът, фен магазинът и музеят. Трибуната е на четири нива.", li:["Bronze: 1066 места и две зали (север и юг) с храна и напитки. Входове A1 (с кетъринг) и A5.","Silver: споделено VIP пространство в най-голямата зала.","Gold: 20 VIP ложи с тераси.","Platinum: 8 луксозни ложи с отопляеми седалки на терасите."]},
+  V:{n:"Сектор В", k:"Източна трибуна · 4742 места", ph:[], d:"Червени сгъваеми седалки, а с бели е изписано „ЦСКА“, както на старата „Армия“.", li:["2 входа с турникети откъм изток.","4 павилиона за храна и напитки.","4 мъжки и 2 дамски тоалетни."]},
+  G:{n:"Сектор Г", k:"Северна трибуна, зад вратата · 5617 места", ph:["gch","gsc"], d:"Домът на най-запалените фенове. Зад трибуната е видеоекранът на стадиона.", li:["4835 седящи места за мачовете на УЕФА.","2 входа с турникети и 6 входа към блоковете.","Конкорс от 1172 кв. м с 3 павилиона.","2 мъжки, 2 дамски и 2 тоалетни за хора с увреждания.","Блок G17: места за инвалидни колички."]},
+  B:{n:"Сектор Б", k:"Южна трибуна, домакинска част · 3482 места", ph:[], d:"Източната част на южната трибуна е за домакините. Западната е за гостите.", li:["4 входа към трибуната откъм юг.","Павилион и санитарни помещения в конкорса.","Блок B11: места за инвалидни колички.","Под трибуната минава тунел за спешни коли."]},
+  AW:{n:"Гостуващ сектор", k:"Блокове Б6 и Б7, между А и Б · 1858 места", ph:[], d:"2 блока с 3 пътехода, отделени от домакините с 4-метрова ограда от 12-милиметров плексиглас (Lexan) и предпазна мрежа.", li:["Напълно независим вход с турникети.","Зона с контролиран достъп, собствен павилион и тоалетни.","Билетите се разпространяват от гостуващия клуб."]}
 };
 const E = {
   main:{n:"Главен вход", k:"Сектор А, северозападна фасада", ph:["facade"], li:["Пункт за фен карти: всеки ден 8:00–19:30 ч.","Входът съвпада със стария главен вход на стадиона."]},
   a1:{n:"Вход A1", k:"Сектор А", li:["За ниво Bronze с включен кетъринг."]},
   a5:{n:"Вход A5", k:"Сектор А", li:["За ниво Bronze."]},
-  g1:{n:"Вход към сектор Г", k:"Северна страна", ph:["gch"], li:["Един от двата входа с турникети. Вътре има 6 входа към блоковете."]},
-  g2:{n:"Вход към сектор Г", k:"Северна страна", ph:["gch"], li:["Един от двата входа с турникети. Вътре има 6 входа към блоковете."]},
+  g1:{n:"Вход към сектор Г", k:"Северна страна", ph:[], li:["Един от двата входа с турникети. Вътре има 6 входа към блоковете."]},
+  g2:{n:"Вход към сектор Г", k:"Северна страна", ph:[], li:["Един от двата входа с турникети. Вътре има 6 входа към блоковете."]},
   v1:{n:"Вход към сектор В", k:"Източна страна", li:["Един от двата входа с турникети за сектор В."]},
   v2:{n:"Вход към сектор В", k:"Източна страна", li:["Един от двата входа с турникети за сектор В."]},
   b1:{n:"Вход към сектор Б", k:"Южна страна, домакинска част", li:["Домакинската част на Б има 4 входа."]},
@@ -639,10 +641,15 @@ const panel = document.getElementById("panel"), mapc = document.getElementById("
 const chips = `<div class="chips">${[["A","А"],["V","В"],["G","Г"],["B","Б"],["AW","Гости"]].map(c => `<button type="button" data-p="${c[0]}">${c[1]}</button>`).join("")}</div>`;
 let cur = null, pi = 0;
 function photo(x){
-  const list = (x.ph || []).map(k => P[k]); if (!list.length) return "";
+  const list = (x.ph || []).map(k => P[k]); if (!list.length) {
+    if (!Object.values(S).includes(x)) return "";
+    return `<div class="pimg" style="padding:16px"><strong>Снимка на този сектор</strong><p>Все още няма потвърдена свободна снимка за тази зона.</p><a href="https://www.youtube.com/watch?v=y7_xB0iF9AI" target="_blank" rel="noopener">Виж обиколката на сектори Г, В и Б ↗</a></div>`;
+  }
   const p = list[pi % list.length];
-  const gen = p.g || p === P.facade;
-  return `<figure class="pimg"><img src="${p.u}" alt="${p.c}" onload="this.classList.add('ld')" onerror="this.parentNode.style.display='none'"><figcaption>${p.c}${gen ? ". Общ изглед: свободна снимка точно на този сектор още няма." : ""} · ${p.a || "Nicksss93, CC BY-SA 4.0"}</figcaption>${list.length > 1 ? `<div class="nav2"><button type="button" data-ph="-1" aria-label="Предишна снимка">‹</button><button type="button" data-ph="1" aria-label="Следваща снимка">›</button></div>` : ""}</figure>`;
+  const file = p.u.split("Special:FilePath/")[1].split("?")[0];
+  const page = "https://commons.wikimedia.org/wiki/File:" + file;
+  const license = p.a && p.a.includes("4.0") ? (p.a.includes("BY-SA") ? "https://creativecommons.org/licenses/by-sa/4.0/" : "https://creativecommons.org/licenses/by/4.0/") : "https://creativecommons.org/licenses/by-sa/4.0/";
+  return `<figure class="pimg"><img src="${p.u}" alt="${p.c}" onload="this.classList.add('ld')" onerror="this.parentNode.querySelector('figcaption').append(' · Снимката не се зареди. Отвори източника.')"><figcaption>${p.c} · <a href="${page}" target="_blank" rel="noopener">${p.a || "Nicksss93"}</a> · <a href="${license}" target="_blank" rel="noopener">Лиценз</a></figcaption>${list.length > 1 ? `<div class="nav2"><button type="button" data-ph="-1" aria-label="Предишна снимка">‹</button><button type="button" data-ph="1" aria-label="Следваща снимка">›</button></div>` : ""}</figure>`;
 }
 function show(kind, id, keep){
   const x = kind === "s" ? S[id] : E[id]; if (!x) return;

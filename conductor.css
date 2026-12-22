@@ -1,0 +1,16 @@
+.conductor{padding:clamp(16px,3vw,34px) max(5vw,16px);background:#21060d;color:#fff}
+.conductor-inner{max-width:1240px;margin:auto;display:grid;grid-template-columns: minmax(180px,.7fr) minmax(0,1.3fr);align-items:center;gap:clamp(18px,4vw,48px)}
+.conductor h2{color:#fff;margin:0 0 8px;font:900 clamp(30px,5vw,58px)/1 "Sofia Sans Condensed",system-ui,sans-serif}
+.conductor p{margin:0 0 12px;color:#f6dce1}
+.conductor small{color:#e5bfc7;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.conductor-art{margin:0;position:relative;overflow:hidden;border:1px solid #a93c4e;border-radius:20px;isolation:isolate;background:#360a14;box-shadow:0 12px 32px #0005}
+.conductor-art img{width:100%;height:auto;display:block;transition:transform .7s ease}
+.conductor-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#fff3 48%,transparent 65%);transform:translateX(-120%);animation:conductor-light 9s ease-in-out infinite}
+.conductor-art:hover img{transform:scale(1.025)}
+.conductor-toggle{display:inline-flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.conductor-toggle input{accent-color:#e01a3a;width:18px;height:18px}
+.conductor-inner:has(input:not(:checked)) .conductor-art:after{animation:none}
+.conductor-inner:has(input:not(:checked)) .conductor-art img{transform:none}
+@keyframes conductor-light{0%,55%,100%{transform:translateX(-120%)}80%{transform:translateX(120%)}}
+@media(max-width:680px){.conductor-inner{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.conductor-art:after{animation:none}.conductor-art img{transition:none;transform:none!important}}
