@@ -376,6 +376,36 @@ main,section,header,footer{overflow-x:clip}
 </style>
 </head>
 <body>
+<style>
+.radar-next{position:relative;z-index:5;background:#790817;color:#fff;padding:14px max(5vw,16px);font:16px/1.5 system-ui,sans-serif}
+.radar-next-inner{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.radar-next small{display:block;color:#ffced4;font-size:13px}.radar-next b{font-size:clamp(20px,3vw,28px);line-height:1.2}
+.radar-next a{color:white;border:1px solid #ffc1ca;border-radius:20px;padding:7px 14px;text-decoration:none;font-weight:600;display:inline-block}
+.radar-next a:focus-visible{outline:3px solid white;outline-offset:3px}
+</style>
+<aside class="radar-next" aria-label="Следващ мач"><div class="radar-next-inner">
+<div><small>Следващ мач</small><b id="nextName">Дунав – ЦСКА София</b><div id="nextTime">6 февруари 2027 г. · предварителна дата</div></div>
+<div><a href="./">Билети и календар</a> <a href="history.html">Архив</a></div>
+</div></aside>
+<script>
+(function(){
+  var match=null;
+  var name=document.getElementById("nextName"), time=document.getElementById("nextTime");
+  var formatter=new Intl.DateTimeFormat("bg-BG",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Sofia"});
+  function update(){
+    if(!match)return;
+    var kick=new Date(match.kick), left=kick-Date.now();
+    if(!Number.isFinite(left))return;
+    var date=formatter.format(kick), days=Math.max(0,Math.ceil(left/86400000));
+    time.textContent=date+(match.dateOnly ? " · предварително, часът предстои" : " · "+kick.toLocaleTimeString("bg-BG",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Sofia"})+" ч.")+(left>0 ? " · остават "+days+" дни" : "");
+  }
+  fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||!d.match)return;match=d.match;name.textContent=match.home+" – "+match.away;update();
+  }).catch(function(){});
+  setInterval(update,60000);
+})();
+</script>
+
 <header class="band hero ph" id="top">
   <div class="slides" aria-hidden="true"><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia2.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/CSKA-Fans-Balgarska-Armia-Stadium.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/New_Bulgarian_Army_Stadium_31-10-2026.jpg?width=1600')"></i><i style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/SectorG-choreography.jpg?width=1600')"></i></div>
   <div class="wrap">
