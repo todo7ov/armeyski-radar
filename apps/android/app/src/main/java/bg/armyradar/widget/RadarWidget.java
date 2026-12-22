@@ -33,7 +33,12 @@ public class RadarWidget extends AppWidgetProvider {
    byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toString("UTF-8");
   }
  }
- public void onUpdate(Context c,AppWidgetManager m,int[] ids){refresh(c,ids);}
+ public void onUpdate(Context c,AppWidgetManager m,int[] ids){
+  SharedPreferences prefs=c.getSharedPreferences("widget",0);
+  SharedPreferences.Editor e=prefs.edit();
+  for(int id:ids)if(!prefs.contains("mode"+id))e.putString("mode"+id,prefs.getString("defaultMode","auto"));
+  e.apply();refresh(c,ids);
+ }
  public void onReceive(Context c,Intent i){
   if("bg.armyradar.REFRESH".equals(i.getAction())){
    int id=i.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,AppWidgetManager.INVALID_APPWIDGET_ID);
