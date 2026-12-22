@@ -1,6 +1,6 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:background="#340915">
- <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="АРМЕЙСКИ РАДАР" android:textColor="#FF879B" android:textSize="12sp" android:textStyle="bold"/>
- <TextView android:id="@+id/match" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Зареждане…" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold"/>
- <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#F4CED5" android:textSize="14sp"/>
- <TextView android:id="@+id/update" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="6dp" android:text="↻ Обнови" android:textColor="#FFFFFF" android:textSize="13sp"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:background="#340915">
+ <TextView android:id="@+id/heading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="АРМЕЙСКИ РАДАР" android:textColor="#FF879B" android:textSize="12sp" android:textStyle="bold"/>
+ <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="90dp" android:scaleType="centerCrop" android:visibility="gone" android:contentDescription="Снимка на стадиона"/>
+ <TextView android:id="@+id/body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Зареждане…" android:textColor="#FFFFFF" android:textSize="15sp" android:maxLines="6" android:ellipsize="end"/>
+ <TextView android:id="@+id/update" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="4dp" android:text="↻ Обнови" android:textColor="#FFB5C2" android:textSize="12sp"/>
 </LinearLayout>

@@ -1,7 +1,10 @@
 # Windows приложение
 
-`downloads/ArmyRadar.exe` е настолно приложение за 64-битов Windows с .NET Framework 4.8. Показва мача и статуса от публикувания `data.json`, обновява на минута и отваря сайта с бутон.
+Изтегли downloads/ArmyRadar.exe. Приложението показва мача, данните за билети, дневен факт и галерия в собствени прозорци. Обновява се на всеки 15 минути. Връзката към източника на факт е по избор.
 
-Изходният код е в `desktop/Radar.cs`. За компилация използвай C# компилатора от .NET Framework с препратки към System.Windows.Forms, System.Drawing и System.Runtime.Serialization.
+Изисква 64-битов Windows с .NET Framework 4.8 и интернет за актуалните данни. Файлът няма цифров подпис.
 
-Приложението няма цифров подпис. Windows може да покаже предупреждение при стартиране.
+## Компилиране
+```powershell
+& 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe' /nologo /target:winexe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Net.Http.dll /reference:System.Web.Extensions.dll /out:ArmyRadar.exe Radar.cs
+```

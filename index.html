@@ -285,10 +285,12 @@ main,section,header,footer{overflow-x:clip}
 .awaiting #forecastSection,.awaiting #sectors,.awaiting .meter,.awaiting #salesSection,.awaiting #livechip,.awaiting #bought,.awaiting .stub .small:last-child{display:none}
 .awaiting .stub .buy{background:linear-gradient(180deg,#e01a3a,#a50a20)}
 </style>
-<link rel="stylesheet" href="conductor.css?v=11">
+<link rel="stylesheet" href="conductor.css?v=12">
+<script defer src="fan-widgets.js?v=12"></script>
 </head>
 <body>
 <header class="band hero" id="top">
+<div class="conductor-bg" aria-hidden="true"><img src="assets/conductor-cut.png" alt=""></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div>
   <div class="wrap">
     <div class="brand up"><img src="icon-192.png" alt="" width="64" height="64"><span class="bgflag" role="img" aria-label="Знамето на България"><i></i><i></i><i></i></span></div>
@@ -337,8 +339,8 @@ main,section,header,footer{overflow-x:clip}
 <div class="tri"></div>
 
 <main>
-<section class="conductor" aria-label="Диригентът на трибуните"><div class="conductor-inner"><div><small>От трибуните</small><h2>Диригентът</h2><p>Хореографията на ЦСКА, вдъхновение за армейския радар.</p><label class="conductor-toggle"><input type="checkbox" checked> Светлинен ефект</label></div><figure class="conductor-art"><img src="assets/conductor.png" alt="Хореография на ЦСКА с диригент в червена маска" width="1100" height="733"></figure></div></section>
-<section class="band"><div class="wrap"><h2>Приложения</h2><p><a class="pill" href="downloads/ArmyRadar.exe" download>Изтегли за Windows (.exe)</a> <a class="pill" href="https://github.com/todo7ov/armeyski-radar/tree/main/apps">Android и iOS джаджи</a></p><p class="small">Windows приложението показва данните от радара. За мобилните джаджи има изходен код и инструкции за компилиране.</p></div></section>
+
+<section class="band"><div class="wrap"><h2>Приложения</h2><p><a class="pill" href="downloads/ArmyRadar.exe" download>Изтегли за Windows (.exe)</a> <a class="pill" href="https://github.com/todo7ov/armeyski-radar/tree/main/apps">Android и iOS джаджи</a></p><p class="small">Windows приложението показва мача, дневен факт и галерия в собствени прозорци. За мобилните джаджи има изходен код и инструкции за компилиране.</p></div></section>
 <section class="band" id="pendingInfo"><div class="wrap"><div class="glass card"><h2>Билети и прогнози</h2><p>Мачът е отложен. Датата и часът предстои да бъдат обявени. Купените билети важат за новата дата. Прогнозата ще бъде обновена при насрочване.</p><p><a class="pill" href="https://fcdunav.bg/machat-dunav-cska-se-otlaga/">Съобщение на Дунав</a> <a class="pill" href="history.html">Архив и посещаемост</a></p></div></div></section>
 <section class="band" id="forecastSection">
   <div class="wrap grid2">
@@ -445,6 +447,7 @@ main,section,header,footer{overflow-x:clip}
     </div>
   </div>
 </section>
+<section class="band fan-section" id="fan-widget"><div class="wrap"><h2>Армейски изглед</h2><div class="fan-grid"><article class="glass card"><small>Днес от историята</small><p class="fan-fact" id="dailyFact">Зареждане на факта…</p><a id="factSource" hidden target="_blank" rel="noopener">Източник ↗</a></article><article class="glass card"><small>Посещаемост</small><p id="fanOccupancy">Зареждане…</p><div class="fan-track"><i id="fanFill"></i></div></article><article class="glass card fan-gallery"><small>Галерия „Армията“</small><img id="fanImage" alt="Снимка на стадиона" hidden><div class="fan-controls"><button class="pill" id="fanPrev" aria-label="Предишна снимка">‹</button><span id="fanCaption"></span><button class="pill" id="fanNext" aria-label="Следваща снимка">›</button></div></article></div></div></section>
 </main>
 <section class="band">
   <div class="wrap">

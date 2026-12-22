@@ -1,22 +1,55 @@
 import Foundation
-struct RadarResponse: Decodable {
-    let match: RadarMatch
+import UIKit
+
+struct RadarFeed: Decodable {
+    let capacity: Capacity
+    let facts: [Fact]
+    let gallery: [Photo]
+    struct Capacity: Decodable { let league: Int; let uefa: Int }
+    struct Fact: Decodable { let text: String; let source: String }
+    struct Photo: Decodable { let path: String; let title: String }
 }
-struct RadarMatch: Decodable {
-    let home: String
-    let away: String
-    let kick: String?
-    let postponed: Bool?
-    let comp: String?
-    var status: String { postponed == true ? "Отложен · дата предстои" : (kick ?? "Дата предстои") }
+struct RadarData: Decodable {
+    let match: Match
+    let estSold: Int?
+    struct Match: Decodable {
+        let home: String
+        let away: String
+        let comp: String?
+        let venue: String?
+        let kick: String?
+        let postponed: Bool?
+        var homeUpcoming: Bool {
+            guard postponed != true, home.contains("ЦСКА"), venue?.contains("Българска армия") == true,
+                  let kick = kick, let date = ISO8601DateFormatter().date(from: kick) else { return false }
+            return date > Date()
+        }
+    }
 }
 enum RadarAPI {
     static let site = URL(string: "https://todo7ov.github.io/armeyski-radar/")!
-    static func fetch(_ completion: @escaping (RadarMatch?) -> Void) {
-        var request = URLRequest(url: site.appendingPathComponent("data.json"), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
-        URLSession.shared.dataTask(with: request) { data, _, _ in
-            completion(data.flatMap { try? JSONDecoder().decode(RadarResponse.self, from: $0).match })
-        }.resume()
+    static var day: Int { Int(Date().timeIntervalSince1970 / 86400) }
+    static func bytes(_ path: String) async -> Data? {
+        var request = URLRequest(url: site.appendingPathComponent(path), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
+        request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { return nil }
+        return data
+    }
+    static func feed() async -> RadarFeed? {
+        if let data = await bytes("widget-feed.json"), let feed = try? JSONDecoder().decode(RadarFeed.self, from: data) { return feed }
+        guard let url = Bundle.main.url(forResource: "widget-feed", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(RadarFeed.self, from: data)
+    }
+    static func photo(_ path: String) async -> Data? {
+        if let data = await bytes(path) { return data }
+        let name = (path as NSString).lastPathComponent as NSString
+        guard let url = Bundle.main.url(forResource: name.deletingPathExtension, withExtension: name.pathExtension, subdirectory: "WidgetPhotos") else { return nil }
+        return try? Data(contentsOf: url)
+    }
+    static func match() async -> RadarData? {
+        guard let data = await bytes("data.json") else { return nil }
+        return try? JSONDecoder().decode(RadarData.self, from: data)
     }
 }

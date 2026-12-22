@@ -23,7 +23,11 @@ targets:
   RadarWidget:
     type: app-extension
     platform: iOS
-    sources: [Widget, Shared]
+    sources:
+      - Widget
+      - Shared
+      - path: WidgetPhotos
+        type: folder
     info:
       path: Widget/Info.plist
       properties:
