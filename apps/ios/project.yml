@@ -10,7 +10,11 @@ targets:
   ArmyRadar:
     type: application
     platform: iOS
-    sources: [App, Shared]
+    sources:
+      - App
+      - Shared
+      - path: WidgetPhotos
+        type: folder
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: bg.armyradar.app
