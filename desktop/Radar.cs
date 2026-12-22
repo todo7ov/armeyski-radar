@@ -55,7 +55,7 @@ public class RadarWindow : Form {
  picture.Dock=DockStyle.Fill;picture.SizeMode=PictureBoxSizeMode.Zoom;picture.BackColor=Color.FromArgb(28,4,10);gallery.Controls.Add(picture);
  var controls=new FlowLayoutPanel {Dock=DockStyle.Fill};prev.Text="‹";next.Text="›";photoTitle.AutoSize=true;photoTitle.Padding=new Padding(8);controls.Controls.Add(prev);controls.Controls.Add(photoTitle);controls.Controls.Add(next);gallery.Controls.Add(controls);
  prev.Click+=async(s,e)=>await ShowPhoto(-1);next.Click+=async(s,e)=>await ShowPhoto(1);
- var bottom=new FlowLayoutPanel {Dock=DockStyle.Fill};refresh.Text="Обнови";refresh.AutoSize=true;refresh.Click+=async(s,e)=>await LoadData();status.AutoSize=true;status.Padding=new Padding(8);bottom.Controls.Add(refresh);bottom.Controls.Add(status);root.Controls.Add(bottom);
+ var bottom=new FlowLayoutPanel {Dock=DockStyle.Fill};refresh.Text="Обнови";refresh.AutoSize=true;refresh.Click+=async(s,e)=>await LoadData();status.AutoSize=true;status.Padding=new Padding(8);bottom.Controls.Add(refresh);var widget=new Button {Text="Отвори джаджа",AutoSize=true};widget.Click+=(s,e)=>WidgetHost.Current.Open("auto");bottom.Controls.Add(widget);bottom.Controls.Add(status);root.Controls.Add(bottom);
  Shown+=async(s,e)=>await LoadData();timer.Interval=900000;timer.Tick+=async(s,e)=>await LoadData();timer.Start();
  }
  static TabPage Page(TabControl tabs,string name){var p=new TabPage(name){BackColor=Color.FromArgb(55,10,20),ForeColor=Color.White};tabs.TabPages.Add(p);return p;}
@@ -91,5 +91,5 @@ public class RadarWindow : Form {
  var old=picture.Image;picture.Image=new Bitmap(img);if(old!=null)old.Dispose();
  }}catch(Exception){photoTitle.Text=p.title+" · не се зареди";}
  }
- [STAThread] public static void Main(){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new RadarWindow());}
+ [STAThread] public static void Main(string[] args){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);Application.Run(new WidgetHost(args));}
 }
