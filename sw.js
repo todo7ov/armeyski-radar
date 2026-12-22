@@ -1,5 +1,5 @@
 // Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение.
-const CACHE = "radar-v9";
+const CACHE = "radar-v10";
 const NEW = "/armeyski-radar/";
 const SHELL = ["./", "index.html", "stadium.html", "matchday.html", "history.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

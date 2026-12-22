@@ -383,8 +383,8 @@ main,section,header,footer{overflow-x:clip}
 .radar-next a{color:white;border:1px solid #ffc1ca;border-radius:20px;padding:7px 14px;text-decoration:none;font-weight:600;display:inline-block}
 .radar-next a:focus-visible{outline:3px solid white;outline-offset:3px}
 </style>
-<aside class="radar-next" aria-label="Следващ мач"><div class="radar-next-inner">
-<div><small>Следващ мач</small><b id="nextName">Дунав – ЦСКА София</b><div id="nextTime">6 февруари 2027 г. · предварителна дата</div></div>
+<aside class="radar-next" aria-label="Статус на мача"><div class="radar-next-inner">
+<div><small id="nextLabel">Отложен мач</small><b id="nextName">Дунав – ЦСКА София</b><div id="nextTime">Отложен · новата дата предстои</div></div>
 <div><a href="./">Билети и календар</a> <a href="history.html">Архив</a></div>
 </div></aside>
 <script>
@@ -394,6 +394,8 @@ main,section,header,footer{overflow-x:clip}
   var formatter=new Intl.DateTimeFormat("bg-BG",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Sofia"});
   function update(){
     if(!match)return;
+    document.getElementById("nextLabel").textContent=match.postponed ? "Отложен мач" : "Следващ мач";
+    if(match.postponed){time.textContent="Отложен · новата дата и часът предстоят";return;}
     var kick=new Date(match.kick), left=kick-Date.now();
     if(!Number.isFinite(left))return;
     var date=formatter.format(kick), days=Math.max(0,Math.ceil(left/86400000));
