@@ -19,6 +19,13 @@ struct RadarData: Decodable {
         let venue: String?
         let kick: String?
         let postponed: Bool?
+        var status: String {
+            if postponed == true { return "Мачът е отложен. Датата предстои да бъде обявена." }
+            if let kick = kick, let date = ISO8601DateFormatter().date(from: kick) {
+                return date.formatted(date: .abbreviated, time: .shortened)
+            }
+            return comp ?? "Няма обявен час."
+        }
         var homeUpcoming: Bool {
             guard postponed != true, home.contains("ЦСКА"), venue?.contains("Българска армия") == true,
                   let kick = kick, let date = ISO8601DateFormatter().date(from: kick) else { return false }

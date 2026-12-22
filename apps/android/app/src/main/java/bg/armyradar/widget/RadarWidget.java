@@ -19,6 +19,7 @@ import java.text.NumberFormat;
 import java.util.Locale;
 
 public class RadarWidget extends AppWidgetProvider {
+ protected String preferredMode(){return "auto";}
  static final String SITE="https://todo7ov.github.io/armeyski-radar/";
  static final ExecutorService POOL=Executors.newCachedThreadPool();
  static byte[] read(String url) throws Exception {
@@ -36,7 +37,7 @@ public class RadarWidget extends AppWidgetProvider {
  public void onUpdate(Context c,AppWidgetManager m,int[] ids){
   SharedPreferences prefs=c.getSharedPreferences("widget",0);
   SharedPreferences.Editor e=prefs.edit();
-  for(int id:ids)if(!prefs.contains("mode"+id))e.putString("mode"+id,prefs.getString("defaultMode","auto"));
+  for(int id:ids)if(!prefs.contains("mode"+id))e.putString("mode"+id,preferredMode());
   e.apply();refresh(c,ids);
  }
  public void onReceive(Context c,Intent i){

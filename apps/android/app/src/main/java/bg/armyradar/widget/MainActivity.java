@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
   caption.setText(p.getString("title"));}catch(Exception ignored){}}
  void pin(String mode){AppWidgetManager m=AppWidgetManager.getInstance(this);
   if(!m.isRequestPinAppWidgetSupported()){Toast.makeText(this,"Добави джаджата от началния екран.",Toast.LENGTH_LONG).show();return;}
-  getSharedPreferences("widget",0).edit().putString("defaultMode",mode).apply();
-  m.requestPinAppWidget(new ComponentName(this,RadarWidget.class),null,null);
+  Class<?> provider=mode.equals("fact")?FactWidget.class:mode.equals("photo")?PhotoWidget.class:RadarWidget.class;
+  m.requestPinAppWidget(new ComponentName(this,provider),null,null);
  }
 }
