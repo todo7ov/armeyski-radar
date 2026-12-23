@@ -1,0 +1,188 @@
+import * as WebPush from "@portable/web-push";
+
+const SITE_ORIGIN = "https://todo7ov.github.io";
+const DATA_URL = "https://todo7ov.github.io/armeyski-radar/data.json";
+const TICKETS_API = "https://tickets.cska.bg/web/api/event/v1/OccurrenceQuery/GetOccurrencesFiltered";
+const STATE_KEY = "ticket-status-v1";
+
+function json(data, status=200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "access-control-allow-origin": SITE_ORIGIN,
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "content-type",
+      "cache-control": "no-store"
+    }
+  });
+}
+
+function corsOptions() {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "access-control-allow-origin": SITE_ORIGIN,
+      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-headers": "content-type",
+      "access-control-max-age": "86400"
+    }
+  });
+}
+
+async function hashEndpoint(endpoint) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint));
+  return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+
+function vapid(env) {
+  if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY || !env.VAPID_SUBJECT) {
+    throw new Error("Missing VAPID secrets");
+  }
+  return {
+    subject: env.VAPID_SUBJECT,
+    publicKey: env.VAPID_PUBLIC_KEY,
+    privateKey: env.VAPID_PRIVATE_KEY
+  };
+}
+
+async function sendToAll(env, message) {
+  let cursor;
+  let sent = 0;
+  let removed = 0;
+  do {
+    const page = await env.SUBSCRIPTIONS.list({ prefix: "sub:", cursor, limit: 100 });
+    for (const key of page.keys) {
+      const raw = await env.SUBSCRIPTIONS.get(key.name);
+      if (!raw) continue;
+      try {
+        const subscription = JSON.parse(raw);
+        const result = await WebPush.send({
+          subscription,
+          payload: JSON.stringify(message),
+          vapid: vapid(env),
+          ttl: 3600,
+          urgency: "high"
+        });
+        if (result.kind === "gone") {
+          await env.SUBSCRIPTIONS.delete(key.name);
+          removed++;
+        } else {
+          sent++;
+        }
+      } catch (error) {
+        const status = Number(error?.status || error?.response?.status || 0);
+        if (status === 404 || status === 410 || error?.name === "InvalidInputError") {
+          await env.SUBSCRIPTIONS.delete(key.name);
+          removed++;
+        } else {
+          console.error("Push send failed", status, String(error));
+        }
+      }
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  console.log("Push delivery", { sent, removed });
+}
+
+async function checkTickets(env) {
+  const dataResponse = await fetch(DATA_URL, { cf: { cacheTtl: 0, cacheEverything: false } });
+  if (!dataResponse.ok) throw new Error("Cannot read radar data: " + dataResponse.status);
+  const data = await dataResponse.json();
+  const eventId = data?.match?.id;
+  if (!eventId) {
+    console.log("No active match ID in data.json; waiting for the next match.");
+    return;
+  }
+
+  const response = await fetch(TICKETS_API, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ sportSectionIds: ["CK-RpmzWzQiU_8"] })
+  });
+  if (!response.ok) throw new Error("Ticket API returned " + response.status);
+  const result = await response.json();
+  const event = (result.eventDTOs || []).find(item => item.id === eventId);
+  if (!event) throw new Error("Event not found in ticket API: " + eventId);
+
+  const state = {
+    eventId,
+    status: event.status,
+    onlyLastSeason: event.onlyWithLastSeasonTicket,
+    checkedAt: new Date().toISOString()
+  };
+  const previous = await env.SUBSCRIPTIONS.get(STATE_KEY, "json");
+  await env.SUBSCRIPTIONS.put(STATE_KEY, JSON.stringify(state));
+
+  // Establish a baseline on first run; do not send a misleading first notification.
+  if (!previous || previous.eventId !== state.eventId) {
+    console.log("Ticket status baseline stored", state);
+    return;
+  }
+  if (previous.status === state.status && previous.onlyLastSeason === state.onlyLastSeason) return;
+
+  let title = "Промяна в продажбата на билети";
+  let body = "Провери актуалния статус в Армейския билетен радар.";
+  if (state.status === 3 && state.onlyLastSeason === false) {
+    title = "Билетите са в свободна продажба!";
+    body = "Потвърдено от tickets.cska.bg. Вече можеш да провериш наличностите.";
+  } else if (state.status === 3 && state.onlyLastSeason === true) {
+    title = "Продажбата за абонати започна";
+    body = "Потвърдено от tickets.cska.bg. Провери условията за достъп.";
+  } else if (state.status === 7) {
+    title = "Статусът на билетите се промени";
+    body = "tickets.cska.bg отново показва „Очаквайте скоро“. Следи радара за нова информация.";
+  } else {
+    title = "Промяна в статуса на билетите";
+    body = "Системата на tickets.cska.bg отчита нов статус. Отвори радара за подробности.";
+  }
+  await sendToAll(env, { title, body, url: "https://todo7ov.github.io/armeyski-radar/" });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "OPTIONS") return corsOptions();
+    if (request.headers.get("origin") !== SITE_ORIGIN) return json({ error: "Origin not allowed" }, 403);
+
+    if (request.method === "GET" && url.pathname === "/config") {
+      if (!env.VAPID_PUBLIC_KEY) return json({ error: "Push is not configured" }, 503);
+      return json({ publicKey: env.VAPID_PUBLIC_KEY });
+    }
+
+    if (request.method === "POST" && url.pathname === "/subscribe") {
+      try {
+        const subscription = await request.json();
+        if (!subscription?.endpoint?.startsWith("https://") || !subscription?.keys?.p256dh || !subscription?.keys?.auth) {
+          return json({ error: "Invalid push subscription" }, 400);
+        }
+        const id = await hashEndpoint(subscription.endpoint);
+        await env.SUBSCRIPTIONS.put("sub:" + id, JSON.stringify(subscription));
+        return json({ ok: true });
+      } catch (error) {
+        return json({ error: String(error) }, 400);
+      }
+    }
+
+    if (request.method === "POST" && url.pathname === "/unsubscribe") {
+      try {
+        const body = await request.json();
+        if (!body?.endpoint?.startsWith("https://")) return json({ error: "Invalid endpoint" }, 400);
+        const id = await hashEndpoint(body.endpoint);
+        await env.SUBSCRIPTIONS.delete("sub:" + id);
+        return json({ ok: true });
+      } catch (error) {
+        return json({ error: String(error) }, 400);
+      }
+    }
+
+    if (request.method === "GET" && url.pathname === "/health") {
+      return json({ ok: true, service: "armeyski-radar-push" });
+    }
+    return json({ error: "Not found" }, 404);
+  },
+
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(checkTickets(env).catch(error => console.error("Scheduled check failed", String(error))));
+  }
+};
