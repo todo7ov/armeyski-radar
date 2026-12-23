@@ -2,8 +2,10 @@ import * as WebPush from "@portable/web-push";
 
 const SITE_ORIGIN = "https://todo7ov.github.io";
 const DATA_URL = "https://todo7ov.github.io/armeyski-radar/data.json";
+const SEASON_CARDS_URL = "https://todo7ov.github.io/armeyski-radar/season-cards.json";
 const TICKETS_API = "https://tickets.cska.bg/web/api/event/v1/OccurrenceQuery/GetOccurrencesFiltered";
 const STATE_KEY = "ticket-status-v1";
+const SEASON_STATE_KEY = "season-card-threshold-v1";
 
 function json(data, status=200) {
   return new Response(JSON.stringify(data), {
@@ -83,6 +85,47 @@ async function sendToAll(env, message) {
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
   console.log("Push delivery", { sent, removed });
+}
+
+
+async function checkSeasonCards(env) {
+  const response = await fetch(SEASON_CARDS_URL, { cf: { cacheTtl: 0, cacheEverything: false } });
+  if (!response.ok) throw new Error("Cannot read season card data: " + response.status);
+  const data = await response.json();
+  const count = Number(data?.count);
+  if (!Number.isFinite(count) || count < 0) throw new Error("Invalid season card count");
+  const previous = await env.SUBSCRIPTIONS.get(SEASON_STATE_KEY, "json");
+  const previousLevel = Number.isFinite(previous?.lastNotifiedLevel)
+    ? previous.lastNotifiedLevel
+    : Math.floor(Number(previous?.count || count) / 500);
+  if (!previous) {
+    await env.SUBSCRIPTIONS.put(SEASON_STATE_KEY, JSON.stringify({
+      count,
+      lastNotifiedLevel: Math.floor(count / 500),
+      checkedAt: new Date().toISOString()
+    }));
+    console.log("Season card threshold baseline stored", count);
+    return;
+  }
+  const currentLevel = Math.floor(count / 500);
+  const crossed = [];
+  for (let level = Math.max(previousLevel + 1, 32); level <= currentLevel; level++) crossed.push(level * 500);
+  if (crossed.length) {
+    const last = crossed[crossed.length - 1];
+    await sendToAll(env, {
+      title: "Ново ниво при абонаментните карти!",
+      body: "Независимата оценка премина " + last.toLocaleString("bg-BG") +
+        " карти за сезон 2026/27. Следващото важно ниво е " +
+        (last + 500).toLocaleString("bg-BG") + ".",
+      url: "https://todo7ov.github.io/armeyski-radar/"
+    });
+    console.log("Season card threshold crossed", crossed);
+  }
+  await env.SUBSCRIPTIONS.put(SEASON_STATE_KEY, JSON.stringify({
+    count,
+    lastNotifiedLevel: Math.max(previousLevel, currentLevel),
+    checkedAt: new Date().toISOString()
+  }));
 }
 
 async function checkTickets(env) {
@@ -186,6 +229,11 @@ export default {
   },
 
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(checkTickets(env).catch(error => console.error("Scheduled check failed", String(error))));
+    ctx.waitUntil(Promise.allSettled([
+      checkTickets(env),
+      checkSeasonCards(env)
+    ]).then(results => results.forEach((result, index) => {
+      if (result.status === "rejected") console.error(index === 0 ? "Ticket check failed" : "Season card check failed", String(result.reason));
+    })));
   }
 };
