@@ -1,5 +1,6 @@
 import WidgetKit
 import SwiftUI
+import UIKit
 
 struct SeasonEntry: TimelineEntry {
     let date: Date
