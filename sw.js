@@ -1,4 +1,4 @@
-// Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение.
+// Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение. Mobile/security audit.
 const CACHE = "radar-v20";
 const NEW = "/armeyski-radar/";
 const SHELL = ["./", "index.html", "stadium.html", "matchday.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "fan-widgets.js", "quiz.html", "quiz-data.js"];
