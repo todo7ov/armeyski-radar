@@ -1,5 +1,5 @@
 // Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение.
-const CACHE = "radar-v45";
+const CACHE = "radar-v46";
 const NEW = "/armeyski-radar/";
 const SHELL = ["./", "index.html", "scenarios.html", "stadium.html", "matchday.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "fan-widgets.js", "quiz.html", "quiz-data.js", "games.html"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -16,7 +16,7 @@ self.addEventListener("fetch", e => {
   }).catch(() => caches.match(e.request, {ignoreSearch: true})));
 });
 self.addEventListener("push", e => {
-  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {body: e.data && e.data.text()}; }
+  let d = {}; let raw = ""; try { raw = e.data ? e.data.text() : ""; } catch (x) {} try { d = raw ? JSON.parse(raw) : {}; } catch (x) { d = {body: raw}; }
   e.waitUntil(self.registration.showNotification(d.title || "Армейски билетен радар", {
     body: d.body || "Ново от tickets.cska.bg", icon: "icon-192.png", badge: "icon-192.png",
     tag: "radar-" + Date.now(), vibrate: [200, 100, 200, 100, 300], data: {url: d.url || "./"}
