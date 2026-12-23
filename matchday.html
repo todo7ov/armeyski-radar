@@ -398,6 +398,13 @@ table{max-width:100%}
   .answer:hover,.buy:hover,.sub:hover,.cta .go:hover{transform:none}
 }
 
+
+/* Animated navigation indicator */
+.nav{position:relative;isolation:isolate}
+.nav .nav-indicator{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(60,0,8,.3);pointer-events:none}
+.nav a{position:relative;z-index:1}
+.nav a[aria-current=page]{background:transparent!important;box-shadow:none!important;color:#8e0716}
+@media(prefers-reduced-motion:reduce){.nav .nav-indicator{display:none}.nav a[aria-current=page]{background:#fff!important;box-shadow:0 6px 18px rgba(60,0,8,.3)!important}}
 </style>
 <style id="radar-page-transitions">
 @view-transition { navigation: auto; }
@@ -606,5 +613,39 @@ document.querySelectorAll(".slides").forEach((box, j) => {
 });
 </script>
 
+
+/* Smoothly slide the white active-page marker between navigation items */
+(()=>{
+ const nav=document.querySelector('nav.nav[aria-label="Страници"]');
+ if(!nav)return;
+ const links=[...nav.querySelectorAll('a')];
+ const active=nav.querySelector('a[aria-current="page"]');
+ if(!active)return;
+ const key='armyRadarNavMove';
+ const pathOf=a=>{try{return new URL(a.getAttribute('href'),location.href).pathname}catch(e){return ''}};
+ links.forEach((a,i)=>a.addEventListener('click',()=>{
+   const target=pathOf(a);
+   if(!target||target===location.pathname)return;
+   try{sessionStorage.setItem(key,JSON.stringify({from:i,to:target}))}catch(e){}
+ }));
+ let saved=null;
+ try{saved=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key)}catch(e){}
+ const to=links.indexOf(active);
+ if(!saved||saved.to!==location.pathname||!Number.isInteger(saved.from)||saved.from===to||!links[saved.from]||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const fromRect=links[saved.from].getBoundingClientRect();
+ const toRect=active.getBoundingClientRect();
+ const navRect=nav.getBoundingClientRect();
+ const dx=fromRect.left-toRect.left,dy=fromRect.top-toRect.top;
+ const marker=document.createElement('span');marker.className='nav-indicator';
+ marker.style.left=(toRect.left-navRect.left)+'px';marker.style.top=(toRect.top-navRect.top)+'px';
+ marker.style.width=toRect.width+'px';marker.style.height=toRect.height+'px';nav.appendChild(marker);
+ if(typeof marker.animate==='function'){
+   const animation=marker.animate([
+     {transform:'translate('+dx+'px,'+dy+'px)',width:fromRect.width+'px',height:fromRect.height+'px'},
+     {transform:'translate(0,0)',width:toRect.width+'px',height:toRect.height+'px'}
+   ],{duration:560,easing:'cubic-bezier(.22,.8,.25,1)',fill:'both'});
+   animation.onfinish=()=>{marker.style.transform='none';marker.style.width=toRect.width+'px';marker.style.height=toRect.height+'px';animation.cancel()};
+ }
+})();
 </body>
 </html>
