@@ -1,0 +1,96 @@
+name: Update season card counter
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: season-card-counter
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout published site
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 1
+
+      - name: Fetch and parse public tracker
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          URL = "https://cskaonly.com/season-cards"
+
+          class TextExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.parts = []
+              def handle_data(self, data):
+                  if data.strip():
+                      self.parts.append(data.strip())
+
+          request = Request(URL, headers={"User-Agent": "Armeyski-Radar/1.0 (+https://todo7ov.github.io/armeyski-radar/)"})
+          with urlopen(request, timeout=25) as response:
+              page = response.read().decode("utf-8", errors="replace")
+
+          parser = TextExtractor()
+          parser.feed(page)
+          text = re.sub(r"\\s+", " ", " ".join(parser.parts)).replace("\\xa0", " ")
+
+          count_match = re.search(r"Продадени карти\\s+([0-9][0-9 ]*)", text, re.IGNORECASE)
+          capacity_match = re.search(r"([0-9]+(?:[.,][0-9]+)?)\\s*%\\s+от общо\\s+([0-9][0-9 ]*)\\s+места", text, re.IGNORECASE)
+          updated_match = re.search(r"Към\\s+([0-9]{2}\\.[0-9]{2}\\.[0-9]{4}\\s*г\\.,\\s*[0-9]{2}:[0-9]{2})", text, re.IGNORECASE)
+          change_match = re.search(r"Продадени карти.*?([+-]\\s*[0-9]+)\\s+днес", text, re.IGNORECASE)
+
+          if not (count_match and capacity_match and updated_match):
+              raise SystemExit("Could not reliably read the current counter from the source page; keeping the previous published value.")
+
+          count = int(re.sub(r"\\D", "", count_match.group(1)))
+          capacity = int(re.sub(r"\\D", "", capacity_match.group(2)))
+          percentage = float(capacity_match.group(1).replace(",", "."))
+          change = int(re.sub(r"\\s", "", change_match.group(1))) if change_match else 0
+
+          if count < 0 or capacity <= 0 or count > capacity:
+              raise SystemExit("The source returned an invalid count; refusing to publish it.")
+
+          data = {
+              "season": "2026/27",
+              "count": count,
+              "capacity": capacity,
+              "percentage": round(percentage, 2),
+              "changeToday": change,
+              "sourceUpdated": updated_match.group(1),
+              "source": "CSKAOnly",
+              "sourceUrl": URL,
+              "methodUrl": "https://cskaonly.com/method",
+              "isOfficial": False,
+              "note": "Независима оценка по наличността в билетната карта; не е официален отчет на клуба."
+          }
+
+          Path("season-cards.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          print(f"Parsed {count:,} / {capacity:,}; source timestamp: {data['sourceUpdated']}")
+          PY
+
+      - name: Commit only when the source has new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- season-cards.json; then
+            echo "No new source data."
+            exit 0
+          fi
+          git add season-cards.json
+          git commit -m "Update 2026/27 season card counter"
+          git push origin HEAD:gh-pages
