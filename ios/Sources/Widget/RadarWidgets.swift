@@ -151,6 +151,12 @@ struct SeasonWidgetView: View {
                 ProgressView(value: min(1, Double(entry.count) / Double(entry.capacity)))
                     .tint(.red)
             }
+            if !entry.updated.isEmpty {
+                Text("Източник: " + entry.updated)
+                    .font(.system(size: 7))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
             if entry.stale { Text("Данните не са обновени").font(.system(size: 8)).foregroundStyle(.secondary) }
         }
         .padding()
