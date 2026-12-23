@@ -601,7 +601,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
 /* преливане на снимките */
 document.querySelectorAll(".slides").forEach((box, j) => {
   const im = [...box.children]; if (!im.length) return; let i = j % im.length; im[i].classList.add("on");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || im.length < 2) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches || document.hidden || im.length < 2) return;
   setInterval(() => { im[i].classList.remove("on"); i = (i + 1) % im.length; im[i].classList.add("on"); }, 7000 + j * 900);
 });
 </script>
