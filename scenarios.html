@@ -110,6 +110,24 @@ footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;b
   .opponent-indicator,.venue-indicator,.path-indicator,.opponent-tabs button,.venue-tabs button,.path-tabs button,.away-stadium{transition:none!important;animation:none!important}
 }
 </style>
+
+<style id="mobile-performance-optimisation">
+@media (max-width: 820px), (pointer: coarse) {
+  html { scroll-behavior: auto !important; }
+  body { background-attachment: scroll !important; }
+  .site-shell { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: 0 2px 8px rgba(0,0,0,.14) !important; }
+  .glass, .card, .panel, .chip, .livechip, .nav, .topbar, .modal, .sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .blob, .holo-sheen, .holo-sheen::after, .flag, .status i, .livechip i, .meter .fill::after, .sub::after, .tl li.now:before { animation: none !important; }
+  .blob { filter: none !important; opacity: .28 !important; }
+  .glass, .card, .panel, .home-link-card, .scenario-pinned { box-shadow: 0 3px 12px rgba(30,0,8,.12) !important; }
+  .rv, .up, body > header.hero, body > header.ph, body > main { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; animation: none !important; }
+  .tilt, .tilt > .ticket { transform: none !important; transform-style: flat !important; }
+  * { -webkit-tap-highlight-color: transparent; }
+}
+@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+  * { scroll-behavior: auto !important; }
+}
+</style>
 </head>
 <body>
 <div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Армейски радар – начална страница"><img src="icon-192.png" alt="Армейски радар"><span class="site-brand-flag" aria-label="Българско знаме"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Основна навигация"><a href="./" data-page="home"><span>Билети</span></a><a href="stadium.html" data-page="stadium"><span>Стадионът</span></a><a href="matchday.html" data-page="matchday"><span>В деня на мача</span></a><a href="games.html" data-page="games"><span>Игри</span></a></nav></div></div>
