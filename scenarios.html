@@ -52,6 +52,31 @@ select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:1
 footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;background:#1d0b0d}footer .wrap{color:#f2dede}
 @media(max-width:700px){body{padding-top:112px}.site-shell{position:fixed;z-index:1000;inset:0 0 auto;background:rgba(78,5,16,.96);color:#fff}.site-shell-inner{width:100%;padding:7px 10px 9px;min-height:0;display:grid;gap:5px}.site-brand{display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:900}.site-brand img{width:34px;height:34px;border-radius:10px}.site-brand-flag{display:flex;flex-direction:column;width:24px;height:17px;overflow:hidden}.site-brand-flag i{flex:1}.site-brand-flag i:nth-child(1){background:#fff}.site-brand-flag i:nth-child(2){background:#00966e}.site-brand-flag i:nth-child(3){background:#d6262e}.site-nav{width:100%;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.site-nav a{min-height:42px;padding:4px 2px;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#fff;text-decoration:none;font-size:10px}.site-nav a[aria-current=page]{background:#fff;color:#8e0716}.grid{grid-template-columns:1fr}.points{grid-template-columns:repeat(2,1fr)}.table{font-size:12px}.table th,.table td{padding:8px 5px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Еднакъв плъзгащ се бял индикатор за избор домакин/гост */
+.venue-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;min-height:54px;border:1px solid var(--line);border-radius:999px;background:var(--soft);isolation:isolate}
+.venue-tabs button{position:relative;z-index:1;min-height:46px;padding:10px 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:800 14px/1.1 "Sofia Sans",sans-serif;cursor:pointer;transition:color .3s ease,transform .3s ease}
+.venue-tabs button[aria-pressed=true]{color:var(--red)}
+.venue-tabs button:active{transform:scale(.97)}
+.venue-indicator{position:absolute;z-index:0;left:4px;top:4px;bottom:4px;width:calc(50% - 6px);border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(50,0,8,.16);transition:transform .42s cubic-bezier(.22,.85,.25,1)}
+.venue-tabs[data-active="away"] .venue-indicator{transform:translateX(calc(100% + 4px))}
+.venue-tabs button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.away-stadium{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0;overflow:hidden;margin:16px 0 0;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:0 16px 40px rgba(90,0,15,.12);animation:scenarioResultIn .38s ease both}
+.away-stadium[hidden]{display:none}
+.away-stadium-image{min-height:250px;background:#25070c}
+.away-stadium-image img{display:block;width:100%;height:100%;min-height:250px;object-fit:cover}
+.away-stadium-info{padding:clamp(16px,2.4vw,25px)}
+.away-stadium-info .tag{margin-bottom:8px}
+.away-stadium-info h3{font:900 clamp(23px,3vw,31px)/1.08 "Sofia Sans Condensed","Arial Narrow",sans-serif;margin:0 0 7px}
+.away-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.away-stats>div{padding:12px;border-radius:13px;background:var(--soft);display:grid;gap:3px}
+.away-stats strong{font:900 clamp(23px,3vw,30px)/1 "Sofia Sans Condensed",sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.away-stats span{font-size:11px;color:var(--muted);font-weight:700}
+.away-note{font-size:12px;line-height:1.45;color:var(--muted);margin:0 0 10px}
+.stadium-source{font-size:13px;font-weight:800;color:var(--red);text-decoration:none}
+.stadium-source:hover{text-decoration:underline}
+@media(max-width:700px){.away-stadium{grid-template-columns:1fr}.away-stadium-image,.away-stadium-image img{min-height:190px;height:190px}.venue-tabs button{font-size:12px;padding-inline:6px}}
+@media(prefers-reduced-motion:reduce){.venue-indicator{transition:none!important}}
 </style>
 </head>
 <body>
@@ -75,7 +100,7 @@ footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;b
 <p class="muted">Според наличната информация възможните съперници са Цървена звезда и Гент. Жребият предстои. Затова това са сценарии, а не потвърдена двойка.</p>
 <div class="grid" style="margin-top:18px">
 <div class="field opponent-field"><label>Възможен съперник</label><div class="opponent-tabs" id="opponentTabs" data-active="redstar" role="group" aria-label="Избери възможен съперник"><span class="opponent-indicator" id="opponentIndicator" aria-hidden="true"></span><button type="button" data-opponent="redstar" aria-pressed="true">Цървена звезда</button><button type="button" data-opponent="gent" aria-pressed="false">Гент</button></div><input id="opponent" type="hidden" value="redstar"></div>
-<div class="field"><label for="venue">Първи мач</label><select id="venue"><option value="home">ЦСКА е домакин</option><option value="away">ЦСКА е гост</option></select></div>
+<div class="field"><label>Първи мач</label><div class="venue-tabs" id="venueTabs" data-active="home" role="group" aria-label="Избери домакинство или гостуване"><span class="venue-indicator" aria-hidden="true"></span><button type="button" data-venue="home" aria-pressed="true">ЦСКА е домакин</button><button type="button" data-venue="away" aria-pressed="false">ЦСКА е гост</button></div><input id="venue" type="hidden" value="home"></div>
 </div>
 <div class="result" aria-live="polite">
 <small id="euroLabel">Сценарий · Цървена звезда</small>
@@ -83,7 +108,7 @@ footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;b
 <p id="euroText">Съперник с опит и физическа мощ. Домакинството в първия мач дава възможност ЦСКА да наложи темпото, но ще е важно да не оставя пространства.</p>
 <span class="pill" id="euroTag">Предизвикателство</span>
 </div>
-<div class="callout"><strong>Как да четеш анализа:</strong> това е качествена спортна оценка, а не коефициент или обещание за резултат. Не публикуваме измислени проценти за победа. След жребия и при потвърдени състави анализът може да се обнови с реалните данни.</div>
+<article class="away-stadium" id="awayStadium" hidden aria-live="polite"><div class="away-stadium-image"><img id="awayStadiumImage" src="https://euronews.al/en/wp-content/uploads/2025/06/497888202_1195111822628730_746102173805263802_n-1024x747-1.jpg" alt="Стадион „Райко Митић“ в Белград" loading="lazy"></div><div class="away-stadium-info"><span class="tag">ГОСТУВАНЕ · СТАДИОН И СЕКТОР ЗА ГОСТИ</span><h3 id="awayStadiumName">Стадион „Райко Митић“ · Белград</h3><p class="muted" id="awayStadiumDescription">Домакинският стадион на Цървена звезда.</p><div class="away-stats"><div><strong id="awayCapacity">49 167</strong><span>публикуван капацитет</span></div><div><strong id="awayAllocation">≈ 2 458</strong><span>ориентир за гостуващи фенове</span></div></div><p class="away-note" id="awayNote">Ориентировъчна сметка по правилото за минимум 5% от UEFA spectator capacity. Това не е потвърдена квота за конкретния мач.</p><a class="stadium-source" id="awayStadiumSource" href="https://www.crvenazvezdafk.com/en/klub/stadion-rajko-mitic" target="_blank" rel="noopener">Информация за стадиона ↗</a></div></article><div class="callout"><strong>Как да четеш анализа:</strong> това е качествена спортна оценка, а не коефициент или обещание за резултат. Не публикуваме измислени проценти за победа. След жребия и при потвърдени състави анализът може да се обнови с реалните данни.</div>
 </article>
 <article class="card">
 <h2>Как се развива двубоят според първия резултат?</h2>
@@ -163,7 +188,24 @@ tabs.forEach(btn=>btn.addEventListener('click',()=>{
  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
 }));
-const opponent=document.getElementById('opponent'),venue=document.getElementById('venue');
+const opponent=document.getElementById("opponent"),venue=document.getElementById("venue");
+const venueTabs=document.getElementById("venueTabs");
+const awayStadiumData={
+ redstar:{name:"Стадион „Райко Митић“ · Белград",description:"Домакинският стадион на Цървена звезда, познат и като „Маракана“. ЦСКА би гостувал в Белград.",capacity:49167,allocation:2458,image:"https://euronews.al/en/wp-content/uploads/2025/06/497888202_1195111822628730_746102173805263802_n-1024x747-1.jpg",alt:"Стадион „Райко Митић“ в Белград",source:"https://www.crvenazvezdafk.com/en/klub/stadion-rajko-mitic",sourceText:"Официална страница на Цървена звезда"},
+ gent:{name:"Planet Group Arena · Гент",description:"Домакинският стадион на KAA Gent в Гент, Белгия. ЦСКА би гостувал на този стадион.",capacity:20000,allocation:1000,image:"https://img.static-rmg.be/a/view/q75/w/h/7311803/gantoise-stade-png.png",alt:"Planet Group Arena в Гент",source:"https://visit.gent.be/en/see-do/kaa-gent-football-stadium",sourceText:"Visit Gent · информация за арената"}
+};
+function updateAwayStadium(){
+ const box=document.getElementById("awayStadium"),isAway=venue.value==="away";box.hidden=!isAway;if(!isAway)return;
+ const d=awayStadiumData[opponent.value];
+ document.getElementById("awayStadiumName").textContent=d.name;
+ document.getElementById("awayStadiumDescription").textContent=d.description;
+ document.getElementById("awayCapacity").textContent=d.capacity.toLocaleString("bg-BG");
+ document.getElementById("awayAllocation").textContent="≈ "+d.allocation.toLocaleString("bg-BG");
+ const img=document.getElementById("awayStadiumImage");img.src=d.image;img.alt=d.alt;
+ const link=document.getElementById("awayStadiumSource");link.href=d.source;link.textContent=d.sourceText+" ↗";
+ document.getElementById("awayNote").textContent="Ориентирът е 5% от публикувания капацитет: около "+d.allocation.toLocaleString("bg-BG")+" места. Регламентът на Лигата на конференциите изисква минимум 5% от UEFA spectator capacity; официалната квота за конкретния мач може да се различава и се потвърждава от клубовете и организатора.";
+}
+venueTabs.querySelectorAll("button[data-venue]").forEach(button=>button.addEventListener("click",()=>{venue.value=button.dataset.venue;venueTabs.dataset.active=venue.value;venueTabs.querySelectorAll("button[data-venue]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));updateEurope();updateAwayStadium();}));
 const opponentTabs=document.getElementById('opponentTabs');
 function setOpponent(value){opponent.value=value;opponentTabs.dataset.active=value;opponentTabs.querySelectorAll('button[data-opponent]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.opponent===value)));updateEurope();updatePath();}
 opponentTabs.querySelectorAll('button[data-opponent]').forEach(button=>button.addEventListener('click',()=>setOpponent(button.dataset.opponent)));
@@ -179,7 +221,7 @@ function updateEurope(){
  if(!red&&home){title.textContent='Отворен и напълно игрови двубой';body.textContent='Гент е силен белгийски съперник, но домакинството може да помогне на ЦСКА да наложи интензитет. Ключови ще са пресата и бързото връщане след загуба на топката.';tag.textContent='Равностоен сценарий';}
  if(!red&&!home){title.textContent='Сложно гостуване, но с път към добър резултат';body.textContent='Гент разполага с качество и скорост. ЦСКА ще трябва да бъде търпелив, да избягва грешки при изнасянето и да търси пространства зад защитата.';tag.textContent='Предизвикателство';}
 }
-venue.addEventListener('change',updateEurope);
+venue.addEventListener('change',()=>{venueTabs.dataset.active=venue.value;venueTabs.querySelectorAll('button[data-venue]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.venue===venue.value)));updateEurope();updateAwayStadium();});
 const legButtons=[...document.querySelectorAll('#firstLeg button')];
 const tie={
  win:['Преднина преди реванша','ЦСКА ще има аванс. В реванша е важно да запази компактност и да не се прибира прекалено рано.'],
@@ -200,7 +242,7 @@ function updatePoints(){
  document.getElementById('pointsSummary').textContent=wins+' победи, '+draws+' равенства и '+losses+' загуби · +'+extra+' точки. ЦСКА би стигнал '+total+' точки, ако конкурентите не добавят точки през същия период.';
 }
 results.forEach(x=>x.addEventListener('change',updatePoints));
-opponentTabs.dataset.active=opponent.value;updateEurope();updatePoints();updatePath();
+opponentTabs.dataset.active=opponent.value;venueTabs.dataset.active=venue.value;updateEurope();updateAwayStadium();updatePoints();updatePath();
 })();
 </script>
 </body></html>
