@@ -28,14 +28,22 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 .lineup-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.formation{font:900 24px "Sofia Sans Condensed",sans-serif;color:var(--red)}.slots{display:grid;gap:9px}.slot{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:10px}.slot label{font-size:13px;font-weight:800;color:var(--mut)}select{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:light-dark(#fff,#271017);color:var(--ink);font:600 14px "Sofia Sans",sans-serif}
 .lineup-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.lineup-count{font-size:13px;color:var(--mut);margin:10px 0 0}
 .penalty-score{display:flex;justify-content:space-between;gap:12px;margin:12px 0}.scorebox{flex:1;padding:12px;border-radius:13px;background:light-dark(#fff0f1,#2d1017);text-align:center}.scorebox b{display:block;font:900 30px "Sofia Sans Condensed",sans-serif}.scorebox span{font-size:12px;color:var(--mut)}
-.goal{position:relative;height:172px;margin:14px 0;border:8px solid #eee;border-bottom:0;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#ffffff1a 0 2px,transparent 2px 22px),repeating-linear-gradient(0deg,#ffffff1a 0 2px,transparent 2px 22px),linear-gradient(180deg,#16834f,#08603b);overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff55}
-.goal:after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:100%;background:#ffffff35;pointer-events:none}
-.goal:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 20px,#ffffff20 20px 21px),repeating-linear-gradient(0deg,transparent 0 20px,#ffffff20 20px 21px);opacity:.5;pointer-events:none}
-.net-flash{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 15%,#ffffffb0,transparent 58%)}
-.goal.goal-scored .net-flash{animation:netRipple .72s ease-out}
-.goal.goal-scored{animation:goalShake .42s ease-out}
-@keyframes netRipple{0%{opacity:0;transform:scale(.88)}20%{opacity:.9}100%{opacity:0;transform:scale(1.08)}}
+.arena{position:relative;isolation:isolate;width:100%;height:clamp(280px,43vw,430px);margin:18px 0 14px;overflow:hidden;border-radius:18px;background:#0b1720;box-shadow:0 22px 48px #02070b80,inset 0 0 0 1px #ffffff35}
+.arena-backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.arena-light{position:absolute;z-index:-1;top:-18%;width:40%;height:75%;background:radial-gradient(ellipse,#fff5c7aa 0%,#fff5c744 22%,transparent 72%);filter:blur(8px);pointer-events:none}
+.arena-light-left{left:-12%}.arena-light-right{right:-12%}
+.goal-net{position:absolute;left:50%;bottom:13%;width:min(72%,650px);height:63%;transform:translateX(-50%);filter:drop-shadow(0 10px 12px #0009)}
+.keeper{position:absolute;z-index:3;left:50%;top:46%;width:clamp(62px,10vw,104px);height:auto;transform:translate(-50%,-50%);transform-origin:50% 82%;filter:drop-shadow(0 10px 8px #0009);transition:left .28s cubic-bezier(.2,.8,.2,1),transform .3s ease}
+.keeper.dive-left{transform:translate(-75%,-40%) rotate(-58deg)}.keeper.dive-right{transform:translate(-25%,-40%) rotate(58deg)}.keeper.dive-center{transform:translate(-50%,-35%) scale(1.08)}
+.ball{position:absolute;z-index:4;left:50%;bottom:7%;width:clamp(25px,4.4vw,43px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 7px 5px #000b);transition:left .43s cubic-bezier(.16,.78,.28,1),bottom .43s cubic-bezier(.16,.78,.28,1),transform .43s ease}
+.ball svg{display:block;width:100%;height:auto}
+.net-flash{position:absolute;inset:12% 13% 14%;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 45%,#fff8d8a8,transparent 66%)}
+.arena.goal-scored .net-flash{animation:netRipple .78s ease-out}
+.arena.goal-scored{animation:goalShake .42s ease-out}
+.arena.goal-saved .goal-net{animation:netRipple .5s ease-out}
+@keyframes netRipple{0%{opacity:0;transform:scale(.88)}18%{opacity:.95}100%{opacity:0;transform:scale(1.1)}}
 @keyframes goalShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}}
+@media(max-width:600px){.arena{height:300px;border-radius:14px}.goal-net{width:84%;height:59%;bottom:16%}.keeper{top:47%;width:76px}.ball{width:31px;bottom:7%}}
 @keyframes pageRise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
 .hero{animation:pageRise .62s cubic-bezier(.2,.8,.25,1) both}
 .game{animation:pageRise .62s cubic-bezier(.2,.8,.25,1) both}
@@ -75,7 +83,59 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 </section>
 <section class="game" id="penalties"><span class="game-tag">Игра 03 · Реакция</span><h2>Дузпи</h2><p class="game-intro">Вкарай колкото можеш! Бий без лимит, а серията приключва само когато вратарят спаси. Най-дългата ти поредица от голове остава като личен рекорд на телефона.</p>
 <div class="penalty-score"><div class="scorebox"><b id="goals">0</b><span>ГОЛА</span></div><div class="scorebox"><b id="shots">0</b><span>УДАРИ</span></div><div class="scorebox"><b id="best">0</b><span>РЕКОРД</span></div></div>
-<div class="goal" id="goalArea" aria-label="Футболна врата"><div class="net-flash" id="netFlash"></div><div class="keeper" id="keeper">🧤</div><div class="ball" id="ball">⚽</div></div><div class="kick-options" id="kickOptions"><button class="btn" data-dir="left">Ляво</button><button class="btn" data-dir="center">Център</button><button class="btn" data-dir="right">Дясно</button></div>
+<div class="arena" id="goalArea" aria-label="Дузпа на стадион Българска армия">
+<svg class="arena-backdrop" viewBox="0 0 960 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <linearGradient id="nightSky" x2="0" y2="1"><stop stop-color="#08111f"/><stop offset=".62" stop-color="#18263a"/><stop offset="1" stop-color="#304a49"/></linearGradient>
+ <linearGradient id="standRed" x2="0" y2="1"><stop stop-color="#7f1727"/><stop offset=".5" stop-color="#40111d"/><stop offset="1" stop-color="#170b13"/></linearGradient>
+ <linearGradient id="turf" x2="0" y2="1"><stop stop-color="#20784d"/><stop offset="1" stop-color="#073c2b"/></linearGradient>
+ <radialGradient id="floodGlow"><stop stop-color="#fff9d8" stop-opacity=".85"/><stop offset=".22" stop-color="#fff2b0" stop-opacity=".28"/><stop offset="1" stop-color="#fff2b0" stop-opacity="0"/></radialGradient>
+ <pattern id="crowd" width="17" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="2" fill="#e9d8d0" opacity=".8"/><circle cx="10" cy="8" r="2.3" fill="#b92339" opacity=".95"/><circle cx="15" cy="3" r="1.7" fill="#f3eee1" opacity=".7"/><circle cx="6" cy="13" r="1.8" fill="#2f5260"/></pattern>
+ <pattern id="goalMesh" width="18" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L18 16M18 0L0 16" stroke="#fff" stroke-opacity=".46" stroke-width="1"/></pattern>
+ <filter id="softBlur"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="960" height="470" fill="url(#nightSky)"/>
+<ellipse cx="145" cy="55" rx="190" ry="175" fill="url(#floodGlow)"/><ellipse cx="820" cy="55" rx="190" ry="175" fill="url(#floodGlow)"/>
+<path d="M0 105L150 72L310 91L480 66L650 91L810 72L960 105V300H0Z" fill="#18202c"/>
+<path d="M0 126L150 96L310 115L480 90L650 115L810 96L960 126V304H0Z" fill="url(#standRed)"/>
+<path d="M0 143L150 115L310 134L480 109L650 134L810 115L960 143V283H0Z" fill="url(#crowd)" opacity=".96"/>
+<path d="M0 215L160 184L315 200L480 176L645 200L800 184L960 215V322H0Z" fill="#32101c" opacity=".72"/>
+<path d="M0 220L160 189L315 205L480 181L645 205L800 189L960 220V322H0Z" fill="url(#crowd)" opacity=".86"/>
+<path d="M0 282L170 252L320 269L480 245L640 269L790 252L960 282V350H0Z" fill="#140e17"/>
+<path d="M0 290L170 260L320 277L480 253L640 277L790 260L960 290V350H0Z" fill="url(#crowd)" opacity=".68"/>
+<g opacity=".95"><path d="M80 0V82M880 0V82" stroke="#66717a" stroke-width="9"/><path d="M37 65H125M835 65H923" stroke="#e9e4ce" stroke-width="8" stroke-linecap="round"/><g fill="#fff4c9"><circle cx="45" cy="65" r="5"/><circle cx="65" cy="65" r="5"/><circle cx="85" cy="65" r="5"/><circle cx="105" cy="65" r="5"/><circle cx="855" cy="65" r="5"/><circle cx="875" cy="65" r="5"/><circle cx="895" cy="65" r="5"/><circle cx="915" cy="65" r="5"/></g></g>
+<path d="M0 347Q480 300 960 347V470H0Z" fill="url(#turf)"/>
+<path d="M0 388Q480 338 960 388" fill="none" stroke="#d7f0dc" stroke-opacity=".25" stroke-width="2"/>
+<path d="M0 425Q480 375 960 425" fill="none" stroke="#d7f0dc" stroke-opacity=".18" stroke-width="2"/>
+<path d="M480 350V470" stroke="#e8f4e9" stroke-opacity=".22" stroke-width="2"/>
+<path d="M0 354H960" stroke="#e8f4e9" stroke-opacity=".24" stroke-width="2"/>
+<rect x="305" y="146" width="350" height="36" rx="5" fill="#100b12" stroke="#b48b60" stroke-width="2"/>
+<text x="480" y="170" text-anchor="middle" fill="#f8eee0" font-size="21" font-family="Arial,sans-serif" font-weight="900" letter-spacing="4">БЪЛГАРСКА АРМИЯ</text>
+<g opacity=".9"><rect x="0" y="320" width="960" height="16" fill="#090d13"/><path d="M0 320H960" stroke="#d3b58a" stroke-opacity=".65" stroke-width="2"/><text x="80" y="332" fill="#f5eee5" font-size="10" font-family="Arial" letter-spacing="3">ЦСКА</text><text x="880" y="332" fill="#f5eee5" font-size="10" text-anchor="end" font-family="Arial" letter-spacing="3">САМО ЦСКА</text></g>
+</svg>
+<div class="arena-light arena-light-left"></div><div class="arena-light arena-light-right"></div>
+<svg class="goal-net" viewBox="0 0 620 270" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="postMetal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b9c3cb"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#7d8992"/></linearGradient><filter id="postShadow"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".65"/></filter></defs>
+<path d="M25 255V20Q25 10 38 10H582Q595 10 595 20V255" fill="url(#goalMesh)" stroke="#dce4e8" stroke-width="3" opacity=".9"/>
+<path d="M25 255V18H595V255" fill="none" stroke="url(#postMetal)" stroke-width="13" stroke-linejoin="round" filter="url(#postShadow)"/>
+<path d="M36 28H584M36 60H584M36 92H584M36 124H584M36 156H584M36 188H584M36 220H584M90 20V255M155 20V255M220 20V255M285 20V255M350 20V255M415 20V255M480 20V255M545 20V255" stroke="#fff" stroke-opacity=".46" stroke-width="1.4"/>
+<path d="M25 255H595" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+</svg>
+<div class="keeper" id="keeper" aria-label="Вратар">
+<svg viewBox="0 0 120 150" role="img" aria-hidden="true">
+<defs><linearGradient id="keeperShirt" x2="0" y2="1"><stop stop-color="#f6f1e8"/><stop offset=".5" stop-color="#b7c0c5"/><stop offset="1" stop-color="#626e7a"/></linearGradient><linearGradient id="keeperShorts" x2="0" y2="1"><stop stop-color="#d71936"/><stop offset="1" stop-color="#710d22"/></linearGradient></defs>
+<ellipse cx="60" cy="143" rx="36" ry="6" fill="#06150f" opacity=".55"/>
+<path d="M43 91L30 132L48 136L61 104L74 136L91 132L78 91Z" fill="#161d28" stroke="#0a0e14" stroke-width="2"/>
+<path d="M40 77L34 99L86 99L80 77Z" fill="url(#keeperShorts)"/>
+<path d="M42 35Q60 25 78 35L89 78Q60 91 31 78Z" fill="url(#keeperShirt)" stroke="#303b48" stroke-width="2"/>
+<path d="M41 43L20 62L9 43L17 35L31 48L38 39M79 43L100 62L111 43L103 35L89 48L82 39" fill="none" stroke="#d8e0e5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4 35L14 27L23 38L14 48Z M97 38L106 27L116 35L106 48Z" fill="#f4d45a" stroke="#6b5521" stroke-width="2"/>
+<circle cx="60" cy="20" r="15" fill="#c99573" stroke="#7c5845" stroke-width="2"/>
+<path d="M45 17Q48 1 63 5Q77 6 76 18L72 13L50 13Z" fill="#25252b"/>
+</svg></div>
+<div class="ball" id="ball" aria-label="Футболна топка"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ballWhite" cx="32%" cy="24%"><stop stop-color="#fff"/><stop offset=".72" stop-color="#e7edf0"/><stop offset="1" stop-color="#8f9aa4"/></radialGradient><filter id="ballShadow"><feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".65"/></filter></defs><circle cx="50" cy="50" r="43" fill="url(#ballWhite)" stroke="#59636b" stroke-width="2" filter="url(#ballShadow)"/><path d="M50 29L63 38L58 53H42L37 38Z M50 7L61 12L63 25L50 29L37 25L39 12Z M89 38L82 51L68 53L63 38L72 27L85 28Z M75 82L62 88L51 78L58 64L73 63L82 74Z M25 82L18 71L27 59L42 64L49 78L38 88Z M11 38L18 28L32 27L37 38L32 53L18 51Z" fill="#18212b"/><path d="M39 12L50 7L61 12L72 27M85 28L89 38L82 51M82 74L75 82L62 88M38 88L25 82L18 71M18 28L11 38L18 51" fill="none" stroke="#65717a" stroke-width="2"/></svg></div>
+<div class="net-flash" id="netFlash"></div>
+</div><div class="kick-options" id="kickOptions"><button class="btn" data-dir="left">Ляво</button><button class="btn" data-dir="center">Център</button><button class="btn" data-dir="right">Дясно</button></div>
 <div class="game-result" id="penaltyResult" aria-live="polite">Избери посока за първия удар.</div><button class="btn secondary" id="restartPenalty" type="button">Нова серия</button>
 </section>
 
@@ -113,26 +173,37 @@ function playSound(kind){
  }catch(e){}
 }
 const daily=[
-{n:"Христо Стоичков",c:["През 1994 г. печели най-престижното индивидуално отличие във футбола.","Същата година става голмайстор на световното първенство в САЩ.","В ЦСКА играе в средата на 80-те и началото на 90-те години."]},
-{n:"Петър Жеков",c:["През 1969 г. печели европейската „Златна обувка“.","Известен е с изключителната си резултатност като централен нападател.","Една от големите голмайсторски легенди на ЦСКА."]},
-{n:"Емил Костадинов",c:["През 1993 г. отбелязва решаващия гол срещу Франция в Париж.","Играе като нападател и е част от силни поколения на ЦСКА.","Известен е с мощния си удар и решаващите голове."]},
-{n:"Трифон Иванов",c:["Известен е с прозвището „Железния“.","Защитник е и е сред най-разпознаваемите български футболисти от 90-те.","Играе за ЦСКА и националния отбор на България."]},
-{n:"Димитър Якимов",c:["Една от големите фигури на ЦСКА през 60-те години.","Играе като атакуващ футболист и е известен с техниката си.","Част е от отбора, достигнал полуфинал в турнира за КЕШ през 1967 г."]}
+{n:"Димитър Якимов",period:"1960/61–1972/73",c:["През сезон 1970/71 отбелязва 32 гола за ЦСКА.","Известен е с фината си техника и играта зад нападателя.","Наричан е „Митата“ и е сред най-големите фигури на клуба през 60-те и началото на 70-те."]},
+{n:"Аспарух Никодимов",period:"1963/64–1974/75",c:["Като футболист има над 370 мача за ЦСКА.","По-късно става треньор и води отбора до европейски полуфинали.","Познат е на феновете като Паро."]},
+{n:"Петър Жеков",period:"1968/69–1974/75",c:["През 1969 г. печели европейската „Златна обувка“.","Вкарва 144 гола в първенството с екипа на ЦСКА.","Една от най-резултатните централни фигури в историята на клуба."]},
+{n:"Георги Велинов",period:"1978/79–1986/87; 1991/92–1992/93",c:["Печели отличието Футболист №1 на България за 1981 г.","Вратар е и има над 10 сезона с участия за ЦСКА.","Феновете го познават с прякора Джони."]},
+{n:"Спас Джевизов",period:"1976/77–1983/84",c:["През сезон 1980/81 записва 48 мача за ЦСКА.","Нападател е и е сред голмайсторите на отбора в началото на 80-те.","Става шампион с ЦСКА четири пъти като футболист."]},
+{n:"Стойчо Младенов",period:"1980/81–1985/86",c:["През сезон 1981/82 отбелязва 33 гола за ЦСКА във всички турнири.","Нападател е и по-късно се връща в клуба като треньор.","Наричан е Екзекутора на Ливърпул заради голове в европейските мачове."]},
+{n:"Георги Славков",period:"1979/80; 1982/83–1985/86",c:["Печели европейската „Златна обувка“ през 1981 г. с екипа на Тракия.","Играе като атакуващ полузащитник и нападател.","За ЦСКА има силни сезони през 80-те, включително 1983/84 и 1984/85."]},
+{n:"Христо Стоичков",period:"1984/85–1989/90; 1997/98",c:["През 1989/90 отбелязва 45 гола за ЦСКА във всички турнири.","През 1994 г. печели „Златната топка“.","Известен е като Камата и играе по лявото крило и в нападение."]},
+{n:"Емил Костадинов",period:"1984/85–1989/90; 1997/98",c:["През 1993 г. отбелязва решаващия гол срещу Франция в Париж.","Играе като дясно крило и нападател.","Известен е с прозвището „Екзекуторът на петлите“."]},
+{n:"Любослав Пенев",period:"1984/85–1989/90; 2001/02",c:["През сезон 1988/89 отбелязва 31 гола за ЦСКА.","Висок централен нападател е и е част от силното поколение в края на 80-те.","Връща се в ЦСКА и през сезон 2001/02."]},
+{n:"Трифон Иванов",period:"1988/89–1991/92; 1994/95; 1997/98",c:["Защитник е и е известен с прозвището „Железния“.","Играе за ЦСКА в края на 80-те и в няколко по-късни периода.","Част е от националния отбор, стигнал до четвъртото място на Мондиал 1994."]},
+{n:"Ивайло Андонов",period:"1991/92–1993/94; 1996/97–1997/98",c:["През сезон 1993/94 отбелязва 30 гола за ЦСКА.","Нападател е и се завръща в отбора през лятото на 1996 г.","Част е от шампионския състав през 1996/97."]},
+{n:"Димитър Бербатов",period:"1998/99–2000/01",c:["Вкарва 16 гола в сезон 1999/00 за ЦСКА.","Дебютира за първия отбор в края на 1998 г.","По-късно играе за Байер Леверкузен, Тотнъм и Манчестър Юнайтед."]},
+{n:"Емил Гъргоров",period:"2002/03–2005/06; 2007/08; 2010/11; 2013/14",c:["Известен е с прякора Бадема.","Играе като атакуващ полузащитник и крило и е капитан на ЦСКА.","Има над 200 мача за клуба и се връща в няколко отделни периода."]},
+{n:"Тодор Янчев",period:"2000/01–2004/05; 2007/08–2013/14",c:["Дефанзивен халф е и дългогодишен капитан на ЦСКА.","Има над 380 мача за клуба.","Играе в два основни периода, с кратко прекъсване между тях."]},
+{n:"Кирил Десподов",period:"2016/17–2018/19",c:["През 2018 г. е избран за Футболист №1 на България.","Играе по крилата и в нападение.","В ЦСКА записва три сезона преди трансфера си в Италия."]}
 ];
 const names=daily.map(x=>x.n);
 let order=[],round=0,clue=0,points=0,finished=false,wrong=[];
 const dateKey=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Sofia",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function startGuess(){order=shuffle(daily.map((_,i)=>i));round=0;points=0;loadGuess()}
+function startGuess(){order=shuffle(daily.map((_,i)=>i)).slice(0,5);round=0;points=0;loadGuess()}
 function loadGuess(){clue=0;finished=false;wrong=[];renderGuess()}
 function renderGuess(){
- const q=daily[order[round]]; $("guessRound").textContent="Рунд "+(round+1)+" от 5";$("guessPoints").textContent=points+" т.";
+ const q=daily[order[round]]; $("guessRound").textContent="Рунд "+(round+1)+" от 5 · нов подбор от различни сезони";$("guessPoints").textContent=points+" т.";
  $("clueLabel").textContent="Подсказка "+(clue+1)+" · "+(3-clue)+" "+((3-clue)===1?"точка":"точки");$("clueText").textContent=q.c[clue];
- const opts=shuffle([...names.filter(n=>n!==q.n).slice(0,3),q.n]);const box=$("guessOptions");box.innerHTML="";
+ const opts=shuffle([...shuffle(names.filter(n=>n!==q.n)).slice(0,3),q.n]);const box=$("guessOptions");box.innerHTML="";
  opts.forEach(n=>{const b=document.createElement("button");b.type="button";b.className="option";b.textContent=n;b.disabled=finished||wrong.includes(n);b.addEventListener("click",()=>answerGuess(n,b));box.appendChild(b)});
  $("guessStatus").textContent=finished?$("guessStatus").textContent:"";$("nextClue").hidden=finished||clue===2;$("nextRound").hidden=!finished;
 }
-function answerGuess(n,b){if(finished)return;const q=daily[order[round]];if(n===q.n){playSound("correct");points+=3-clue;finished=true;$("guessPoints").textContent=points+" т.";$("guessStatus").textContent="Точно! "+q.n+" · +"+(3-clue)+" точки.";$("guessStatus").style.color="var(--green)";b.classList.add("correct");$("guessOptions").querySelectorAll("button").forEach(x=>x.disabled=true);$("nextClue").hidden=true;$("nextRound").textContent=round===4?"Резултат":"Следващ рунд";$("nextRound").hidden=false;}else{playSound("wrong");wrong.push(n);b.classList.add("wrong");b.disabled=true;$("guessStatus").textContent="Не е този. Опитай пак или отвори следваща подсказка.";$("guessStatus").style.color="var(--red)";if(wrong.length===3){finished=true;$("guessStatus").textContent="Правилният отговор е: "+q.n;$("nextClue").hidden=true;$("nextRound").textContent=round===4?"Резултат":"Следващ рунд";$("nextRound").hidden=false;$("guessOptions").querySelectorAll("button").forEach(x=>x.disabled=true);}}}
+function answerGuess(n,b){if(finished)return;const q=daily[order[round]];if(n===q.n){playSound("correct");points+=3-clue;finished=true;$("guessPoints").textContent=points+" т.";$("guessStatus").textContent="Точно! "+q.n+" · +"+(3-clue)+" точки. Период в ЦСКА: "+q.period+".";$("guessStatus").style.color="var(--green)";b.classList.add("correct");$("guessOptions").querySelectorAll("button").forEach(x=>x.disabled=true);$("nextClue").hidden=true;$("nextRound").textContent=round===4?"Резултат":"Следващ рунд";$("nextRound").hidden=false;}else{playSound("wrong");wrong.push(n);b.classList.add("wrong");b.disabled=true;$("guessStatus").textContent="Не е този. Опитай пак или отвори следваща подсказка.";$("guessStatus").style.color="var(--red)";if(wrong.length===3){finished=true;$("guessStatus").textContent="Правилният отговор е: "+q.n+" · Период в ЦСКА: "+q.period+".";$("nextClue").hidden=true;$("nextRound").textContent=round===4?"Резултат":"Следващ рунд";$("nextRound").hidden=false;$("guessOptions").querySelectorAll("button").forEach(x=>x.disabled=true);}}}
 $("nextClue").addEventListener("click",()=>{if(clue<2){playSound("click");clue++;wrong=[];renderGuess();}});
 $("nextRound").addEventListener("click",()=>{if(round<4){playSound("click");round++;loadGuess()}else{playSound("end");$("guessStatus").textContent="Край на играта! Резултат: "+points+" от 15 точки.";$("nextRound").hidden=true;$("nextClue").hidden=true;}});
 $("restartGuess").addEventListener("click",()=>{playSound("click");startGuess()});startGuess();
@@ -173,9 +244,9 @@ function playGoalCelebration(){
 }
 function finishPenalty(){penaltyStopped=true;setKickButtons(true);const previous=Number(localStorage.getItem(bestKey)||0);const best=Math.max(goals,previous);if(best>previous)localStorage.setItem(bestKey,String(best));$("best").textContent=best;$("penaltyResult").textContent="Серията приключи след "+goals+" поредни гола. "+(goals>previous?"Нов личен рекорд! ":"")+"Рекорд на телефона: "+best+".";$("penaltyResult").style.color=goals>=previous?"var(--green)":"var(--red)";}
 $("kickOptions").addEventListener("click",e=>{const b=e.target.closest("button[data-dir]");if(!b||penaltyStopped||shotBusy)return;const dir=b.dataset.dir,keeper=["left","center","right"][Math.floor(Math.random()*3)],x={left:"22%",center:"50%",right:"78%"};shot++;$("keeper").style.left=x[keeper];$("ball").style.left=x[dir];$("ball").style.bottom=dir==="center"?"68px":"82px";$("shots").textContent=shot;
-if(dir!==keeper){shotBusy=true;setKickButtons(true);goals++;$("goals").textContent=goals;$("penaltyResult").textContent="ГОООЛ! Мрежата се разтресе!";$("penaltyResult").style.color="var(--green)";const goal=$("goalArea");goal.classList.remove("goal-scored");void goal.offsetWidth;goal.classList.add("goal-scored");playGoalCelebration();setTimeout(()=>{goal.classList.remove("goal-scored");$("ball").style.left="50%";$("ball").style.bottom="8px";$("keeper").style.left="50%";shotBusy=false;if(!penaltyStopped)setKickButtons(false);$("penaltyResult").textContent="Следващата дузпа! Продължавай серията."},1450);}
-else{playSound("block");$("penaltyResult").textContent="СПАСЕНА ДУЗПА! Серията приключи.";$("penaltyResult").style.color="var(--red)";finishPenalty();}});
-$("restartPenalty").addEventListener("click",()=>{playSound("click");goals=0;shot=0;penaltyStopped=false;shotBusy=false;$("goals").textContent="0";$("shots").textContent="0";$("keeper").style.left="50%";$("ball").style.left="50%";$("ball").style.bottom="8px";$("goalArea").classList.remove("goal-scored");$("penaltyResult").textContent="Избери посока за първия удар.";$("penaltyResult").style.color="var(--red)";setKickButtons(false)});
+if(dir!==keeper){shotBusy=true;setKickButtons(true);goals++;$("goals").textContent=goals;$("penaltyResult").textContent="ГОООЛ! Мрежата се разтресе!";$("penaltyResult").style.color="var(--green)";const goal=$("goalArea");goal.classList.remove("goal-scored","goal-saved");void goal.offsetWidth;goal.classList.add("goal-scored");playGoalCelebration();setTimeout(()=>{goal.classList.remove("goal-scored","goal-saved");$("ball").style.left="50%";$("ball").style.bottom="7%";$("ball").style.transform="translateX(-50%) scale(1)";$("keeper").style.left="50%";$("keeper").classList.remove("dive-left","dive-right","dive-center");shotBusy=false;if(!penaltyStopped)setKickButtons(false);$("penaltyResult").textContent="Следващата дузпа! Продължавай серията."},1450);}
+else{playSound("block");$("goalArea").classList.remove("goal-scored","goal-saved");void $("goalArea").offsetWidth;$("goalArea").classList.add("goal-saved");$("penaltyResult").textContent="СПАСЕНА ДУЗПА! Серията приключи.";$("penaltyResult").style.color="var(--red)";finishPenalty();}});
+$("restartPenalty").addEventListener("click",()=>{playSound("click");goals=0;shot=0;penaltyStopped=false;shotBusy=false;$("goals").textContent="0";$("shots").textContent="0";$("keeper").style.left="50%";$("keeper").classList.remove("dive-left","dive-right","dive-center");$("ball").style.left="50%";$("ball").style.bottom="7%";$("ball").style.transform="translateX(-50%) scale(1)";$("goalArea").classList.remove("goal-scored","goal-saved");$("penaltyResult").textContent="Избери посока за първия удар.";$("penaltyResult").style.color="var(--red)";setKickButtons(false)});
 })();
 </script>
 </body></html>
