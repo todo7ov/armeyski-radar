@@ -416,6 +416,31 @@ legend{display:block;width:100%;font:800 clamp(24px,3.5vw,38px)/1.16 "Sofia Sans
 @keyframes radar-out{to{opacity:.82;transform:translateY(-5px)}}
 @keyframes radar-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+
+/* RESPONSIVE FINISHING: desktop, tablet and narrow phones */
+:where(img,video,canvas,svg){max-width:100%}
+:where(.grid2,.info,.ticket,.quiz-board,.mapw,.osm,.fan-grid)>*{min-width:0}
+:where(p,li,td,th,a,button){overflow-wrap:anywhere}
+:where(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #ff9aab;outline-offset:3px}
+table{max-width:100%}
+@media(max-width:640px){
+  .band{padding-inline:16px}
+  .wrap{width:100%}
+  .card,.glass{border-radius:18px}
+  .hero .lead{font-size:16px}
+  .acts{max-width:100%}
+  .acts>*{max-width:100%}
+  .quiz-overline{flex-wrap:wrap}
+  .answer{overflow-wrap:anywhere}
+}
+@media(min-width:1200px){
+  .wrap{max-width:1240px}
+}
+@media(hover:none){
+  .answer:hover,.buy:hover,.sub:hover,.cta .go:hover{transform:none}
+}
+
 </style></head>
 <body>
 <header class="band hero ph" id="top">
