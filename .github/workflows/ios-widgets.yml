@@ -1,0 +1,23 @@
+name: iOS Widget Build
+
+on:
+  push:
+    branches: [ios-widgets]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-widgets.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Build app and WidgetKit extension
+        working-directory: ios
+        run: xcodebuild -project ArmeyskiRadar.xcodeproj -scheme ArmeyskiRadar -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
