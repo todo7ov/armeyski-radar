@@ -143,6 +143,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return corsOptions();
+
+    // Public, read-only health check must also work from monitoring tools and address bar.
+    if (request.method === "GET" && url.pathname === "/health") {
+      return json({ ok: true, service: "armeyski-radar-push" });
+    }
+
     if (request.headers.get("origin") !== SITE_ORIGIN) return json({ error: "Origin not allowed" }, 403);
 
     if (request.method === "GET" && url.pathname === "/config") {
@@ -176,9 +182,6 @@ export default {
       }
     }
 
-    if (request.method === "GET" && url.pathname === "/health") {
-      return json({ ok: true, service: "armeyski-radar-push" });
-    }
     return json({ error: "Not found" }, 404);
   },
 
