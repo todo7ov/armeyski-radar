@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8e0716">
+<meta name="description" content="Сценарии за ЦСКА в Лигата на конференциите и Първа лига. Интерактивен фенски анализ.">
+<title>Шансове и сценарии · Армейски радар</title>
+<style>
+:root{color-scheme:light;--red:#8e0716;--deep:#43030b;--ink:#24191b;--muted:#76696b;--line:rgba(70,20,28,.13);--paper:#fff;--soft:#f7f1f2;--green:#087a52;--amber:#9a5a00}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f2f3;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--red)}button,select{font:inherit}
+.top{background:linear-gradient(120deg,#8e0716,#43030b);color:#fff;padding:22px 18px 34px}
+.top-inner,.wrap{width:min(980px,100% - 32px);margin:auto}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:900;letter-spacing:.02em}
+.brand img{width:42px;height:42px;border-radius:12px}
+.back{display:inline-flex;margin-top:22px;padding:8px 13px;border:1px solid #ffffff55;border-radius:99px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.kicker{font-size:12px;letter-spacing:.14em;font-weight:900;color:#f8cbd2;margin:24px 0 7px}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.02;letter-spacing:-.04em;margin:0;max-width:720px}
+.lead{max-width:690px;color:#f4dfe2;margin:14px 0 0}
+main{padding:24px 0 60px}.switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.switch button{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);padding:11px 17px;font-weight:800;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:0 10px 30px rgba(48,0,10,.055);margin-bottom:16px}
+h2{font-size:clamp(23px,4vw,30px);line-height:1.1;margin:0 0 9px;letter-spacing:-.025em}
+h3{font-size:18px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:14px}
+.tag{display:inline-flex;border-radius:99px;background:#f8e9ec;color:var(--red);font-size:11px;font-weight:900;letter-spacing:.08em;padding:6px 10px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13px;font-weight:800}
+select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+.callout{border-left:4px solid var(--red);background:var(--soft);border-radius:0 14px 14px 0;padding:14px 16px;margin-top:16px}
+.result{border-radius:18px;background:linear-gradient(135deg,#4a0712,#850c20);color:#fff;padding:20px;margin-top:16px}
+.result small{color:#f3cbd2;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.result h3{font-size:23px;margin:6px 0}.result p{margin:0;color:#f6e8eb}
+.result .pill{display:inline-block;margin-top:12px;background:#fff;color:var(--red);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:900}
+.status{display:inline-block;padding:5px 9px;border-radius:99px;font-size:12px;font-weight:900;background:#f7eddd;color:var(--amber)}
+.status.good{background:#e5f4ed;color:var(--green)}.status.hard{background:#f8e8e9;color:#a21c2d}
+.table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.table th,.table td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.table th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.table tr.highlight{background:#fff2f4;font-weight:900}
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.points button{padding:13px 8px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:center;cursor:pointer}
+.points button[aria-pressed=true]{border-color:var(--red);background:#fff0f2;box-shadow:inset 0 0 0 1px var(--red)}
+.points strong{display:block;font-size:19px;color:var(--red)}.points span{font-size:11px;color:var(--muted);font-weight:700}
+.calc{background:var(--soft);border-radius:16px;padding:16px;margin-top:14px}
+.calc strong{font-size:30px;color:var(--red);font-variant-numeric:tabular-nums}
+.progress{height:10px;border-radius:99px;background:#eadfe1;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a10d24,#e46a7d);border-radius:99px;transition:width .25s}
+.sources{font-size:13px;color:var(--muted)}.sources a{font-weight:700}
+footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.points{grid-template-columns:repeat(2,1fr)}.table{font-size:12px}.table th,.table td{padding:8px 5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+<a class="brand" href="./"><img src="icon-192.png" alt=""><span>АРМЕЙСКИ РАДАР</span></a>
+<a class="back" href="./">← Към началната страница</a>
+<p class="kicker">СЕЗОН 2026/27 · ФЕНСКИ АНАЛИЗ</p>
+<h1>Шансове и сценарии</h1>
+<p class="lead">Какво може да се случи в Европа и в Първа лига? Избери различни развръзки и виж как се променя пътят на ЦСКА.</p>
+</div></header>
+<main class="wrap">
+<div class="switch" role="group" aria-label="Избери турнир">
+<button type="button" data-tab="europe" aria-pressed="true">Лига на конференциите</button>
+<button type="button" data-tab="league" aria-pressed="false">Първа лига</button>
+</div>
+<section class="panel active" id="europe">
+<article class="card">
+<span class="tag">ЕВРОПА · ПЛЕЙОФ ЗА ОСМИНАФИНАЛИТЕ</span>
+<h2>Кой може да се падне на ЦСКА?</h2>
+<p class="muted">Според наличната информация възможните съперници са Цървена звезда и Гент. Жребият предстои. Затова това са сценарии, а не потвърдена двойка.</p>
+<div class="grid" style="margin-top:18px">
+<div class="field"><label for="opponent">Възможен съперник</label><select id="opponent"><option value="redstar">Цървена звезда</option><option value="gent">Гент</option></select></div>
+<div class="field"><label for="venue">Първи мач</label><select id="venue"><option value="home">ЦСКА е домакин</option><option value="away">ЦСКА е гост</option></select></div>
+</div>
+<div class="result" aria-live="polite">
+<small id="euroLabel">Сценарий · Цървена звезда</small>
+<h3 id="euroTitle">Труден европейски сблъсък</h3>
+<p id="euroText">Съперник с опит и физическа мощ. Домакинството в първия мач дава възможност ЦСКА да наложи темпото, но ще е важно да не оставя пространства.</p>
+<span class="pill" id="euroTag">Предизвикателство</span>
+</div>
+<div class="callout"><strong>Как да четеш анализа:</strong> това е качествена спортна оценка, а не коефициент или обещание за резултат. Не публикуваме измислени проценти за победа. След жребия и при потвърдени състави анализът може да се обнови с реалните данни.</div>
+</article>
+<article class="card">
+<h2>Как се развива двубоят според първия резултат?</h2>
+<p class="muted">Избери как завършва първият мач и виж какво означава това за реванша.</p>
+<div class="points" id="firstLeg">
+<button type="button" data-result="win" aria-pressed="true"><strong>Победа</strong><span>ЦСКА печели</span></button>
+<button type="button" data-result="draw" aria-pressed="false"><strong>Равен</strong><span>Без преднина</span></button>
+<button type="button" data-result="loss" aria-pressed="false"><strong>Загуба</strong><span>Нужен обрат</span></button>
+<button type="button" data-result="bigwin" aria-pressed="false"><strong>2+ гола</strong><span>Сериозна преднина</span></button>
+</div>
+<div class="calc" aria-live="polite"><strong id="tieTitle">Преднина преди реванша</strong><p id="tieText" class="muted">ЦСКА ще има аванс, но трябва да запази концентрация и да не играе само в защита.</p></div>
+</article>
+<article class="card">
+<h2>Какво ще натежи?</h2>
+<div class="grid">
+<div><h3>В полза на ЦСКА</h3><p class="muted">Домакинска атмосфера, дисциплина без топка и ефективност при статични положения.</p></div>
+<div><h3>Основен риск</h3><p class="muted">Качеството в прехода на съперника и загубени топки в централната зона.</p></div>
+</div>
+</article>
+</section>
+<section class="panel" id="league">
+<article class="card">
+<span class="tag">БЪЛГАРИЯ · ПЪРВА ЛИГА</span>
+<h2>Битката за върха</h2>
+<p class="muted">След 16 мача ЦСКА е втори с 38 точки. Лудогорец е с 39, а Левски с 36. Разликите са малки и директните мачове могат да променят картината.</p>
+<table class="table" aria-label="Временно класиране"><thead><tr><th>Място</th><th>Отбор</th><th>Мачове</th><th>Точки</th></tr></thead><tbody>
+<tr><td>1</td><td>Лудогорец</td><td>16</td><td>39</td></tr>
+<tr class="highlight"><td>2</td><td>ЦСКА</td><td>16</td><td>38</td></tr>
+<tr><td>3</td><td>Левски</td><td>16</td><td>36</td></tr>
+<tr><td>4</td><td>ЦСКА 1948</td><td>17</td><td>30</td></tr>
+</tbody></table>
+<div class="callout"><strong>Формат:</strong> първите четири отбора влизат в шампионската група. Местата от 5-о до 8-о са в групата за европейските места, а от 9-о до 14-о са в групата за оставане.</div>
+</article>
+<article class="card">
+<h2>Симулация: следващите три мача на ЦСКА</h2>
+<p class="muted">Избери резултат за три условни срещи. Калкулаторът показва точките, които ЦСКА би добавил. Това не предсказва как ще играят конкурентите.</p>
+<div class="grid" style="margin-top:16px">
+<div class="field"><label for="r1">Условен мач 1</label><select id="r1"><option value="3">Победа · 3 точки</option><option value="1">Равен · 1 точка</option><option value="0">Загуба · 0 точки</option></select></div>
+<div class="field"><label for="r2">Условен мач 2</label><select id="r2"><option value="3">Победа · 3 точки</option><option value="1">Равен · 1 точка</option><option value="0">Загуба · 0 точки</option></select></div>
+<div class="field"><label for="r3">Условен мач 3</label><select id="r3"><option value="3">Победа · 3 точки</option><option value="1">Равен · 1 точка</option><option value="0">Загуба · 0 точки</option></select></div>
+</div>
+<div class="calc" aria-live="polite">
+<span class="muted">Точки след трите условни мача</span><br><strong id="projected">47</strong>
+<div class="progress"><i id="pointsFill" style="width:78.33%"></i></div>
+<p class="muted" id="pointsSummary">3 победи · +9 точки. ЦСКА би стигнал 47 точки, ако конкурентите не добавят точки през същия период.</p>
+</div>
+<div class="points">
+<div class="calc"><strong>39</strong><span class="muted">Лудогорец сега</span></div>
+<div class="calc"><strong>38</strong><span class="muted">ЦСКА сега</span></div>
+<div class="calc"><strong>36</strong><span class="muted">Левски сега</span></div>
+<div class="calc"><strong>4</strong><span class="muted">отбора в топ групата</span></div>
+</div>
+</article>
+<article class="card">
+<h2>Ключът към титлата</h2>
+<div class="grid">
+<div><span class="status good">Добър сценарий</span><h3 style="margin-top:9px">Серия без загуба</h3><p class="muted">ЦСКА запазва темпото, печели преките двубои и не губи точки срещу отборите от долната половина.</p></div>
+<div><span class="status">Равностоен сценарий</span><h3 style="margin-top:9px">Размяна на точки</h3><p class="muted">Битката остава отворена. Всеки директен мач между претендентите има по-голяма тежест.</p></div>
+<div><span class="status hard">Труден сценарий</span><h3 style="margin-top:9px">Изоставане</h3><p class="muted">Загуби срещу преките конкуренти могат да увеличат разликата и да намалят възможността за грешки.</p></div>
+</div>
+</article>
+</section>
+<article class="card sources">
+<strong>Източници и ограничения</strong><br>
+Класиране и формат: <a href="https://www.actualno.com/bgfootball/pylno-klasirane-v-pyrva-liga-202627--levski-oglavi-rodnija-elit-news_2618889.html" target="_blank" rel="noopener">Actualno · Първа лига 2026/27</a> ·
+<a href="https://www.fccska.com/" target="_blank" rel="noopener">FCCSKA</a><br>
+Европейски сценарий: <a href="https://xmatrix.news/tsska-priema-tyun-v-reshavasht-mach-na-ligata-na-konferentsiite" target="_blank" rel="noopener">информация за плейофите</a>.<br>
+Сценариите са ориентировъчен фенски анализ. Те не са официални прогнози на клуба или УЕФА.
+</article>
+</main>
+<footer><div class="wrap">Армейски радар · Сезон 2026/27</div></footer>
+<script>
+(()=>{
+const tabs=[...document.querySelectorAll('[data-tab]')];
+tabs.forEach(btn=>btn.addEventListener('click',()=>{
+ tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
+}));
+const opponent=document.getElementById('opponent'),venue=document.getElementById('venue');
+function updateEurope(){
+ const red=opponent.value==='redstar',home=venue.value==='home';
+ document.getElementById('euroLabel').textContent='Сценарий · '+(red?'Цървена звезда':'Гент');
+ const title=document.getElementById('euroTitle'),body=document.getElementById('euroText'),tag=document.getElementById('euroTag');
+ if(red&&home){title.textContent='Труден европейски сблъсък';body.textContent='Цървена звезда е сериозен съперник с европейски опит. Домакинството дава шанс ЦСКА да зададе темпото, но ще са нужни компактни линии и висока концентрация.';tag.textContent='Предизвикателство';}
+ if(red&&!home){title.textContent='Много тежко гостуване';body.textContent='На чужд терен натискът и атмосферата ще са фактор. За ЦСКА ще е важно да остане в мача, да пази пространствата и да използва всяка възможност за контраатака.';tag.textContent='Труден сценарий';}
+ if(!red&&home){title.textContent='Отворен и напълно игрови двубой';body.textContent='Гент е силен белгийски съперник, но домакинството може да помогне на ЦСКА да наложи интензитет. Ключови ще са пресата и бързото връщане след загуба на топката.';tag.textContent='Равностоен сценарий';}
+ if(!red&&!home){title.textContent='Сложно гостуване, но с път към добър резултат';body.textContent='Гент разполага с качество и скорост. ЦСКА ще трябва да бъде търпелив, да избягва грешки при изнасянето и да търси пространства зад защитата.';tag.textContent='Предизвикателство';}
+}
+opponent.addEventListener('change',updateEurope);venue.addEventListener('change',updateEurope);
+const legButtons=[...document.querySelectorAll('#firstLeg button')];
+const tie={
+ win:['Преднина преди реванша','ЦСКА ще има аванс. В реванша е важно да запази компактност и да не се прибира прекалено рано.'],
+ draw:['Всичко остава отворено','Равенството оставя развръзката за реванша. Един гол може да промени изцяло задачата.'],
+ loss:['Нужен е обрат','ЦСКА ще трябва да търси гол, без да губи баланс. Колкото по-голяма е разликата, толкова по-трудна става задачата.'],
+ bigwin:['Сериозна преднина','Преднината от два или повече гола дава по-добра изходна позиция, но не отменя нуждата от дисциплина.']
+};
+legButtons.forEach(b=>b.addEventListener('click',()=>{
+ legButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const v=tie[b.dataset.result];document.getElementById('tieTitle').textContent=v[0];document.getElementById('tieText').textContent=v[1];
+}));
+const results=['r1','r2','r3'].map(id=>document.getElementById(id));
+function updatePoints(){
+ const vals=results.map(x=>Number(x.value)),extra=vals.reduce((a,b)=>a+b,0),total=38+extra;
+ const wins=vals.filter(x=>x===3).length,draws=vals.filter(x=>x===1).length,losses=vals.filter(x=>x===0).length;
+ document.getElementById('projected').textContent=String(total);
+ document.getElementById('pointsFill').style.width=Math.min(100,total/60*100)+'%';
+ document.getElementById('pointsSummary').textContent=wins+' победи, '+draws+' равенства и '+losses+' загуби · +'+extra+' точки. ЦСКА би стигнал '+total+' точки, ако конкурентите не добавят точки през същия период.';
+}
+results.forEach(x=>x.addEventListener('change',updatePoints));
+updateEurope();updatePoints();
+})();
+</script>
+</body></html>
