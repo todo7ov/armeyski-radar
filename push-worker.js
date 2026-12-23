@@ -37,18 +37,26 @@ async function hashEndpoint(endpoint) {
   return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
 }
 
-function vapid(env) {
-  if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY || !env.VAPID_SUBJECT) {
-    throw new Error("Missing VAPID secrets");
+// Generate the VAPID pair once and keep it only in the private Worker KV namespace.
+ // The private key is never returned by any HTTP endpoint.
+const VAPID_STATE_KEY = "private:vapid-keypair-v1";
+async function vapid(env) {
+  let keys = await env.SUBSCRIPTIONS.get(VAPID_STATE_KEY, "json");
+  if (!keys?.publicKey || !keys?.privateKey) {
+    const generated = await WebPush.generateVapidKeys();
+    const candidate = { publicKey: generated.publicKey, privateKey: generated.privateKey };
+    await env.SUBSCRIPTIONS.put(VAPID_STATE_KEY, JSON.stringify(candidate));
+    keys = await env.SUBSCRIPTIONS.get(VAPID_STATE_KEY, "json") || candidate;
   }
   return {
-    subject: env.VAPID_SUBJECT,
-    publicKey: env.VAPID_PUBLIC_KEY,
-    privateKey: env.VAPID_PRIVATE_KEY
+    subject: "https://todo7ov.github.io/armeyski-radar/",
+    publicKey: keys.publicKey,
+    privateKey: keys.privateKey
   };
 }
 
 async function sendToAll(env, message) {
+  const vapidKeys = await vapid(env);
   let cursor;
   let sent = 0;
   let removed = 0;
@@ -62,7 +70,7 @@ async function sendToAll(env, message) {
         const result = await WebPush.send({
           subscription,
           payload: JSON.stringify(message),
-          vapid: vapid(env),
+          vapid: vapidKeys,
           ttl: 3600,
           urgency: "high"
         });
@@ -195,8 +203,13 @@ export default {
     if (request.headers.get("origin") !== SITE_ORIGIN) return json({ error: "Origin not allowed" }, 403);
 
     if (request.method === "GET" && url.pathname === "/config") {
-      if (!env.VAPID_PUBLIC_KEY) return json({ error: "Push is not configured" }, 503);
-      return json({ publicKey: env.VAPID_PUBLIC_KEY });
+      try {
+        const keys = await vapid(env);
+        return json({ publicKey: keys.publicKey });
+      } catch (error) {
+        console.error("VAPID initialization failed", String(error));
+        return json({ error: "Push initialization failed" }, 503);
+      }
     }
 
     if (request.method === "POST" && url.pathname === "/subscribe") {
