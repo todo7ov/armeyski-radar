@@ -29,19 +29,19 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 .lineup-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.lineup-count{font-size:13px;color:var(--mut);margin:10px 0 0}
 .penalty-score{display:flex;justify-content:space-between;gap:12px;margin:12px 0}.scorebox{flex:1;padding:12px;border-radius:13px;background:light-dark(#fff0f1,#2d1017);text-align:center}.scorebox b{display:block;font:900 30px "Sofia Sans Condensed",sans-serif}.scorebox span{font-size:12px;color:var(--mut)}
 .arena{position:relative;isolation:isolate;width:100%;height:clamp(280px,43vw,430px);margin:18px 0 14px;overflow:hidden;border-radius:18px;background:#0b1720;box-shadow:0 22px 48px #02070b80,inset 0 0 0 1px #ffffff35}
-.arena-backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.arena-backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:-2;animation:stadiumDrift 18s ease-in-out infinite alternate}
 .arena-light{position:absolute;z-index:-1;top:-18%;width:40%;height:75%;background:radial-gradient(ellipse,#fff5c7aa 0%,#fff5c744 22%,transparent 72%);filter:blur(8px);pointer-events:none}
-.arena-light-left{left:-12%}.arena-light-right{right:-12%}
-.goal-net{position:absolute;left:50%;bottom:13%;width:min(72%,650px);height:63%;transform:translateX(-50%);filter:drop-shadow(0 10px 12px #0009)}
+.arena-light-left{left:-12%;animation:floodPulse 4.8s ease-in-out infinite alternate}.arena-light-right{right:-12%;animation:floodPulse 5.4s ease-in-out infinite alternate-reverse}
+.goal-net{position:absolute;left:50%;bottom:13%;width:min(72%,650px);height:63%;transform:translateX(-50%);filter:drop-shadow(0 10px 12px #0009);animation:netBreath 6s ease-in-out infinite}
 .keeper{position:absolute;z-index:3;left:50%;top:46%;width:clamp(62px,10vw,104px);height:auto;transform:translate(-50%,-50%);transform-origin:50% 82%;filter:drop-shadow(0 10px 8px #0009);transition:left .28s cubic-bezier(.2,.8,.2,1),transform .3s ease}
 .keeper.dive-left{transform:translate(-75%,-40%) rotate(-58deg)}.keeper.dive-right{transform:translate(-25%,-40%) rotate(58deg)}.keeper.dive-center{transform:translate(-50%,-35%) scale(1.08)}
 .ball{position:absolute;z-index:4;left:50%;bottom:7%;width:clamp(25px,4.4vw,43px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 7px 5px #000b);transition:left .43s cubic-bezier(.16,.78,.28,1),bottom .43s cubic-bezier(.16,.78,.28,1),transform .43s ease}
 .ball svg{display:block;width:100%;height:auto}
 .net-flash{position:absolute;inset:12% 13% 14%;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 45%,#fff8d8a8,transparent 66%)}
 .arena.goal-scored .net-flash{animation:netRipple .78s ease-out}
-.arena.goal-scored{animation:goalShake .42s ease-out}
+.arena.goal-scored{animation:goalShake .42s ease-out}.arena:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 42%,#02070b20 100%),linear-gradient(180deg,#07101b15,transparent 55%,#020b08aa)}
 .arena.goal-saved .goal-net{animation:netRipple .5s ease-out}
-@keyframes netRipple{0%{opacity:0;transform:scale(.88)}18%{opacity:.95}100%{opacity:0;transform:scale(1.1)}}
+@keyframes stadiumDrift{from{transform:scale(1)}to{transform:scale(1.035)}}@keyframes floodPulse{from{opacity:.55}to{opacity:1}}@keyframes netBreath{0%,100%{filter:drop-shadow(0 10px 12px #0009)}50%{filter:drop-shadow(0 12px 17px #fff3)}}@keyframes netRipple{0%{opacity:0;transform:scale(.88)}18%{opacity:.95}100%{opacity:0;transform:scale(1.1)}}
 @keyframes goalShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}}
 @media(max-width:600px){.arena{height:300px;border-radius:14px}.goal-net{width:84%;height:59%;bottom:16%}.keeper{top:47%;width:76px}.ball{width:31px;bottom:7%}}
 @keyframes pageRise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
