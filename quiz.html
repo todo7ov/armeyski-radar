@@ -479,6 +479,69 @@ html body header#top.hero.ph.band .lead{margin:3px 0 0!important}
 /* The conductor artwork was an unstyled in-flow image and created the huge blank block */
 html body header#top.hero.ph.band>.conductor-bg{display:none!important}
 
+
+/* MOBILE STABILITY PASS */
+@media (max-width: 760px), (pointer: coarse) {
+  html, body { width:100%; max-width:100%; overflow-x:clip; }
+  body { -webkit-text-size-adjust:100%; }
+  *, *::before, *::after { box-sizing:border-box; }
+  img, video, canvas, svg, iframe { max-width:100%; }
+  img { height:auto; }
+  .wrap, main, header, footer, section, article, .band, .card, .panel, .glass {
+    min-width:0; max-width:100%;
+  }
+  .wrap { width:min(100% - 28px, 100%) !important; }
+  h1, h2, h3, h4, p, a, button, label, li, td, th, legend, small, strong, span {
+    overflow-wrap:anywhere; word-break:normal;
+  }
+  h1 { font-size:clamp(30px, 9vw, 46px); line-height:1.04; }
+  h2 { font-size:clamp(25px, 7vw, 36px); line-height:1.1; }
+  p { max-width:100%; }
+  .nav { display:flex; flex-wrap:wrap; gap:6px; max-width:100%; }
+  .nav a { max-width:100%; min-width:0; white-space:normal; padding:8px 11px; font-size:14px; }
+  .nav a span { white-space:normal; }
+  .brand { max-width:100%; flex-wrap:wrap; }
+  .top, .quiz-intro { min-width:0; max-width:100%; }
+  .top > div, .quiz-intro > div { min-width:0; max-width:100%; }
+  .conductor-bg { display:none !important; }
+  .slides i { animation:none !important; transition:none !important; filter:none !important; }
+  .blob, .holo-sheen, .holo-sheen::after { animation:none !important; }
+  .glass, .quiz-board, .chip, .livechip {
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  }
+  .rv, .tl li, .tl li:before {
+    opacity:1 !important; transform:none !important; filter:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .tl:after { transition:none !important; }
+  .tilt, .tilt > .ticket { transform:none !important; transform-style:flat !important; }
+  .quiz-intro { display:flex; flex-wrap:wrap; gap:12px; }
+  .quiz-date { white-space:normal; max-width:100%; }
+  .quiz-board { grid-template-columns: minmax(0, 1fr) !important; }
+  .quiz-rail { display:none !important; }
+  .quiz-content { min-width:0; padding:clamp(14px,4vw,22px) !important; }
+  .quiz-overline { flex-wrap:wrap; gap:8px; }
+  .answer { min-width:0; max-width:100%; padding:11px 12px; gap:10px; }
+  .answer > * { min-width:0; }
+  .feedback { min-width:0; overflow-wrap:anywhere; padding:16px !important; }
+  .facs, table { max-width:100%; }
+  table { display:block; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  pre, code { max-width:100%; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .cta, .cta .go, .sub, .livechip { max-width:100%; white-space:normal; }
+  button, .btn, .cta .go { min-height:44px; }
+}
+@media (max-width: 430px) {
+  .wrap { width:calc(100% - 24px) !important; }
+  .brand img { max-width:54px; }
+  .bgflag { width:54px; height:36px; }
+  .nav a { font-size:13px; padding:7px 9px; }
+  .quiz-content { padding:13px !important; }
+  .answer { align-items:flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
 </style></head>
 <body>
 <header class="band hero ph" id="top">
