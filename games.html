@@ -71,6 +71,33 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
+let audioContext=null;
+function playSound(kind){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!audioContext)audioContext=new AC();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const t=audioContext.currentTime;
+  const patterns={
+   correct:[[660,0,.12],[880,.12,.17],[1100,.25,.2]],
+   wrong:[[260,0,.16],[190,.14,.2]],
+   click:[[520,0,.07]],
+   save:[[660,0,.09],[880,.1,.13]],
+   goal:[[520,0,.1],[700,.1,.1],[950,.2,.24]],
+   block:[[300,0,.12],[220,.12,.18]],
+   end:[[520,0,.1],[660,.12,.1],[780,.24,.25]]
+  };
+  (patterns[kind]||patterns.click).forEach(([freq,offset,duration])=>{
+   const o=audioContext.createOscillator(),gain=audioContext.createGain();
+   o.type="sine";o.frequency.setValueAtTime(freq,t+offset);
+   gain.gain.setValueAtTime(.0001,t+offset);
+   gain.gain.exponentialRampToValueAtTime(.085,t+offset+.015);
+   gain.gain.exponentialRampToValueAtTime(.0001,t+offset+duration);
+   o.connect(gain);gain.connect(audioContext.destination);
+   o.start(t+offset);o.stop(t+offset+duration+.02);
+  });
+ }catch(e){}
+}
 const daily=[
 {n:"Христо Стоичков",c:["През 1994 г. печели най-престижното индивидуално отличие във футбола.","Същата година става голмайстор на световното първенство в САЩ.","В ЦСКА играе в средата на 80-те и началото на 90-те години."]},
 {n:"Петър Жеков",c:["През 1969 г. печели европейската „Златна обувка“.","Известен е с изключителната си резултатност като централен нападател.","Една от големите голмайсторски легенди на ЦСКА."]},
@@ -91,10 +118,10 @@ function renderGuess(){
  opts.forEach(n=>{const b=document.createElement("button");b.type="button";b.className="option";b.textContent=n;b.disabled=finished||wrong.includes(n);b.addEventListener("click",()=>answerGuess(n,b));box.appendChild(b)});
  $("guessStatus").textContent=finished?$("guessStatus").textContent:"";$("nextClue").hidden=finished||clue===2;$("nextRound").hidden=!finished;
 }
-function answerGuess(n,b){if(finished)return;const q=daily[order[round]];if(n===q.n){points+=3-clue;finished=true;$("guessPoints").textContent=points+" т.";$("guessStatus").textContent="Точно! "+q.n+" · +"+(3-clue)+" точки.";$("guessStatus").style.color="var(--green)";b.classList.add("correct");$("guessOptions").querySelectorAll("button").forEach(x=>x.disabled=true);$("nextClue").hidden=true;$("nextRound").textContent=round===4?"Резултат":"Следващ рунд";$("nextRound").hidden=false;}else{wrong.push(n);b.classList.add("wrong");b.disabled=true;$("guessStatus").textContent="Не е този. Опитай пак или отвори следваща подсказка.";$("guessStatus").style.color="var(--red)";if(wrong.length===3){finished=true;$("guessStatus").textContent="Правилният отговор е: "+q.n;$("nextClue").hidden=true;$("nextRound").textContent=round===4?"Резултат":"Следващ рунд";$("nextRound").hidden=false;$("guessOptions").querySelectorAll("button").forEach(x=>x.disabled=true);}}}
-$("nextClue").addEventListener("click",()=>{if(clue<2){clue++;wrong=[];renderGuess();}});
-$("nextRound").addEventListener("click",()=>{if(round<4){round++;loadGuess()}else{$("guessStatus").textContent="Край на играта! Резултат: "+points+" от 15 точки.";$("nextRound").hidden=true;$("nextClue").hidden=true;}});
-$("restartGuess").addEventListener("click",startGuess);startGuess();
+function answerGuess(n,b){if(finished)return;const q=daily[order[round]];if(n===q.n){playSound("correct");points+=3-clue;finished=true;$("guessPoints").textContent=points+" т.";$("guessStatus").textContent="Точно! "+q.n+" · +"+(3-clue)+" точки.";$("guessStatus").style.color="var(--green)";b.classList.add("correct");$("guessOptions").querySelectorAll("button").forEach(x=>x.disabled=true);$("nextClue").hidden=true;$("nextRound").textContent=round===4?"Резултат":"Следващ рунд";$("nextRound").hidden=false;}else{playSound("wrong");wrong.push(n);b.classList.add("wrong");b.disabled=true;$("guessStatus").textContent="Не е този. Опитай пак или отвори следваща подсказка.";$("guessStatus").style.color="var(--red)";if(wrong.length===3){finished=true;$("guessStatus").textContent="Правилният отговор е: "+q.n;$("nextClue").hidden=true;$("nextRound").textContent=round===4?"Резултат":"Следващ рунд";$("nextRound").hidden=false;$("guessOptions").querySelectorAll("button").forEach(x=>x.disabled=true);}}}
+$("nextClue").addEventListener("click",()=>{if(clue<2){playSound("click");clue++;wrong=[];renderGuess();}});
+$("nextRound").addEventListener("click",()=>{if(round<4){playSound("click");round++;loadGuess()}else{playSound("end");$("guessStatus").textContent="Край на играта! Резултат: "+points+" от 15 точки.";$("nextRound").hidden=true;$("nextClue").hidden=true;}});
+$("restartGuess").addEventListener("click",()=>{playSound("click");startGuess()});startGuess();
 
 const roster={
 "Вратар":["Георги Велинов","Стоян Йорданов"],
@@ -104,15 +131,15 @@ const roster={
 };
 const positions=[["Вратар","Вратар"],["Ляв защитник","Защитник"],["Централен защитник 1","Защитник"],["Централен защитник 2","Защитник"],["Десен защитник","Защитник"],["Полузащитник 1","Полузащитник"],["Полузащитник 2","Полузащитник"],["Полузащитник 3","Полузащитник"],["Ляв нападател","Нападател"],["Централен нападател","Нападател"],["Десен нападател","Нападател"]];
 const saved=JSON.parse(localStorage.getItem("armyRadarDreamTeam")||"null");
-function buildLineup(){const root=$("lineupSlots");root.innerHTML="";positions.forEach(([label,group],i)=>{const wrap=document.createElement("div");wrap.className="slot";const l=document.createElement("label");l.textContent=label;l.htmlFor="player"+i;const sel=document.createElement("select");sel.id="player"+i;sel.dataset.group=group;sel.innerHTML='<option value="">Избери футболист</option>'+roster[group].map(n=>'<option value="'+n.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+n+'</option>').join("");if(saved&&saved[i])sel.value=saved[i];sel.addEventListener("change",updateLineup);wrap.append(l,sel);root.appendChild(wrap)});updateLineup()}
+function buildLineup(){const root=$("lineupSlots");root.innerHTML="";positions.forEach(([label,group],i)=>{const wrap=document.createElement("div");wrap.className="slot";const l=document.createElement("label");l.textContent=label;l.htmlFor="player"+i;const sel=document.createElement("select");sel.id="player"+i;sel.dataset.group=group;sel.innerHTML='<option value="">Избери футболист</option>'+roster[group].map(n=>'<option value="'+n.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+n+'</option>').join("");if(saved&&saved[i])sel.value=saved[i];sel.addEventListener("change",()=>{playSound("click");updateLineup()});wrap.append(l,sel);root.appendChild(wrap)});updateLineup()}
 function updateLineup(){const sels=[...$("lineupSlots").querySelectorAll("select")],vals=sels.map(s=>s.value).filter(Boolean);sels.forEach(s=>[...s.options].forEach(o=>{if(o.value)o.disabled=vals.includes(o.value)&&s.value!==o.value}));$("lineupCount").textContent="Избрани: "+vals.length+" от 11";$("saveLineup").disabled=vals.length!==11||new Set(vals).size!==11;}
-$("saveLineup").addEventListener("click",()=>{const vals=[...$("lineupSlots").querySelectorAll("select")].map(s=>s.value);if(vals.some(x=>!x)||new Set(vals).size!==11)return;localStorage.setItem("armyRadarDreamTeam",JSON.stringify(vals));$("lineupStatus").textContent="Отборът е запазен на това устройство.";$("lineupStatus").style.color="var(--green)"});
-$("clearLineup").addEventListener("click",()=>{localStorage.removeItem("armyRadarDreamTeam");$("lineupSlots").querySelectorAll("select").forEach(s=>s.value="");updateLineup();$("lineupStatus").textContent="Изборът е изчистен.";$("lineupStatus").style.color="var(--mut)"});buildLineup();
+$("saveLineup").addEventListener("click",()=>{const vals=[...$("lineupSlots").querySelectorAll("select")].map(s=>s.value);if(vals.some(x=>!x)||new Set(vals).size!==11)return;localStorage.setItem("armyRadarDreamTeam",JSON.stringify(vals));playSound("save");$("lineupStatus").textContent="Отборът е запазен на това устройство.";$("lineupStatus").style.color="var(--green)"});
+$("clearLineup").addEventListener("click",()=>{playSound("click");localStorage.removeItem("armyRadarDreamTeam");$("lineupSlots").querySelectorAll("select").forEach(s=>s.value="");updateLineup();$("lineupStatus").textContent="Изборът е изчистен.";$("lineupStatus").style.color="var(--mut)"});buildLineup();
 
 let goals=0,shot=0;const bestKey="armyRadarPenaltyBest";$("best").textContent=localStorage.getItem(bestKey)||"0";
 function penaltyEnd(){const buttons=$("kickOptions").querySelectorAll("button");buttons.forEach(b=>b.disabled=true);if(shot===5){const best=Math.max(goals,Number(localStorage.getItem(bestKey)||0));localStorage.setItem(bestKey,best);$("best").textContent=best;$("penaltyResult").textContent="Серията приключи: "+goals+" гола от 5 удара. Рекорд: "+best+".";$("penaltyResult").style.color="var(--green)";}}
-$("kickOptions").addEventListener("click",e=>{const b=e.target.closest("button[data-dir]");if(!b||shot>=5)return;const dir=b.dataset.dir,keeper=["left","center","right"][Math.floor(Math.random()*3)],x={left:"22%",center:"50%",right:"78%"};shot++;if(dir!==keeper){goals++;$("penaltyResult").textContent="ГОЛ! Вратарят тръгна в другата посока.";$("penaltyResult").style.color="var(--green)"}else{$("penaltyResult").textContent="Спаси! Вратарят улучи посоката.";$("penaltyResult").style.color="var(--red)"}$("keeper").style.left=x[keeper];$("ball").style.left=x[dir];$("ball").style.bottom=dir==="center"?"68px":"82px";$("goals").textContent=goals;$("shots").textContent=shot+"/5";penaltyEnd();});
-$("restartPenalty").addEventListener("click",()=>{goals=0;shot=0;$("goals").textContent="0";$("shots").textContent="0/5";$("keeper").style.left="50%";$("ball").style.left="50%";$("ball").style.bottom="8px";$("penaltyResult").textContent="Избери посока за първия удар.";$("penaltyResult").style.color="var(--red)";$("kickOptions").querySelectorAll("button").forEach(b=>b.disabled=false)});
+$("kickOptions").addEventListener("click",e=>{const b=e.target.closest("button[data-dir]");if(!b||shot>=5)return;const dir=b.dataset.dir,keeper=["left","center","right"][Math.floor(Math.random()*3)],x={left:"22%",center:"50%",right:"78%"};shot++;if(dir!==keeper){playSound("goal");goals++;$("penaltyResult").textContent="ГОЛ! Вратарят тръгна в другата посока.";$("penaltyResult").style.color="var(--green)"}else{playSound("block");$("penaltyResult").textContent="Спаси! Вратарят улучи посоката.";$("penaltyResult").style.color="var(--red)"}$("keeper").style.left=x[keeper];$("ball").style.left=x[dir];$("ball").style.bottom=dir==="center"?"68px":"82px";$("goals").textContent=goals;$("shots").textContent=shot+"/5";penaltyEnd();});
+$("restartPenalty").addEventListener("click",()=>{playSound("click");goals=0;shot=0;$("goals").textContent="0";$("shots").textContent="0/5";$("keeper").style.left="50%";$("ball").style.left="50%";$("ball").style.bottom="8px";$("penaltyResult").textContent="Избери посока за първия удар.";$("penaltyResult").style.color="var(--red)";$("kickOptions").querySelectorAll("button").forEach(b=>b.disabled=false)});
 })();
 </script>
 </body></html>
