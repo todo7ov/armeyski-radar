@@ -542,6 +542,20 @@ html body header#top.hero.ph.band>.conductor-bg{display:none!important}
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
 
+
+/* MOBILE: keep quiz interaction responsive on touch devices */
+@media (max-width: 760px), (pointer: coarse) {
+  .answer { min-height:56px; padding:14px 13px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .answer input { width:20px; height:20px; flex:none; }
+  .answer:active { transform:scale(.995); }
+  .quiz-board, .quiz-content, .feedback { contain:layout paint; }
+  .slides i { animation:none!important; transition:none!important; }
+}
+@media (max-width:430px) {
+  .answer { gap:9px; }
+  .answer small { font-size:11px; }
+  .feedback { margin-top:14px; }
+}
 </style></head>
 <body>
 <header class="band hero ph" id="top">
@@ -579,6 +593,29 @@ html body header#top.hero.ph.band>.conductor-bg{display:none!important}
  for(let i=3;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[order[i],order[j]]=[order[j],order[i]];}
  const box=document.getElementById("answers"), labels=[];
  let selected=null;try{const saved=localStorage.getItem("armyQuiz:"+key);if(saved!==null&&/^[0-3]$/.test(saved))selected=Number(saved);}catch(e){}
+ // Кратък локален звуков сигнал, без външни файлове и заявки.
+ let audioContext=null;
+ function playAnswerSound(correct){
+  try{
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(!AudioCtx)return;
+   if(!audioContext)audioContext=new AudioCtx();
+   if(audioContext.state==="suspended")audioContext.resume();
+   const now=audioContext.currentTime;
+   const notes=correct?[660,880]:[260,190];
+   notes.forEach((hz,i)=>{
+    const osc=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    osc.type=correct?"sine":"triangle";
+    osc.frequency.setValueAtTime(hz,now+i*.12);
+    gain.gain.setValueAtTime(.0001,now+i*.12);
+    gain.gain.exponentialRampToValueAtTime(.12,now+i*.12+.018);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.15);
+    osc.connect(gain);gain.connect(audioContext.destination);
+    osc.start(now+i*.12);osc.stop(now+i*.12+.17);
+   });
+  }catch(e){}
+ }
  function reveal(n){
   selected=n;
   labels.forEach(({label,input,index,mark})=>{input.checked=index===n;input.disabled=true;label.classList.toggle("selected",index===n);label.classList.toggle("correct",index===0);label.classList.toggle("wrong",index===n&&n!==0);mark.textContent=index===0?"Верен отговор":index===n?"Твоят отговор":"";});
@@ -594,7 +631,7 @@ html body header#top.hero.ph.band>.conductor-bg{display:none!important}
   const text=document.createElement("span");text.textContent=item.options[index];
   const mark=document.createElement("small");
   label.append(input,letter,text,mark);box.append(label);labels.push({label,input,index,mark});
-  input.addEventListener("change",()=>{try{localStorage.setItem("armyQuiz:"+key,String(index));}catch(e){}reveal(index);});
+  input.addEventListener("change",()=>{if(selected!==null)return;try{localStorage.setItem("armyQuiz:"+key,String(index));}catch(e){}playAnswerSound(index===0);reveal(index);});
  });
  if(selected!==null)reveal(selected);
 })();
