@@ -454,7 +454,7 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
         <span class="livechip" id="livechip"><i></i><span id="livet">На живо</span></span>
         <span class="chip" id="clock">София, --:--</span>
         <button class="sub" id="phone" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Добави на телефона</span></button>
-        <button class="sub" id="testNotify" type="button">Тест на нотификациите</button><span id="notifyResult" role="status" aria-live="polite"></span>
+        
         <button class="sub got" id="bought" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M9 12l2 2 4-4"/></svg><span id="boughtT">Купих си билет</span></button>
       </div>
     </div>
@@ -902,24 +902,6 @@ $("sub").addEventListener("click", async () => {
   if (permission !== "granted") { toast("Известията са блокирани","Разреши известията в настройките на браузъра."); return; }
   subscribed = true; subUI(); try { localStorage.setItem("radarSub","1"); } catch(e) {}
   toast("Локалните известия са включени","Работят, докато страницата е отворена.");
-});
-function replaceTestWithQuiz(){
- const button=$("testNotify");if(!button)return;
- const link=document.createElement("a");link.className="sub";link.href="quiz.html";link.textContent="Отиди на въпроса на деня";
- button.replaceWith(link);
-}
-try{if(localStorage.getItem("radarTestUsed")==="1")replaceTestWithQuiz();}catch(e){}
-const testButton=$("testNotify");
-if(testButton)testButton.addEventListener("click", async () => {
-  try{localStorage.setItem("radarTestUsed","1");}catch(e){}
-  replaceTestWithQuiz();
-  const result=$("notifyResult");
-  if(!window.Notification){result.textContent="Браузърът не поддържа известия.";return;}
-  let permission=Notification.permission;
-  if(permission==="default"){result.textContent="Разреши известията от прозореца на браузъра.";try{permission=await Notification.requestPermission();}catch(e){}}
-  if(permission!=="granted"){result.textContent="Тестът не е показан. Разреши известията за сайта.";return;}
-  const shown=await swNotify("Тест на нотификациите","Тест на нотификациите");
-  result.textContent=shown?"Тестовото известие е предадено на браузъра.":"Браузърът не успя да покаже теста.";
 });
 // „Купих си билет“: показва се, щом тръгне свободната продажба; спира редовните отчети за този мач
 const mid = () => (live.match && live.match.id) || "x";
