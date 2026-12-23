@@ -32,8 +32,8 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 .arena-backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:-2;animation:stadiumDrift 18s ease-in-out infinite alternate}
 .arena-light{position:absolute;z-index:-1;top:-18%;width:40%;height:75%;background:radial-gradient(ellipse,#fff5c7aa 0%,#fff5c744 22%,transparent 72%);filter:blur(8px);pointer-events:none}
 .arena-light-left{left:-12%;animation:floodPulse 4.8s ease-in-out infinite alternate}.arena-light-right{right:-12%;animation:floodPulse 5.4s ease-in-out infinite alternate-reverse}
-.goal-net{position:absolute;left:50%;bottom:13%;width:min(72%,650px);height:63%;transform:translateX(-50%);filter:drop-shadow(0 10px 12px #0009);animation:netBreath 6s ease-in-out infinite}
-.keeper{position:absolute;z-index:3;left:50%;top:46%;width:clamp(62px,10vw,104px);height:auto;transform:translate(-50%,-50%);transform-origin:50% 82%;filter:drop-shadow(0 10px 8px #0009);transition:left .28s cubic-bezier(.2,.8,.2,1),transform .3s ease}
+.goal-net{position:absolute;left:50%;bottom:23%;width:min(82%,760px);height:auto;aspect-ratio:620/270;transform:translateX(-50%);filter:drop-shadow(0 10px 12px #0009);animation:netBreath 6s ease-in-out infinite}
+.keeper{position:absolute;z-index:3;left:50%;top:48%;height:clamp(112px,28%,190px);width:auto;transform:translate(-50%,-50%);transform-origin:50% 82%;filter:drop-shadow(0 10px 8px #0009);transition:left .28s cubic-bezier(.2,.8,.2,1),transform .3s ease}
 .keeper.dive-left{transform:translate(-75%,-40%) rotate(-58deg)}.keeper.dive-right{transform:translate(-25%,-40%) rotate(58deg)}.keeper.dive-center{transform:translate(-50%,-35%) scale(1.08)}
 .ball{position:absolute;z-index:4;left:50%;bottom:7%;width:clamp(25px,4.4vw,43px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 7px 5px #000b);transition:left .43s cubic-bezier(.16,.78,.28,1),bottom .43s cubic-bezier(.16,.78,.28,1),transform .43s ease}
 .ball svg{display:block;width:100%;height:auto}
@@ -43,14 +43,14 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 .arena.goal-saved .goal-net{animation:netRipple .5s ease-out}
 @keyframes stadiumDrift{from{transform:scale(1)}to{transform:scale(1.035)}}@keyframes floodPulse{from{opacity:.55}to{opacity:1}}@keyframes netBreath{0%,100%{filter:drop-shadow(0 10px 12px #0009)}50%{filter:drop-shadow(0 12px 17px #fff3)}}@keyframes netRipple{0%{opacity:0;transform:scale(.88)}18%{opacity:.95}100%{opacity:0;transform:scale(1.1)}}
 @keyframes goalShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}}
-@media(max-width:600px){.arena{height:300px;border-radius:14px}.goal-net{width:84%;height:59%;bottom:16%}.keeper{top:47%;width:76px}.ball{width:31px;bottom:7%}}
+@media(max-width:600px){.arena{height:300px;border-radius:14px}.goal-net{width:88%;height:auto;bottom:23%}.keeper{top:48%;height:27%}.ball{width:31px;bottom:7%}}
 @keyframes pageRise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
 .hero{animation:pageRise .62s cubic-bezier(.2,.8,.25,1) both}
 .game{animation:pageRise .62s cubic-bezier(.2,.8,.25,1) both}
 .games-grid .game:nth-child(1){animation-delay:.08s}.games-grid .game:nth-child(2){animation-delay:.16s}.games-grid .game:nth-child(3){animation-delay:.24s}.games-grid .game:nth-child(4){animation-delay:.32s}
 .site-nav-indicator{transition:box-shadow .25s ease}
 
-.keeper{position:absolute;left:50%;top:30px;transform:translateX(-50%);font-size:40px;transition:left .35s ease}.ball{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:27px;transition:left .38s cubic-bezier(.2,.8,.2,1),bottom .38s}
+
 .kick-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kick-options .btn{padding:0 6px}.directions{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:-5px}
 .game-result{font-weight:800;min-height:25px;margin:10px 0;color:var(--red)}
 .back{display:inline-block;margin-top:24px;color:var(--red);font-weight:800;text-decoration:none}
@@ -114,7 +114,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 <g opacity=".9"><rect x="0" y="320" width="960" height="16" fill="#090d13"/><path d="M0 320H960" stroke="#d3b58a" stroke-opacity=".65" stroke-width="2"/><text x="80" y="332" fill="#f5eee5" font-size="10" font-family="Arial" letter-spacing="3">ЦСКА</text><text x="880" y="332" fill="#f5eee5" font-size="10" text-anchor="end" font-family="Arial" letter-spacing="3">САМО ЦСКА</text></g>
 </svg>
 <div class="arena-light arena-light-left"></div><div class="arena-light arena-light-right"></div>
-<svg class="goal-net" viewBox="0 0 620 270" preserveAspectRatio="none" aria-hidden="true">
+<svg class="goal-net" viewBox="0 0 620 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
 <defs><linearGradient id="postMetal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b9c3cb"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#7d8992"/></linearGradient><filter id="postShadow"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".65"/></filter></defs>
 <path d="M25 255V20Q25 10 38 10H582Q595 10 595 20V255" fill="url(#goalMesh)" stroke="#dce4e8" stroke-width="3" opacity=".9"/>
 <path d="M25 255V18H595V255" fill="none" stroke="url(#postMetal)" stroke-width="13" stroke-linejoin="round" filter="url(#postShadow)"/>
