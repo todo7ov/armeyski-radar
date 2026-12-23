@@ -4,7 +4,22 @@
 header,main{max-width:850px;margin:auto;padding:20px}nav{display:flex;flex-wrap:wrap;gap:12px}a{color:#ffb6c5}nav a{border:1px solid #87344b;border-radius:20px;padding:8px 14px;text-decoration:none}nav a[aria-current]{background:#a51b3e;color:white}
 main{padding-top:32px}.eyebrow{letter-spacing:.13em;color:#ff9daf;font-size:.78rem;font-weight:800}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.08;margin:.3em 0}article{margin:24px 0;padding:clamp(18px,4vw,34px);background:#35101d;border:1px solid #713046;border-radius:22px;box-shadow:0 12px 40px #0004}
 fieldset{padding:0;border:0;margin:0}legend{font-size:clamp(1.3rem,3.6vw,2rem);font-weight:750;margin-bottom:18px;line-height:1.3}.answer{display:flex;align-items:center;gap:12px;border:1px solid #754155;border-radius:14px;padding:12px;margin:9px 0;cursor:pointer;background:#260c17}.answer:focus-within{outline:2px solid #ffc0ce;outline-offset:2px}.answer input{accent-color:#f24b72;width:18px;height:18px}.letter{font-weight:800;display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:9px;background:#681a32}.answer.selected{border-color:#ff86a1}.answer.correct{background:#123d32;border-color:#50c89a}.answer.wrong{background:#541c29;border-color:#f37984}.answer small{margin-left:auto;font-weight:700}.feedback{margin-top:20px;padding:16px;border-radius:14px;background:#26111a}.feedback[hidden]{display:none}.muted{color:#e2afbd}.tag{display:inline-block;border:1px solid #87344b;border-radius:20px;padding:4px 11px;font-size:.85rem;color:#ffc2ce}
-</style></head><body>
+</style><style id="radar-page-transitions">
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: .72s; }
+::view-transition-old(root) { animation: radar-page-out .38s cubic-bezier(.4,0,.2,1) both; }
+::view-transition-new(root) { animation: radar-page-in .72s cubic-bezier(.16,1,.3,1) both; }
+@keyframes radar-page-out { to { opacity:.35; filter:blur(7px); transform:scale(.985); } }
+@keyframes radar-page-in {
+ from { opacity:0; filter:blur(12px); clip-path:inset(0 0 0 100%); transform:scale(1.025); }
+ 45% { opacity:1; }
+ to { opacity:1; filter:blur(0); clip-path:inset(0); transform:scale(1); }
+}
+@media (prefers-reduced-motion:reduce) {
+ ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) { animation:none!important; }
+}
+</style>
+</head><body>
 <header><nav aria-label="Страници"><a href="./">Билети</a><a href="stadium.html">Стадионът</a><a href="matchday.html">В деня на мача</a><a href="quiz.html" aria-current="page">Въпрос на деня</a></nav></header>
 <main><div class="eyebrow">АРМЕЙСКИ РАДАР · ИСТОРИЯ</div><h1>Въпрос на деня</h1><p class="muted">Всеки ден нов въпрос за ЦСКА и „Българска армия“. Избери един отговор, за да видиш обяснението.</p><span class="tag" id="date"></span>
 <article><fieldset id="quiz"><legend id="question"></legend><div id="answers"></div></fieldset><div class="feedback" id="feedback" aria-live="polite" hidden><strong id="verdict"></strong><p id="explain"></p><a id="source" target="_blank" rel="noopener noreferrer">Виж източника ↗</a></div></article>
