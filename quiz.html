@@ -669,6 +669,15 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
  }catch(e){}
  let audioContext=null;
  function sound(correct){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioContext)audioContext=new AC();if(audioContext.state==="suspended")audioContext.resume();const t=audioContext.currentTime;[0,1].forEach(i=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=correct?"sine":"triangle";o.frequency.setValueAtTime(correct?(i?880:660):(i?185:260),t+i*.11);g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.11,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.14);o.connect(g);g.connect(audioContext.destination);o.start(t+i*.11);o.stop(t+i*.11+.16);});}catch(e){}}
+ function soundEffect(kind){
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   if(!audioContext)audioContext=new AC();if(audioContext.state==="suspended")audioContext.resume();
+   const t=audioContext.currentTime;
+   const tones={joker:[740,880],hint:[620],skip:[420,330],next:[560],finish:[660,820,990]};
+   (tones[kind]||[520]).forEach((freq,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type="sine";o.frequency.setValueAtTime(freq,t+i*.09);g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.065,t+i*.09+.015);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.12);o.connect(g);g.connect(audioContext.destination);o.start(t+i*.09);o.stop(t+i*.09+.14);});
+  }catch(e){}
+ }
  function save(){try{localStorage.setItem("armyQuiz10:"+dayKey,JSON.stringify(state));}catch(e){}}
  function answered(){return Object.prototype.hasOwnProperty.call(state.answers,state.index);}
  function updateJokers(){
@@ -725,17 +734,17 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
   if(state.used.fifty||answered()||state.index>=10)return;
   const q=questions[state.index],wrong=q.opts.map((o,i)=>i).filter(i=>i!==q.correct);
   const remove=shuffled(wrong).slice(0,2);
-  state.removed[state.index]=remove;state.used.fifty=true;save();render();
+  state.removed[state.index]=remove;state.used.fifty=true;soundEffect("joker");save();render();
  }
  function useHint(){
   if(state.used.hint||answered()||state.index>=10)return;
   const q=questions[state.index];state.used.hint=true;
   state.hints[state.index]=q.ex||"Помисли за периода и съперниците, свързани с този въпрос.";
-  save();render();
+  soundEffect("hint");save();render();
  }
  function useSkip(){
   if(state.used.skip||answered()||state.index>=10)return;
-  state.used.skip=true;state.answers[state.index]=null;save();
+  state.used.skip=true;state.answers[state.index]=null;soundEffect("skip");save();
   $("feedback").hidden=false;$("verdict").textContent="Използва жокера „Пропуск“.";$("verdict").className="";
   $("explain").textContent="Този въпрос няма да се брои за верен. Продължи към следващия.";
   $("next").textContent=state.index===9?"Виж резултата":"Продължи напред";$("next").hidden=false;
@@ -744,6 +753,7 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
   updateJokers();
  }
  function finish(){
+  soundEffect("finish");
   const score=questions.reduce((sum,q,i)=>sum+(state.answers[i]!==null&&state.answers[i]===q.correct?1:0),0);
   const percent=Math.round(score/10*100);
   $("quiz").hidden=true;$("feedback").hidden=true;$("next").hidden=true;$("lifelines").hidden=true;$("jokerHint").hidden=true;
@@ -757,7 +767,7 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
  $("fifty").addEventListener("click",useFifty);
  $("hint").addEventListener("click",useHint);
  $("skip").addEventListener("click",useSkip);
- $("next").addEventListener("click",()=>{if(!answered())return;state.index++;save();render();});
+ $("next").addEventListener("click",()=>{if(!answered())return;soundEffect("next");state.index++;save();render();});
  render();
 })();
 </script>
