@@ -377,18 +377,12 @@ main,section,header,footer{overflow-x:clip}
 <link rel="stylesheet" href="conductor.css?v=14">
 <style id="radar-page-transitions">
 @view-transition { navigation: auto; }
-::view-transition-group(root) { animation-duration: .72s; }
-::view-transition-old(root) { animation: radar-page-out .38s cubic-bezier(.4,0,.2,1) both; }
-::view-transition-new(root) { animation: radar-page-in .72s cubic-bezier(.16,1,.3,1) both; }
-@keyframes radar-page-out { to { opacity:.35; filter:blur(7px); transform:scale(.985); } }
-@keyframes radar-page-in {
- from { opacity:0; filter:blur(12px); clip-path:inset(0 0 0 100%); transform:scale(1.025); }
- 45% { opacity:1; }
- to { opacity:1; filter:blur(0); clip-path:inset(0); transform:scale(1); }
-}
-@media (prefers-reduced-motion:reduce) {
- ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) { animation:none!important; }
-}
+::view-transition-group(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
+::view-transition-old(root){animation:radar-out .22s ease both}
+::view-transition-new(root){animation:radar-in .42s cubic-bezier(.22,.7,.25,1) both}
+@keyframes radar-out{to{opacity:.82;transform:translateY(-5px)}}
+@keyframes radar-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
 </style>
 </head>
 <body>
