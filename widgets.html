@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8e0716">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Армейски радар">
+<title>Армейски джаджи · Армейски радар</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#c8102e;--bg:#100306;--panel:#21090f;--line:rgba(255,255,255,.12);--mut:#c6aeb2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#4a0a18 0,transparent 42%),var(--bg);color:var(--white);font:16px/1.5 "Sofia Sans",system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{max-width:760px;margin:0 auto;padding:24px 0 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.brand{font:900 28px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.02em}.brand small{display:block;color:#ff9baa;font:700 12px "Sofia Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-top:7px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:10px 14px;font:700 14px "Sofia Sans",sans-serif;text-decoration:none;cursor:pointer}.btn.primary{background:#fff;color:#8e0716}.intro{margin:0 0 18px;color:#e3cdd1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:linear-gradient(145deg,rgba(72,16,29,.92),rgba(27,8,13,.96));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 16px 38px #0005;min-width:0}.card h2{font:900 22px/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 14px}.season{grid-column:1/-1}.eyebrow{font-size:12px;color:#ff9baa;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.count{font:900 clamp(48px,12vw,76px)/.95 "Sofia Sans Condensed",sans-serif;letter-spacing:-.03em;margin:8px 0 6px;font-variant-numeric:tabular-nums}.sub{color:var(--mut);font-size:14px}.meter{height:10px;background:#ffffff20;border-radius:99px;overflow:hidden;margin:16px 0 8px}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00a676,#f4c54b,#ed3150);border-radius:99px;transition:width .7s}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:13px}.source{font-size:12px;color:#bfa8ad;margin-top:12px}.photo{grid-column:1/-1;padding:0;overflow:hidden;position:relative;min-height:260px}.photo img{display:block;width:100%;height:clamp(260px,58vw,430px);object-fit:cover;background:#21090f}.photo .caption{position:absolute;inset:auto 0 0;padding:48px 20px 18px;background:linear-gradient(transparent,#100306eF);font:800 22px "Sofia Sans Condensed",sans-serif}.photo .counter{position:absolute;right:14px;top:14px;background:#100306b8;border:1px solid #ffffff44;border-radius:99px;padding:6px 10px;font-size:12px}.match{grid-column:1/-1}.matchrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.opponent{font:900 clamp(28px,7vw,42px)/1.02 "Sofia Sans Condensed",sans-serif;margin:8px 0}.matchmeta{color:var(--mut);font-size:14px}.date{font:800 22px "Sofia Sans Condensed",sans-serif}.countdown{display:flex;gap:8px;margin-top:16px}.unit{background:#ffffff0d;border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0;flex:1;text-align:center}.unit b{display:block;font:900 27px "Sofia Sans Condensed",sans-serif;font-variant-numeric:tabular-nums}.unit span{font-size:11px;color:var(--mut)}.status{color:#ffd47c;font-weight:700}.foot{margin-top:16px;color:#bfa8ad;font-size:12px;text-align:center}.error{color:#ffb4be}.hidden{display:none!important}@media(max-width:560px){.grid{grid-template-columns:1fr}.season,.photo,.match{grid-column:auto}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.btn{flex:1;text-align:center}.card{border-radius:18px;padding:18px}.photo{padding:0}.photo img{height:280px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand">АРМЕЙСКИ РАДАР<small>Три бързи погледа към ЦСКА</small></div><div class="actions"><a class="btn" href="./">Към радара</a><button class="btn primary" id="refresh" type="button">Обнови</button></div></header>
+<p class="intro">Информационен екран за началния екран на телефона. Добави страницата към началния екран от менюто на браузъра.</p>
+<div class="grid">
+<section class="card season" aria-labelledby="season-title"><div class="eyebrow">Сезон 2026/27</div><h2 id="season-title">Абонаментни карти</h2><div class="count" id="card-count">—</div><div class="sub" id="card-capacity">Зареждане на данните…</div><div class="meter"><i id="card-meter"></i></div><div class="meta"><span id="card-percent">—</span><span id="card-change">—</span></div><div class="source" id="card-source">Независима оценка, неофициална статистика.</div></section>
+<section class="card photo" aria-label="Галерия на старата Българска армия"><img id="stadium-photo" alt="Снимка от архива на стадион Българска армия" loading="eager"><div class="counter" id="photo-count">Архив на Армията</div><div class="caption" id="photo-title">Старият стадион</div></section>
+<section class="card match" aria-labelledby="match-title"><div class="eyebrow">Календар на ЦСКА</div><h2 id="match-title">Следващ мач</h2><div class="matchrow"><div><div class="opponent" id="match-opponent">Зареждане…</div><div class="matchmeta" id="match-comp">Проверяваме програмата</div></div><div class="date" id="match-date">—</div></div><div class="matchmeta" id="match-venue"></div><div class="countdown hidden" id="countdown"><div class="unit"><b id="days">—</b><span>ДНИ</span></div><div class="unit"><b id="hours">—</b><span>ЧАСА</span></div><div class="unit"><b id="minutes">—</b><span>МИНУТИ</span></div><div class="unit"><b id="seconds">—</b><span>СЕКУНДИ</span></div></div><p class="status" id="match-note">Данните се обновяват автоматично.</p></section>
+</div>
+<section class="card" style="margin-top:14px"><h2>Добави на началния екран</h2><p class="sub"><strong>iPhone:</strong> отвори тази страница в Safari, натисни бутона за споделяне и избери „Добави към началния екран“.</p><p class="sub"><strong>Android:</strong> отвори менюто на браузъра и избери „Добавяне към началния екран“ или „Инсталиране“.</p><p class="source">Това е самостоятелен PWA екран с три информационни панела, а не системни iOS джаджи. Честотата на обновяване във фонов режим се контролира от телефона.</p></section>
+<p class="foot" id="updated">Данните се зареждат…</p>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const base = new URL("./", location.href);
+  const url = name => new URL(name, base).href;
+  let gallery = [], photoIndex = 0, nextKickoff = null, refreshTimer = null;
+  const fmt = new Intl.DateTimeFormat("bg-BG",{day:"numeric",month:"long",year:"numeric"});
+  const dateOnlyFmt = new Intl.DateTimeFormat("bg-BG",{day:"numeric",month:"long"});
+  async function json(path) {
+    const response = await fetch(url(path) + (path.includes("?") ? "&" : "?") + "v=" + Date.now(), {cache:"no-store"});
+    if (!response.ok) throw new Error(path + ": HTTP " + response.status);
+    return response.json();
+  }
+  async function loadSeason() {
+    try {
+      const d = await json("season-cards.json");
+      const count = Number(d.count), capacity = Number(d.capacity);
+      $("card-count").textContent = Number.isFinite(count) ? count.toLocaleString("bg-BG") : "—";
+      $("card-capacity").textContent = capacity > 0 ? "от " + capacity.toLocaleString("bg-BG") + " карти" : "Брой карти";
+      const pct = Number.isFinite(Number(d.percentage)) ? Number(d.percentage) : (capacity > 0 ? count/capacity*100 : 0);
+      $("card-percent").textContent = pct.toLocaleString("bg-BG",{maximumFractionDigits:2}) + "% запълнен капацитет";
+      $("card-change").textContent = Number.isFinite(Number(d.changeToday)) ? (Number(d.changeToday) >= 0 ? "+" : "") + Number(d.changeToday).toLocaleString("bg-BG") + " днес" : "";
+      $("card-meter").style.width = Math.max(0,Math.min(100,pct)) + "%";
+      $("card-source").textContent = (d.source || "Източник") + " · " + (d.sourceUpdated || "последна актуализация") + (d.isOfficial === false ? " · неофициална оценка" : "");
+    } catch (e) { $("card-source").textContent = "Няма връзка с източника. Ще опитаме отново."; }
+  }
+  function showPhoto() {
+    if (!gallery.length) return;
+    const item = gallery[photoIndex % gallery.length];
+    $("stadium-photo").src = url(item.path);
+    $("stadium-photo").alt = item.title || "Снимка от архива на стадиона";
+    $("photo-title").textContent = item.title || "Старият стадион";
+    $("photo-count").textContent = (photoIndex % gallery.length + 1) + " / " + gallery.length;
+  }
+  async function loadGallery() {
+    try {
+      const d = await json("widget-feed.json");
+      gallery = Array.isArray(d.gallery) ? d.gallery.filter(x => x && x.path) : [];
+      if (gallery.length) showPhoto();
+    } catch (e) { $("photo-title").textContent = "Галерията временно не е достъпна"; }
+  }
+  async function loadMatch() {
+    try {
+      const d = await json("data.json");
+      const fixtures = Array.isArray(d.fixtures) ? d.fixtures : [];
+      const now = Date.now();
+      const upcoming = fixtures.filter(f => f && f.d && !f.postponed && new Date(f.d).getTime() > now).sort((a,b)=>new Date(a.d)-new Date(b.d));
+      const m = upcoming[0];
+      if (!m) {
+        $("match-opponent").textContent = "Няма потвърден следващ мач";
+        $("match-comp").textContent = "Очакваме обновяване на програмата";
+        $("match-date").textContent = "—";
+        $("match-note").textContent = "Отложените срещи не се показват като предстоящи.";
+        $("countdown").classList.add("hidden"); nextKickoff = null; return;
+      }
+      const dt = new Date(m.d);
+      $("match-opponent").textContent = (m.ha === "A" ? "гостуване · " : "ЦСКА · ") + m.opp;
+      $("match-comp").textContent = m.comp || "Предстоящ мач";
+      $("match-date").textContent = m.dateOnly ? dateOnlyFmt.format(dt) : fmt.format(dt);
+      $("match-venue").textContent = m.venue || "";
+      $("match-note").textContent = m.dateOnly ? (m.note || "Датата е предварителна; часът не е обявен.") : "Начален час: " + new Intl.DateTimeFormat("bg-BG",{hour:"2-digit",minute:"2-digit"}).format(dt);
+      nextKickoff = m.dateOnly ? null : dt.getTime();
+      $("countdown").classList.toggle("hidden", !nextKickoff);
+    } catch (e) {
+      $("match-opponent").textContent = "Програмата не е достъпна";
+      $("match-comp").textContent = "Провери интернет връзката";
+      $("match-note").textContent = "Ще опитаме отново автоматично.";
+    }
+  }
+  function tick() {
+    if (!nextKickoff) return;
+    let left = Math.max(0,nextKickoff-Date.now());
+    const day = Math.floor(left/86400000); left %= 86400000;
+    const hour = Math.floor(left/3600000); left %= 3600000;
+    const min = Math.floor(left/60000); const sec = Math.floor(left%60000/1000);
+    $("days").textContent = String(day).padStart(2,"0");
+    $("hours").textContent = String(hour).padStart(2,"0");
+    $("minutes").textContent = String(min).padStart(2,"0");
+    $("seconds").textContent = String(sec).padStart(2,"0");
+  }
+  async function refreshAll() {
+    $("updated").textContent = "Обновяване…";
+    await Promise.all([loadSeason(),loadGallery(),loadMatch()]);
+    tick();
+    $("updated").textContent = "Последна проверка: " + new Intl.DateTimeFormat("bg-BG",{hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"}).format(new Date());
+  }
+  $("refresh").addEventListener("click",refreshAll);
+  setInterval(()=>{if(!document.hidden)refreshAll()},5*60*1000);
+  setInterval(tick,1000);
+  setInterval(()=>{if(gallery.length){photoIndex=(photoIndex+1)%gallery.length;showPhoto()}},12000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshAll()});
+  refreshAll();
+})();
+</script>
+</body>
+</html>
