@@ -939,7 +939,7 @@ async function removePushSubscription(){
 }
 async function enablePush(){
   if(!("Notification" in window)||!("serviceWorker" in navigator)||!("PushManager" in window)){
-    toast("Известията не се поддържат","Използвай актуален Chrome, Edge, Firefox или Safari и разреши известията от настройките.");
+    toast("Известията не се поддържат","Нужен е актуален браузър с Web Push: Chrome, Edge, Firefox, Opera или Opera GX. Провери и разрешенията за известия в Windows.");
     return;
   }
   await pushConfigReady;
