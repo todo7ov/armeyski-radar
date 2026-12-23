@@ -35,7 +35,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 .goal-net{position:absolute;z-index:3;left:50%;bottom:22%;width:min(78%,720px);height:auto;aspect-ratio:3/1;transform:translateX(-50%);filter:drop-shadow(0 10px 12px #0009);animation:netBreath 6s ease-in-out infinite}
 .keeper{position:absolute;z-index:4;left:50%;top:64%;width:clamp(58px,9%,94px);height:auto;display:block;transform:translate(-50%,-50%);transform-origin:50% 82%;filter:drop-shadow(0 10px 8px #0009);transition:left .28s cubic-bezier(.2,.8,.2,1),transform .3s ease}
 .keeper svg{display:block;width:100%;height:auto;overflow:visible}.keeper.dive-left{transform:translate(-72%,-44%) rotate(-34deg)}.keeper.dive-right{transform:translate(-28%,-44%) rotate(34deg)}.keeper.dive-center{transform:translate(-50%,-40%) scale(1.04)}
-.ball{position:absolute;z-index:6;left:50%;bottom:7%;width:clamp(25px,4.4vw,43px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 7px 5px #000b);transition:left .56s cubic-bezier(.16,.78,.28,1),bottom .56s cubic-bezier(.16,.78,.28,1),transform .56s ease}
+.ball{position:absolute;z-index:7;left:50%;bottom:7%;width:clamp(25px,4.4vw,43px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 7px 5px #000b);transition:left .56s cubic-bezier(.16,.78,.28,1),bottom .56s cubic-bezier(.16,.78,.28,1),transform .56s ease}
 .ball svg{display:block;width:100%;height:auto}
 .net-flash{position:absolute;inset:12% 13% 14%;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 45%,#fff8d8a8,transparent 66%)}
 .arena.goal-scored .net-flash{animation:netRipple .78s ease-out}
@@ -142,11 +142,11 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 <defs>
  <linearGradient id="postMetal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#c5d0d7"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#75828c"/></linearGradient>
  <linearGradient id="goalDepth" x2="1" y2="0"><stop stop-color="#667580" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#26343e" stop-opacity=".5"/></linearGradient>
- <filter id="postShadow"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".65"/></filter>
+ <pattern id="goalNetMesh" width="18" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L18 16M18 0L0 16" stroke="#fff" stroke-opacity=".48" stroke-width="1"/></pattern><filter id="postShadow"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity=".65"/></filter>
 </defs>
 <!-- задната мрежа и страничната дълбочина -->
 <path d="M20 226L66 194V18L20 13Z M712 226L666 194V18L712 13Z" fill="url(#goalDepth)" stroke="#dce4e8" stroke-opacity=".62" stroke-width="2"/>
-<path d="M20 226V18Q20 8 32 8H700Q712 8 712 18V226" fill="url(#goalMesh)" stroke="#e5edf1" stroke-width="2.5" opacity=".92"/>
+<path d="M20 226V18Q20 8 32 8H700Q712 8 712 18V226" fill="url(#goalNetMesh)" stroke="#e5edf1" stroke-width="2.5" opacity=".92"/>
 <path d="M66 194V18H666V194" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/>
 <!-- напречни и вертикални въжета -->
 <path d="M34 38H698M25 68H707M22 98H710M21 128H711M20 158H712M20 188H712M100 12V226M180 10V226M260 9V226M340 9V226M420 9V226M500 9V226M580 10V226M660 12V226" stroke="#fff" stroke-opacity=".48" stroke-width="1.35"/>
