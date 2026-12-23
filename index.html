@@ -311,6 +311,12 @@ table{max-width:100%}
 .nav a{position:relative;z-index:1}
 .nav a[aria-current=page]{background:transparent!important;box-shadow:none!important;color:#8e0716}
 @media(prefers-reduced-motion:reduce){.nav .nav-indicator{display:none}.nav a[aria-current=page]{background:#fff!important;box-shadow:0 6px 18px rgba(60,0,8,.3)!important}}
+
+/* Persistent animated notification control */
+.sub{will-change:transform,width,height,border-radius;transition:transform .62s cubic-bezier(.22,.8,.25,1),width .38s ease,height .38s ease,border-radius .38s ease,padding .38s ease,background .25s ease,color .25s ease}
+.sub.is-compact{flex:0 0 46px;overflow:hidden}
+.sub.is-compact svg{flex:none}
+@media(prefers-reduced-motion:reduce){.sub{transition:none!important}}
 </style>
 <style>
 #pendingInfo{display:none}.awaiting #pendingInfo{display:block}
@@ -877,7 +883,22 @@ header();
 let subscribed = false, actx = null;
 try { subscribed = localStorage.getItem("radarSub") === "1" && !!window.Notification && Notification.permission === "granted"; } catch(e) {}
 subUI();
-function subUI(){const button=$("sub"),label=$("subt"),acts=$("acts"),brand=$("brandActions");button.classList.toggle("on",subscribed);button.classList.toggle("is-compact",subscribed);label.textContent=subscribed?"Локални известия ✓":"Активирай известията";button.setAttribute("aria-label",subscribed?"Локалните известия са включени. Натисни за изключване.":"Активирай локалните известия");button.title=subscribed?"Изключи локалните известия":"Активирай локалните известия";if(subscribed&&button.parentElement!==acts){const clock=$("clock");acts.insertBefore(button,clock.nextElementSibling);}else if(!subscribed&&button.parentElement!==brand){brand.appendChild(button);}}
+function moveSubButton(parent,before=null){
+ const button=$("sub"); if(button.parentElement===parent)return;
+ const from=button.getBoundingClientRect(); if(before)parent.insertBefore(button,before);else parent.appendChild(button);
+ const to=button.getBoundingClientRect(),dx=from.left-to.left,dy=from.top-to.top;
+ if(!dx&&!dy)return; button.style.transform="translate("+dx+"px,"+dy+"px)";button.style.transition="none";
+ requestAnimationFrame(()=>{button.style.transition="transform .62s cubic-bezier(.22,.8,.25,1),width .38s ease,height .38s ease,border-radius .38s ease,padding .38s ease";button.style.transform="translate(0,0)";
+ button.addEventListener("transitionend",function done(e){if(e.propertyName==="transform"){button.style.transition="";button.style.transform="";button.removeEventListener("transitionend",done)}})});
+}
+function subUI(){
+ const button=$("sub"),label=$("subt"),acts=$("acts"),brand=$("brandActions");
+ button.classList.toggle("on",subscribed);button.classList.toggle("is-compact",subscribed);
+ label.textContent=subscribed?"Локални известия ✓":"Активирай известията";
+ button.setAttribute("aria-label",subscribed?"Локалните известия са включени. Натисни за изключване.":"Активирай локалните известия");
+ button.title=subscribed?"Изключи локалните известия":"Активирай локалните известия";
+ if(subscribed&&button.parentElement!==acts){const clock=$("clock");moveSubButton(acts,clock.nextElementSibling)}else if(!subscribed&&button.parentElement!==brand){moveSubButton(brand)}
+}
 function toast(t,b){ $("toastT").textContent = t; $("toastB").textContent = b; $("toast").classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(()=>$("toast").classList.remove("show"), 7000); }
 function ding(){ try { actx = actx || new AudioContext(); [0,.18,.36].forEach((d,i)=>{ const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = [880,1175,1568][i]; g.gain.setValueAtTime(.2, actx.currentTime+d); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+d+.25); o.connect(g).connect(actx.destination); o.start(actx.currentTime+d); o.stop(actx.currentTime+d+.3); }); } catch(e) {} }
 function notify(r){
