@@ -55,6 +55,7 @@ footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;b
 </style>
 </head>
 <body>
+<div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Армейски радар – начална страница"><img src="icon-192.png" alt="Армейски радар"><span class="site-brand-flag" aria-label="Българско знаме"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Основна навигация"><a href="./" data-page="home"><span>Билети</span></a><a href="stadium.html" data-page="stadium"><span>Стадионът</span></a><a href="matchday.html" data-page="matchday"><span>В деня на мача</span></a><a href="games.html" data-page="games"><span>Игри</span></a></nav></div></div><script>(()=>{const a=document.querySelector('.site-nav [data-page="home"]');if(a)a.setAttribute('aria-current','page')})();</script>
 <header class="top"><div class="top-inner">
 <a class="brand" href="./"><img src="icon-192.png" alt=""><span>АРМЕЙСКИ РАДАР</span></a>
 <a class="back" href="./">← Към началната страница</a>
@@ -95,6 +96,7 @@ footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;b
 </div>
 <div class="calc" aria-live="polite"><strong id="tieTitle">Преднина преди реванша</strong><p id="tieText" class="muted">ЦСКА ще има аванс, но трябва да запази концентрация и да не играе само в защита.</p></div>
 </article>
+<article class="card"><h2>Пътят на ЦСКА в турнира</h2><p class="muted">Избери развръзката от плейофа. Схемата показва накъде продължава пътят. Следващият съперник не е фиксиран предварително: зависи от официалната турнирна схема и жребия.</p><div class="field" style="max-width:420px;margin:16px 0"><label for="pathOutcome">Как завършва плейофът?</label><select id="pathOutcome"><option value="advance">ЦСКА отстранява съперника</option><option value="exit">ЦСКА отпада</option></select></div><div class="route" aria-live="polite"><div class="route-node current"><small>СТЪПКА 1</small><b>Плейоф</b><span id="routeOpponent">Цървена звезда / Гент</span><em>Два мача</em></div><div class="route-link"></div><div class="route-node next"><small>СТЪПКА 2</small><b>Осминафинал</b><span>Съперник според схемата / жребия</span></div><div class="route-link"></div><div class="route-node next"><small>СТЪПКА 3</small><b>Четвъртфинал</b><span>При нова победа</span></div><div class="route-link"></div><div class="route-node next"><small>СТЪПКА 4</small><b>Полуфинал</b><span>При нова победа</span></div><div class="route-link"></div><div class="route-node next"><small>СТЪПКА 5</small><b>Финал</b><span>Един мач до трофея</span></div></div><div class="route-outcome" id="routeOutcome" role="status">При отстраняване на съперника ЦСКА продължава към осминафиналите. Следващият противник се определя от турнирната схема.</div><p class="muted route-note">Ако ЦСКА загуби плейофа, европейският път в този турнир приключва. Ако общият резултат след двата мача е равен, развръзката се решава според регламента на турнира, включително продължения и евентуално дузпи.</p></article>
 <article class="card">
 <h2>Какво ще натежи?</h2>
 <div class="grid">
