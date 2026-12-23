@@ -18,7 +18,7 @@ a{color:inherit}button,select{font:inherit}
 .kicker{font:900 12px "Sofia Sans",sans-serif;letter-spacing:.14em;color:#f8cbd2;margin:8px 0 9px}
 h1{font:900 clamp(38px,6vw,64px)/1.02 "Sofia Sans Condensed","Arial Narrow",sans-serif;letter-spacing:-.03em;margin:0;max-width:720px}
 .lead{max-width:690px;color:#f4dfe2;margin:14px 0 0;font-size:17px}
-main{padding:28px 0 60px}.switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+main{padding:28px 0 60px}.opponent-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--soft);min-height:54px;isolation:isolate}.opponent-tabs button{position:relative;z-index:1;border:0;border-radius:999px;background:transparent;color:var(--ink);font:800 15px "Sofia Sans",sans-serif;padding:10px 14px;cursor:pointer;transition:color .25s ease}.opponent-tabs button[aria-pressed=true]{color:var(--red)}.opponent-indicator{position:absolute;z-index:0;left:4px;top:4px;bottom:4px;width:calc(50% - 6px);border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(50,0,8,.16);transition:transform .34s cubic-bezier(.2,.8,.2,1),width .34s cubic-bezier(.2,.8,.2,1)}.opponent-tabs[data-active="gent"] .opponent-indicator{transform:translateX(calc(100% + 4px))}.opponent-tabs button:focus-visible{outline:3px solid var(--red);outline-offset:3px}.switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .switch button{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);padding:11px 17px;font-weight:800;cursor:pointer}
 .switch button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
 .panel{display:none}.panel.active{display:block}
@@ -74,7 +74,7 @@ footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;b
 <h2>Кой може да се падне на ЦСКА?</h2>
 <p class="muted">Според наличната информация възможните съперници са Цървена звезда и Гент. Жребият предстои. Затова това са сценарии, а не потвърдена двойка.</p>
 <div class="grid" style="margin-top:18px">
-<div class="field"><label for="opponent">Възможен съперник</label><select id="opponent"><option value="redstar">Цървена звезда</option><option value="gent">Гент</option></select></div>
+<div class="field opponent-field"><label>Възможен съперник</label><div class="opponent-tabs" id="opponentTabs" role="group" aria-label="Избери възможен съперник"><span class="opponent-indicator" id="opponentIndicator" aria-hidden="true"></span><button type="button" data-opponent="redstar" aria-pressed="true">Цървена звезда</button><button type="button" data-opponent="gent" aria-pressed="false">Гент</button></div><input id="opponent" type="hidden" value="redstar"></div>
 <div class="field"><label for="venue">Първи мач</label><select id="venue"><option value="home">ЦСКА е домакин</option><option value="away">ЦСКА е гост</option></select></div>
 </div>
 <div class="result" aria-live="polite">
@@ -164,6 +164,9 @@ tabs.forEach(btn=>btn.addEventListener('click',()=>{
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
 }));
 const opponent=document.getElementById('opponent'),venue=document.getElementById('venue');
+const opponentTabs=document.getElementById('opponentTabs');
+function setOpponent(value){opponent.value=value;opponentTabs.dataset.active=value;opponentTabs.querySelectorAll('button[data-opponent]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.opponent===value)));updateEurope();updatePath();}
+opponentTabs.querySelectorAll('button[data-opponent]').forEach(button=>button.addEventListener('click',()=>setOpponent(button.dataset.opponent)));
 const pathOutcome=document.getElementById("pathOutcome");
 function updatePath(){const advance=pathOutcome.value==="advance";const nodes=[...document.querySelectorAll(".route-node")];nodes.forEach((n,i)=>{n.classList.remove("passed","next");if(i===0)n.classList.add("current");else n.classList.add(advance?"passed":"next")});const links=[...document.querySelectorAll(".route-link")];links.forEach(x=>x.style.background=advance?"var(--green)":"var(--line)");const box=document.getElementById("routeOutcome");box.classList.toggle("out",!advance);box.textContent=advance?"ЦСКА отстранява "+(opponent.value==="redstar"?"Цървена звезда":"Гент")+" и продължава към осминафиналите. Следващият съперник се определя по официалната схема, а при нова победа следват четвъртфинал, полуфинал и финал.":"ЦСКА отпада от Лигата на конференциите на плейофния етап. Няма следващ съперник в този турнир и пътят към осминафиналите приключва.";document.getElementById("routeOpponent").textContent=opponent.value==="redstar"?"Цървена звезда":"Гент";}
 pathOutcome.addEventListener("change",updatePath);
@@ -176,7 +179,7 @@ function updateEurope(){
  if(!red&&home){title.textContent='Отворен и напълно игрови двубой';body.textContent='Гент е силен белгийски съперник, но домакинството може да помогне на ЦСКА да наложи интензитет. Ключови ще са пресата и бързото връщане след загуба на топката.';tag.textContent='Равностоен сценарий';}
  if(!red&&!home){title.textContent='Сложно гостуване, но с път към добър резултат';body.textContent='Гент разполага с качество и скорост. ЦСКА ще трябва да бъде търпелив, да избягва грешки при изнасянето и да търси пространства зад защитата.';tag.textContent='Предизвикателство';}
 }
-opponent.addEventListener('change',()=>{updateEurope();updatePath()});venue.addEventListener('change',updateEurope);
+venue.addEventListener('change',updateEurope);
 const legButtons=[...document.querySelectorAll('#firstLeg button')];
 const tie={
  win:['Преднина преди реванша','ЦСКА ще има аванс. В реванша е важно да запази компактност и да не се прибира прекалено рано.'],
@@ -197,7 +200,7 @@ function updatePoints(){
  document.getElementById('pointsSummary').textContent=wins+' победи, '+draws+' равенства и '+losses+' загуби · +'+extra+' точки. ЦСКА би стигнал '+total+' точки, ако конкурентите не добавят точки през същия период.';
 }
 results.forEach(x=>x.addEventListener('change',updatePoints));
-updateEurope();updatePoints();updatePath();
+opponentTabs.dataset.active=opponent.value;updateEurope();updatePoints();updatePath();
 })();
 </script>
 </body></html>
