@@ -556,6 +556,17 @@ html body header#top.hero.ph.band>.conductor-bg{display:none!important}
   .answer small { font-size:11px; }
   .feedback { margin-top:14px; }
 }
+
+/* Дневен куиз с десет последователни въпроса */
+.quiz-progress{height:8px;margin:0 0 22px;border-radius:99px;background:rgba(200,16,46,.12);overflow:hidden}
+.quiz-progress>div{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#c8102e,#00a676);transition:width .25s ease}
+.quiz-next{display:block;width:100%;min-height:50px;margin-top:16px;border:0;border-radius:14px;background:linear-gradient(180deg,#e01a3a,#a50a20);color:#fff;font:800 18px "Sofia Sans",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.quiz-next[hidden]{display:none}
+.quiz-result{margin-top:20px;padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(0,166,118,.09);text-align:center}
+.quiz-result[hidden]{display:none}
+.quiz-score{font:900 clamp(48px,12vw,76px) "Sofia Sans Condensed",sans-serif;line-height:1.1;color:var(--red);margin:8px 0}
+.quiz-result p{margin:6px 0}
+@media(max-width:760px),(pointer:coarse){.quiz-next{min-height:54px}.quiz-progress{margin-bottom:18px}}
 </style></head>
 <body>
 <header class="band hero ph" id="top">
@@ -567,7 +578,7 @@ html body header#top.hero.ph.band>.conductor-bg{display:none!important}
       <div>
         <nav class="nav" aria-label="Страници"><a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg><span>Билети</span></a><a href="stadium.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/></svg><span>Стадионът</span></a><a href="matchday.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg><span>В деня на мача</span></a><a href="quiz.html" aria-current="page" aria-label="Въпрос на деня, текуща страница">Въпрос на деня</a></nav>
         <h1>Въпрос на деня</h1>
-        <p class="lead">Провери знанията си за историята на ЦСКА. Един въпрос всеки ден. Само един верен отговор.</p>
+        <p class="lead">Провери знанията си за историята на ЦСКА. Всеки ден те очакват 10 нови въпроса. Започваш с по-лесни и стигаш до по-трудни.</p>
       </div>
     </div>
     
@@ -575,64 +586,59 @@ html body header#top.hero.ph.band>.conductor-bg{display:none!important}
 <main><section class="band quiz-band"><div class="wrap quiz-wrap">
 <div class="quiz-intro"><div><div class="quiz-kicker">Армейски радар · дневно предизвикателство</div><h2>Знаеш ли историята?</h2><p>Провери паметта си за великите моменти, хората и стадиона на ЦСКА.</p></div><div class="quiz-date" id="date"></div></div>
 <div class="quiz-board"><aside class="quiz-rail" aria-hidden="true"><span class="rail-no">01</span><span class="rail-label">ВЪПРОС НА ДЕНЯ</span><span class="rail-mark">ЦСКА</span></aside>
-<div class="quiz-content"><div class="quiz-overline"><span>ДНЕВЕН ВЪПРОС</span><span>ИЗБЕРИ ЕДИН ОТГОВОР</span></div>
+<div class="quiz-content"><div class="quiz-overline"><span>ДНЕВЕН КУИЗ · 10 ВЪПРОСА</span><span id="counter">ВЪПРОС 1 ОТ 10</span></div>
+<div class="quiz-progress" aria-label="Прогрес"><div id="progressFill"></div></div>
 <fieldset id="quiz"><legend id="question"></legend><div id="answers"></div></fieldset>
-<div class="feedback" id="feedback" aria-live="polite" hidden><strong id="verdict"></strong><p id="explain"></p><a id="source" target="_blank" rel="noopener noreferrer">Виж източника ↗</a></div>
-</div></div><p class="note">Отговорът се запазва на това устройство за деня.</p></div></section></main>
+<div class="feedback" id="feedback" aria-live="polite" hidden><strong id="verdict"></strong><p id="explain"></p></div>
+<button class="quiz-next" id="next" type="button" hidden>Продължи напред</button>
+<div id="result" class="quiz-result" aria-live="polite" hidden></div>
+</div></div><p class="note">Резултатът се запазва на това устройство за деня.</p></div></section></main>
 <footer class="band"><div class="wrap"><p>Неофициална фенска страница. Не е свързана с ПФК ЦСКА София.</p></div></footer>
 <script src="quiz-data.js"></script><script>
 (function(){
+ const $=id=>document.getElementById(id);
  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Sofia",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
  const date=Object.fromEntries(parts.map(p=>[p.type,p.value]));
- const key=date.year+"-"+date.month+"-"+date.day;
+ const dayKey=date.year+"-"+date.month+"-"+date.day;
  const day=Math.floor(Date.UTC(+date.year,+date.month-1,+date.day)/86400000);
- const item=window.ARMY_QUIZ[day%window.ARMY_QUIZ.length];
- document.getElementById("date").textContent=new Intl.DateTimeFormat("bg-BG",{timeZone:"Europe/Sofia",dateStyle:"long"}).format(new Date());
- document.getElementById("question").textContent=item.q;
- const order=[0,1,2,3]; let seed=day;
- for(let i=3;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[order[i],order[j]]=[order[j],order[i]];}
- const box=document.getElementById("answers"), labels=[];
- let selected=null;try{const saved=localStorage.getItem("armyQuiz:"+key);if(saved!==null&&/^[0-3]$/.test(saved))selected=Number(saved);}catch(e){}
- // Кратък локален звуков сигнал, без външни файлове и заявки.
+ $("date").textContent=new Intl.DateTimeFormat("bg-BG",{timeZone:"Europe/Sofia",dateStyle:"long"}).format(new Date());
+ const pool=window.ARMY_QUIZ||[];
+ if(pool.length<10){$("question").textContent="Куизът временно не е наличен.";return;}
+ let seed=(day+20261223)>>>0;
+ function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+ function shuffled(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+ // Подборът е ежедневен: 4 по-лесни, 3 средни и 3 по-трудни въпроса.
+ const easy=pool.slice(0,9), medium=pool.slice(9,18), hard=pool.slice(18);
+ const chosen=[...shuffled(easy).slice(0,4),...shuffled(medium).slice(0,3),...shuffled(hard).slice(0,3)];
+ const questions=chosen.map(item=>{const opts=shuffled(item.options.map((text,index)=>({text,index})));return {...item,opts,correct:opts.findIndex(x=>x.index===0)};});
+ let state={index:0,answers:[]};
+ try{const saved=JSON.parse(localStorage.getItem("armyQuiz10:"+dayKey)||"null");if(saved&&Array.isArray(saved.answers)&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<=10){state={index:saved.index,answers:saved.answers.slice(0,10)};}}catch(e){}
  let audioContext=null;
- function playAnswerSound(correct){
-  try{
-   const AudioCtx=window.AudioContext||window.webkitAudioContext;
-   if(!AudioCtx)return;
-   if(!audioContext)audioContext=new AudioCtx();
-   if(audioContext.state==="suspended")audioContext.resume();
-   const now=audioContext.currentTime;
-   const notes=correct?[660,880]:[260,190];
-   notes.forEach((hz,i)=>{
-    const osc=audioContext.createOscillator();
-    const gain=audioContext.createGain();
-    osc.type=correct?"sine":"triangle";
-    osc.frequency.setValueAtTime(hz,now+i*.12);
-    gain.gain.setValueAtTime(.0001,now+i*.12);
-    gain.gain.exponentialRampToValueAtTime(.12,now+i*.12+.018);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.15);
-    osc.connect(gain);gain.connect(audioContext.destination);
-    osc.start(now+i*.12);osc.stop(now+i*.12+.17);
-   });
-  }catch(e){}
+ function sound(correct){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioContext)audioContext=new AC();if(audioContext.state==="suspended")audioContext.resume();const t=audioContext.currentTime;[0,1].forEach(i=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type=correct?"sine":"triangle";o.frequency.setValueAtTime(correct?(i?880:660):(i?185:260),t+i*.11);g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.11,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.14);o.connect(g);g.connect(audioContext.destination);o.start(t+i*.11);o.stop(t+i*.11+.16);});}catch(e){}}
+ function save(){try{localStorage.setItem("armyQuiz10:"+dayKey,JSON.stringify(state));}catch(e){}}
+ function render(){
+  if(state.index>=10){finish();return;}
+  const q=questions[state.index];
+  $("counter").textContent="ВЪПРОС "+(state.index+1)+" ОТ 10";
+  $("progressFill").style.width=(state.index*10)+"%";
+  $("question").textContent=q.q;
+  $("answers").replaceChildren();$("feedback").hidden=true;$("next").hidden=true;$("result").hidden=true;
+  const field=$("quiz");field.hidden=false;
+  const prior=state.answers[state.index];
+  q.opts.forEach((option,pos)=>{
+   const label=document.createElement("label");label.className="answer";
+   const input=document.createElement("input");input.type="radio";input.name="answer";input.value=String(pos);input.disabled=prior!==undefined;
+   const letter=document.createElement("span");letter.className="letter";letter.textContent=["А","Б","В","Г"][pos];
+   const text=document.createElement("span");text.textContent=option.text;
+   label.append(input,letter,text);$("answers").append(label);
+   if(prior!==undefined){input.checked=pos===prior;label.classList.toggle("correct",pos===q.correct);label.classList.toggle("wrong",pos===prior&&prior!==q.correct);}
+   input.addEventListener("change",()=>{if(state.answers[state.index]!==undefined)return;const picked=pos;state.answers[state.index]=picked;sound(picked===q.correct);save();showFeedback(picked);});
+  });
+  if(prior!==undefined)showFeedback(prior);
  }
- function reveal(n){
-  selected=n;
-  labels.forEach(({label,input,index,mark})=>{input.checked=index===n;input.disabled=true;label.classList.toggle("selected",index===n);label.classList.toggle("correct",index===0);label.classList.toggle("wrong",index===n&&n!==0);mark.textContent=index===0?"Верен отговор":index===n?"Твоят отговор":"";});
-  document.getElementById("feedback").hidden=false;
-  document.getElementById("verdict").textContent=n===0?"Вярно!":"Верният отговор е "+item.options[0]+".";
-  document.getElementById("explain").textContent=item.ex;
-  document.getElementById("source").href=item.source;
- }
- order.forEach((index,pos)=>{
-  const label=document.createElement("label");label.className="answer";
-  const input=document.createElement("input");input.type="radio";input.name="answer";input.value=index;
-  const letter=document.createElement("span");letter.className="letter";letter.textContent=["А","Б","В","Г"][pos];
-  const text=document.createElement("span");text.textContent=item.options[index];
-  const mark=document.createElement("small");
-  label.append(input,letter,text,mark);box.append(label);labels.push({label,input,index,mark});
-  input.addEventListener("change",()=>{if(selected!==null)return;try{localStorage.setItem("armyQuiz:"+key,String(index));}catch(e){}playAnswerSound(index===0);reveal(index);});
- });
- if(selected!==null)reveal(selected);
+ function showFeedback(picked){const q=questions[state.index],ok=picked===q.correct;$("feedback").hidden=false;$("verdict").textContent=ok?"Браво! Правилен отговор!":"Този път не е верен отговор."; $("explain").textContent=ok?"Продължи напред!":"Няма проблем. Продължи напред!";$("next").textContent=state.index===9?"Виж резултата":"Продължи напред";$("next").hidden=false;}
+ function finish(){const score=questions.reduce((sum,q,i)=>sum+(state.answers[i]===q.correct?1:0),0);const percent=Math.round(score/10*100);$("quiz").hidden=true;$("feedback").hidden=true;$("next").hidden=true;$("counter").textContent="КУИЗЪТ Е ЗАВЪРШЕН";$("progressFill").style.width="100%";$("result").hidden=false;$("result").innerHTML="";const title=document.createElement("strong");title.textContent="Твоят резултат";const scoreEl=document.createElement("div");scoreEl.className="quiz-score";scoreEl.textContent=percent+"%";const detail=document.createElement("p");detail.textContent="Верни отговори: "+score+" от 10.";const note=document.createElement("p");note.textContent=percent===100?"Отлично представяне!":"Благодарим за участието. Нов куиз те очаква утре."; $("result").append(title,scoreEl,detail,note);}
+ $("next").addEventListener("click",()=>{if(state.answers[state.index]===undefined)return;state.index++;save();render();});
+ render();
 })();
 </script></body></html>
