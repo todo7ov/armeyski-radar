@@ -89,6 +89,27 @@ footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;b
 @media(max-width:700px){.path-tabs button{font-size:12px;padding-inline:6px}}
 @media(prefers-reduced-motion:reduce){.path-indicator{transition:none!important}}
 </style>
+
+<style id="mobile-selected-tab-contrast">
+/* Избраният бял плъзгащ се сегмент винаги има червен и четим текст. */
+.opponent-tabs button[aria-pressed="true"],
+.venue-tabs button[aria-pressed="true"],
+.path-tabs button[aria-pressed="true"]{
+  color:#c8102e!important;
+  -webkit-text-fill-color:#c8102e!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+@media (max-width:700px),(pointer:coarse){
+  .opponent-tabs button,.venue-tabs button,.path-tabs button{transition:color .22s ease,transform .16s ease!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .opponent-indicator,.venue-indicator,.path-indicator{transition:transform .28s cubic-bezier(.2,.75,.25,1)!important;will-change:transform}
+  .away-stadium{animation-duration:.24s!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .opponent-indicator,.venue-indicator,.path-indicator,.opponent-tabs button,.venue-tabs button,.path-tabs button,.away-stadium{transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body>
 <div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Армейски радар – начална страница"><img src="icon-192.png" alt="Армейски радар"><span class="site-brand-flag" aria-label="Българско знаме"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Основна навигация"><a href="./" data-page="home"><span>Билети</span></a><a href="stadium.html" data-page="stadium"><span>Стадионът</span></a><a href="matchday.html" data-page="matchday"><span>В деня на мача</span></a><a href="games.html" data-page="games"><span>Игри</span></a></nav></div></div>
