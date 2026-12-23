@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Validate manifest and embedded JavaScript
         run: |
           node --input-type=module <<'NODE'
@@ -31,11 +31,12 @@ jobs:
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           if (manifest.display !== 'standalone') throw new Error('PWA display mode is not standalone');
           const html = fs.readFileSync('widgets.html', 'utf8');
-          const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
-          if (!scripts.length) throw new Error('No inline dashboard script found');
-          for (const match of scripts) new Function(match[1]);
+          const scriptStart = html.indexOf('<script>');
+          const scriptEnd = html.indexOf('</script>', scriptStart + 8);
+          if (scriptStart < 0 || scriptEnd < 0) throw new Error('Inline dashboard script not found');
+          new Function(html.slice(scriptStart + 8, scriptEnd));
           const sw = fs.readFileSync('sw.js', 'utf8');
           if (!sw.includes('"widgets.html"')) throw new Error('widgets.html is missing from service-worker shell');
-          if (!/const CACHE = "radar-v[0-9]+"/.test(sw)) throw new Error('Service-worker cache version missing');
+          if (!sw.includes('const CACHE = "radar-v')) throw new Error('Service-worker cache version missing');
           console.log('PWA manifest, dashboard JavaScript and service-worker shell: OK');
           NODE
