@@ -13,7 +13,7 @@ In `wrangler.toml`, replace `REPLACE_WITH_KV_NAMESPACE_ID` with that ID.
 
 ## 2. Generate VAPID keys locally
 
-On a computer with Node.js 20+ installed, clone this repository and run:
+On a computer with Node.js 24+ installed, clone this repository and run:
 
 ```sh
 npm install
