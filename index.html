@@ -960,7 +960,7 @@ async function enablePush(){
     try{localStorage.setItem("radarSub","1");}catch(error){}
     subUI();
     toast("Push известията са активирани","Това устройство е абонирано за известия и когато сайтът е затворен.");
-    setTimeout(()=>registration.showNotification("Тестово известие · Армейски радар",{body:"Push известията са разрешени на това устройство.",icon:"icon-192.png",badge:"icon-192.png",tag:"radar-test"}).catch(()=>{}),15000);
+    try{await registration.showNotification("Тестово известие · Армейски радар",{body:"Push известията са активирани успешно на това устройство.",icon:"icon-192.png",badge:"icon-192.png",tag:"radar-test-"+Date.now()});}catch(testError){toast("Известията са включени","Абонаментът е активен, но тестовото известие не можа да се покаже.");}
   }catch(error){
     subscribed=false;try{localStorage.setItem("radarSub","0");}catch(e){}
     subUI();toast("Не успях да включа push известията",String(error.message||error));
