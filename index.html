@@ -416,7 +416,28 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
 @media(max-width:700px){body{padding-top:110px}.site-shell-inner{width:100%;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:8px 10px 9px}.site-brand{height:34px;padding-left:4px}.site-brand img{width:32px;height:32px;border-radius:9px}.site-brand-flag{width:23px;height:16px}.site-nav{width:100%;margin:0;gap:3px}.site-nav a{flex:1 1 0;min-width:0;min-height:49px;padding:5px 2px;gap:3px;flex-direction:column;border-radius:13px;font-size:11.5px;line-height:1.05;text-align:center;white-space:normal}.site-nav a svg{width:17px;height:17px}.home-section-grid{grid-template-columns:minmax(0,1fr)}.home-link-card{min-height:0}}
 @media(min-width:701px) and (max-width:900px){.site-nav a{padding-inline:9px;font-size:13px;gap:6px}.site-nav a svg{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){body>header.hero,body>header.ph,body>main{animation:none}.home-link-card{transition:none}.site-nav-indicator{display:none}.site-nav a[aria-current=page]{background:#fff!important;box-shadow:0 5px 16px rgba(0,0,0,.2)!important}}
-</style></head>
+</style>
+<style id="season-cards-counter-style">
+.season-counter{color:#fff;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.16),transparent 30%),linear-gradient(125deg,#8e0716,#43030b 72%,#210207);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 44px rgba(80,0,12,.2);overflow:hidden}
+.season-counter h2{color:#fff;margin:0}
+.season-counter .season-kicker{margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.13em;color:#ffd9df}
+.season-counter .season-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.season-counter .season-auto{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(255,255,255,.32);border-radius:99px;background:rgba(255,255,255,.1);font-size:12px;font-weight:700;white-space:nowrap}
+.season-counter .season-auto i{width:8px;height:8px;border-radius:50%;background:#61e0ad;box-shadow:0 0 0 4px rgba(97,224,173,.14)}
+.season-counter .season-number{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
+.season-counter .season-number strong{font:900 clamp(48px,9vw,82px)/.95 "Sofia Sans Condensed","Arial Narrow",sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.season-counter .season-number span{font-size:15px;color:rgba(255,255,255,.84)}
+.season-counter .season-track{height:13px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.season-counter .season-fill{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#00a676,#8ce5b9);transition:width .8s ease}
+.season-counter .season-stats{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px;color:rgba(255,255,255,.86)}
+.season-counter .season-stats strong{color:#fff;font-size:17px}
+.season-counter .season-change{padding:4px 9px;border-radius:99px;background:rgba(0,166,118,.2);color:#a7f3d0;font-weight:800}
+.season-counter .season-foot{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-top:17px;padding-top:13px;border-top:1px solid rgba(255,255,255,.18)}
+.season-counter .season-foot p{margin:0;font-size:12px;color:rgba(255,255,255,.75)}
+.season-counter .season-foot a{font-size:12px;font-weight:700;color:#fff;text-underline-offset:3px}
+@media(max-width:600px){.season-counter .season-number{margin:20px 0 12px}.season-counter .season-number strong{font-size:clamp(48px,15vw,70px)}.season-counter .season-foot{display:grid}}
+</style>
+</head>
 <body><div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Билетен радар – начална страница"><img src="icon-192.png" alt="Билетен радар"><span class="site-brand-flag" role="img" aria-label="Знамето на България"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Основна навигация"><a href="./" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg><span>Билети</span></a><a href="stadium.html" data-page="stadium"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/></svg><span>Стадионът</span></a><a href="matchday.html" data-page="matchday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>В деня на мача</span></a><a href="games.html" data-page="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5l-1 3a2 2 0 0 1-3.3.8L14 14H10l-2.5 2.8a2 2 0 0 1-3.3-.8l-1-3A4 4 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/></svg><span>Игри</span></a></nav></div></div><script>(()=>{const current=location.pathname.endsWith('/stadium.html')?'stadium':location.pathname.endsWith('/matchday.html')?'matchday':(location.pathname.endsWith('/games.html')||location.pathname.endsWith('/quiz.html'))?'games':'home';const shell=document.querySelector('.site-shell');if(!shell)return;const nav=shell.querySelector('.site-nav');const links=[...nav.querySelectorAll('a')];const index=links.findIndex(a=>(a.dataset.page|| (a.getAttribute('href')==='./'?'home':a.getAttribute('href')==='stadium.html'?'stadium':a.getAttribute('href')==='matchday.html'?'matchday':a.getAttribute('href')==='games.html'?'games':''))===current);links.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const key='armyRadarPersistentNav';document.addEventListener('click',ev=>{const a=ev.target.closest('a[href]');if(!a)return;let target='';try{const p=new URL(a.href,location.href).pathname;target=p.endsWith('/stadium.html')?'stadium':p.endsWith('/matchday.html')?'matchday':(p.endsWith('/games.html')||p.endsWith('/quiz.html'))?'games':(p.endsWith('/')||p.endsWith('/index.html'))?'home':''}catch(e){}if(!target||target===current)return;try{sessionStorage.setItem(key,JSON.stringify({from:index,to:target}))}catch(e){}});let previous=null;try{previous=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key)}catch(e){}if(index<0||!links[index])return;const to=links[index].getBoundingClientRect(),nr=nav.getBoundingClientRect();const marker=document.createElement('span');marker.className='site-nav-indicator';marker.style.left=(to.left-nr.left)+'px';marker.style.top=(to.top-nr.top)+'px';marker.style.width=to.width+'px';marker.style.height=to.height+'px';nav.appendChild(marker);if(!previous||previous.to!==current||!Number.isInteger(previous.from)||previous.from===index||!links[previous.from]||matchMedia('(prefers-reduced-motion: reduce)').matches||!marker.animate)return;const from=links[previous.from].getBoundingClientRect();const anim=marker.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px)',width:from.width+'px',height:from.height+'px'},{transform:'translate(0,0)',width:to.width+'px',height:to.height+'px'}],{duration:570,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});anim.onfinish=()=>{marker.style.transform='none';marker.style.width=to.width+'px';marker.style.height=to.height+'px';anim.cancel()}})();</script>
 <header class="band hero" id="top">
 <div class="conductor-bg" aria-hidden="true"><img src="assets/conductor-v2.png" alt=""></div>
@@ -471,6 +492,25 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
 
 <section class="band"><div class="wrap"><h2>Мобилни джаджи</h2><p><a class="pill" href="downloads.html">Джаджи за Android и iOS</a></p><p class="small">Добави джаджа от началния екран на телефона. Избери мач, дневен факт или снимка.</p></div></section>
 <section class="band" id="pendingInfo"><div class="wrap"><div class="glass card"><h2>Билети и прогнози</h2><p>Мачът е отложен. Датата и часът предстои да бъдат обявени. Купените билети важат за новата дата. Прогнозата ще бъде обновена при насрочване.</p><p><a class="pill" href="https://fcdunav.bg/machat-dunav-cska-se-otlaga/">Съобщение на Дунав</a> </p></div></div></section>
+
+<section class="band" id="seasonCards">
+  <div class="wrap">
+    <article class="glass card season-counter" aria-live="polite">
+      <div class="season-top">
+        <div><p class="season-kicker">СЕЗОН 2026/27</p><h2>Абонаментни карти</h2></div>
+        <span class="season-auto"><i></i> Автоматично обновяване</span>
+      </div>
+      <div class="season-number"><strong id="seasonCardCount">15 490</strong><span>продадени карти · оценка</span></div>
+      <div class="season-track" role="progressbar" aria-label="Заети места" aria-valuemin="0" aria-valuemax="100" aria-valuenow="94.08" id="seasonCardProgress"><i class="season-fill" id="seasonCardFill" style="width:94.08%"></i></div>
+      <div class="season-stats"><strong id="seasonCardPercent">94,08%</strong><span>от <b id="seasonCardCapacity">16 465</b> места</span><span class="season-change" id="seasonCardChange">+336 днес</span></div>
+      <div class="season-foot">
+        <p id="seasonCardUpdated">Данни към 23.12.2026 г., 20:00</p>
+        <p>Независима оценка по наличността в билетната карта, не официален отчет на клуба.</p>
+        <a href="https://cskaonly.com/method" target="_blank" rel="noopener noreferrer">Как се изчислява броят</a>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="band home-sections"><div class="wrap"><h2>Разгледай Армейския радар</h2><p class="small" style="margin:-6px 0 18px">Полезна информация за стадиона и подготовката за мача, на едно място.</p><div class="home-section-grid"><a class="glass home-link-card" href="stadium.html"><span class="home-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/></svg></span><h3>Стадионът</h3><p>Разгледай схемата на секторите, входовете, местата за храна и тоалетните. Виж как да стигнеш до стадиона.</p><span class="home-link-more">Разгледай стадиона →</span></a><a class="glass home-link-card" href="matchday.html"><span class="home-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><h3>В деня на мача</h3><p>Кога отварят входовете, какво трябва за децата, фен картите и какво да подготвиш преди тръгване.</p><span class="home-link-more">Подготви се за мача →</span></a><a class="glass home-link-card" href="games.html"><span class="home-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5.2l-1 3.1a2 2 0 0 1-3.3.8L14 14H10l-2.5 3.1a2 2 0 0 1-3.3-.8l-1-3.1A4 4 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/></svg></span><h3>Игри</h3><p>Познай легендата, състави идеалния отбор на ЦСКА и пробвай късмета си на дузпи.</p><span class="home-link-more">Играй сега →</span></a></div></div></section><section class="band" id="forecastSection">
   <div class="wrap grid2">
     <div class="glass card rv l">
@@ -990,5 +1030,40 @@ reveal();
 </script>
 
 
+
+<script id="season-cards-counter">
+(() => {
+  const count = document.getElementById("seasonCardCount");
+  if (!count) return;
+  const fmt = n => new Intl.NumberFormat("bg-BG").format(n);
+  async function refreshSeasonCards() {
+    try {
+      const response = await fetch("season-cards.json?ts=" + Date.now(), {cache:"no-store"});
+      if (!response.ok) throw new Error("Season-card data unavailable");
+      const data = await response.json();
+      if (!Number.isFinite(data.count) || !Number.isFinite(data.capacity) || data.capacity <= 0) return;
+      const percent = Number.isFinite(data.percentage) ? data.percentage : data.count / data.capacity * 100;
+      count.textContent = fmt(data.count);
+      document.getElementById("seasonCardCapacity").textContent = fmt(data.capacity);
+      document.getElementById("seasonCardPercent").textContent = percent.toLocaleString("bg-BG",{minimumFractionDigits:2,maximumFractionDigits:2}) + "%";
+      document.getElementById("seasonCardFill").style.width = Math.max(0,Math.min(100,percent)) + "%";
+      document.getElementById("seasonCardProgress").setAttribute("aria-valuenow",String(Math.max(0,Math.min(100,percent))));
+      const change = document.getElementById("seasonCardChange");
+      if (Number.isFinite(data.changeToday) && data.changeToday !== 0) {
+        change.hidden = false;
+        change.textContent = (data.changeToday > 0 ? "+" : "") + fmt(data.changeToday) + " днес";
+      } else {
+        change.hidden = true;
+      }
+      document.getElementById("seasonCardUpdated").textContent = data.sourceUpdated ? "Данни към " + data.sourceUpdated : "Последна проверка: " + new Date(data.fetchedAt).toLocaleString("bg-BG");
+    } catch (error) {
+      // Keep the last published value visible if the independent source is temporarily unavailable.
+    }
+  }
+  refreshSeasonCards();
+  window.setInterval(refreshSeasonCards, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshSeasonCards(); });
+})();
+</script>
 </body>
 </html>
