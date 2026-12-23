@@ -1,5 +1,5 @@
 // Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение.
-const CACHE = "radar-v18";
+const CACHE = "radar-v19";
 const NEW = "/armeyski-radar/";
 const SHELL = ["./", "index.html", "stadium.html", "matchday.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "fan-widgets.js", "quiz.html", "quiz-data.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -7,10 +7,6 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Pro
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  if (e.request.mode === "navigate" && !location.pathname.startsWith(NEW)) {  // старият адрес → новия
-    e.respondWith(fetch(e.request).then(r => r.status === 404 ? Response.redirect(NEW, 302) : r).catch(() => Response.redirect(NEW, 302)));
-    return;
-  }
   e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request, {ignoreSearch: true})));
 });
 self.addEventListener("push", e => {
