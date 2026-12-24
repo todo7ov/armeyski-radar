@@ -155,7 +155,24 @@ footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;b
 @keyframes boot-blip{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes boot-halo{to{transform:rotate(405deg)}}
 @media(prefers-reduced-motion:reduce){#radar-boot .boot-halo,#radar-boot .boot-radar:before,#radar-boot .boot-ticket,#radar-boot .boot-radar i{animation:none!important}}
-</style></head>
+</style>
+<style id="league-selector-and-table-contrast">
+/* Три избора с плъзгащ се бял индикатор в симулацията на Първа лига. */
+.league-choice{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;min-height:50px;border:1px solid var(--line);border-radius:999px;background:var(--soft);isolation:isolate}
+.league-choice-indicator{position:absolute;z-index:0;left:4px;top:4px;bottom:4px;width:calc((100% - 16px)/3);border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(50,0,8,.16);transition:transform .34s cubic-bezier(.22,.85,.25,1);pointer-events:none}
+.league-choice[data-active="1"] .league-choice-indicator{transform:translateX(calc(100% + 4px))}
+.league-choice[data-active="0"] .league-choice-indicator{transform:translateX(calc((100% + 4px)*2))}
+.league-choice button{position:relative;z-index:1;min-width:0;min-height:40px;padding:8px 3px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:800 13px/1.1 "Sofia Sans",sans-serif;cursor:pointer;transition:color .22s ease,transform .16s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.league-choice button[aria-pressed="true"]{color:#c8102e!important;-webkit-text-fill-color:#c8102e!important}
+.league-choice button:active{transform:scale(.97)}
+.league-choice button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.league-choice-source{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.table tr.highlight,.table tr.highlight td{color:#c8102e!important;-webkit-text-fill-color:#c8102e!important}
+.table tr.highlight{background:#fff2f4!important}
+@media(prefers-reduced-motion:reduce){.league-choice-indicator,.league-choice button{transition:none!important}}
+@media(max-width:700px){.league-choice button{font-size:12px}}
+</style>
+</head>
 <body><div id="radar-boot" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-brand"><span class="boot-halo"></span><img src="icon-192.png" alt=""></div><div class="boot-title">АРМЕЙСКИ РАДАР</div><div class="boot-caption">Сканираме за армейски новини</div><div class="boot-scene"><div class="boot-ticket"><svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><path d="M5 8a5 5 0 0 1 5-5h52a5 5 0 0 1 5 5v6a6 6 0 0 0 0 12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-6a6 6 0 0 0 0-12V8Z" fill="#c8102e" stroke="#ffb5c1" stroke-width="1.5"/><path d="M27 5v34" stroke="#fff9" stroke-width="1.5" stroke-dasharray="3 3"/><path d="m42 15 3 3 6-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-radar"><i></i></div></div><div class="boot-progress"><div class="boot-percent"><span>ЗАРЕЖДАНЕ</span><span id="radar-boot-percent">0%</span></div><div class="boot-progress-line"><i id="radar-boot-fill"></i></div></div></div></div>
 <div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Армейски радар – начална страница"><img src="icon-192.png" alt="Армейски радар"><span class="site-brand-flag" aria-label="Българско знаме"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Основна навигация"><a href="./" data-page="home"><span>Билети</span></a><a href="stadium.html" data-page="stadium"><span>Стадионът</span></a><a href="matchday.html" data-page="matchday"><span>В деня на мача</span></a><a href="games.html" data-page="games"><span>Игри</span></a></nav></div></div>
 <header class="top"><div class="top-inner">
@@ -224,9 +241,9 @@ footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;b
 <h2>Симулация: следващите три мача на ЦСКА</h2>
 <p class="muted">Избери резултат за три условни срещи. Калкулаторът показва точките, които ЦСКА би добавил. Това не предсказва как ще играят конкурентите.</p>
 <div class="grid" style="margin-top:16px">
-<div class="field"><label for="r1">Условен мач 1</label><select id="r1"><option value="3">Победа · 3 точки</option><option value="1">Равен · 1 точка</option><option value="0">Загуба · 0 точки</option></select></div>
-<div class="field"><label for="r2">Условен мач 2</label><select id="r2"><option value="3">Победа · 3 точки</option><option value="1">Равен · 1 точка</option><option value="0">Загуба · 0 точки</option></select></div>
-<div class="field"><label for="r3">Условен мач 3</label><select id="r3"><option value="3">Победа · 3 точки</option><option value="1">Равен · 1 точка</option><option value="0">Загуба · 0 точки</option></select></div>
+<div class="field"><label>Условен мач 1</label><div class="league-choice" id="r1Choice" data-active="3" role="group" aria-label="Условен мач 1"><span class="league-choice-indicator" aria-hidden="true"></span><button type="button" data-points="3" aria-pressed="true">Победа</button><button type="button" data-points="1" aria-pressed="false">Равен</button><button type="button" data-points="0" aria-pressed="false">Загуба</button></div><select class="league-choice-source" id="r1" aria-label="Условен мач 1" tabindex="-1"><option value="3" selected>Победа · 3 точки</option><option value="1">Равен · 1 точка</option><option value="0">Загуба · 0 точки</option></select></div>
+<div class="field"><label>Условен мач 2</label><div class="league-choice" id="r2Choice" data-active="3" role="group" aria-label="Условен мач 2"><span class="league-choice-indicator" aria-hidden="true"></span><button type="button" data-points="3" aria-pressed="true">Победа</button><button type="button" data-points="1" aria-pressed="false">Равен</button><button type="button" data-points="0" aria-pressed="false">Загуба</button></div><select class="league-choice-source" id="r2" aria-label="Условен мач 2" tabindex="-1"><option value="3" selected>Победа · 3 точки</option><option value="1">Равен · 1 точка</option><option value="0">Загуба · 0 точки</option></select></div>
+<div class="field"><label>Условен мач 3</label><div class="league-choice" id="r3Choice" data-active="3" role="group" aria-label="Условен мач 3"><span class="league-choice-indicator" aria-hidden="true"></span><button type="button" data-points="3" aria-pressed="true">Победа</button><button type="button" data-points="1" aria-pressed="false">Равен</button><button type="button" data-points="0" aria-pressed="false">Загуба</button></div><select class="league-choice-source" id="r3" aria-label="Условен мач 3" tabindex="-1"><option value="3" selected>Победа · 3 точки</option><option value="1">Равен · 1 точка</option><option value="0">Загуба · 0 точки</option></select></div>
 </div>
 <div class="calc" aria-live="polite">
 <span class="muted">Точки след трите условни мача</span><br><strong id="projected">47</strong>
@@ -311,6 +328,14 @@ legButtons.forEach(b=>b.addEventListener('click',()=>{
  const v=tie[b.dataset.result];document.getElementById('tieTitle').textContent=v[0];document.getElementById('tieText').textContent=v[1];
 }));
 const results=['r1','r2','r3'].map(id=>document.getElementById(id));
+results.forEach((select,index)=>{
+ const group=document.getElementById(select.id+'Choice');
+ group.querySelectorAll('button[data-points]').forEach(button=>button.addEventListener('click',()=>{
+  select.value=button.dataset.points;group.dataset.active=button.dataset.points;
+  group.querySelectorAll('button[data-points]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+  updatePoints();
+ }));
+});
 function updatePoints(){
  const vals=results.map(x=>Number(x.value)),extra=vals.reduce((a,b)=>a+b,0),total=38+extra;
  const wins=vals.filter(x=>x===3).length,draws=vals.filter(x=>x===1).length,losses=vals.filter(x=>x===0).length;
