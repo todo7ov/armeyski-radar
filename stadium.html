@@ -830,12 +830,12 @@ document.querySelectorAll(".st,.en").forEach(g => {
 });
 show("s", "G"); mapc.classList.remove("has");
 const nf = n => n.toLocaleString("bg-BG").replace(/\s/g, " ");
-function count(el){ const to = +el.dataset.n, t0 = performance.now(), dur = 1400; const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = nf(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("[data-n]").forEach(el => { el.textContent = "0"; setTimeout(() => count(el), 500); });
-
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const io = "IntersectionObserver" in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px", threshold:.12}) : null;
-document.querySelectorAll(".rv, .tl").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+function count(el){ const to = +el.dataset.n, t0 = performance.now(), dur = 1450; const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = nf(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); else el.textContent = nf(to); }; requestAnimationFrame(step); }
+const revealIO = "IntersectionObserver" in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } }), {rootMargin:"0px 0px -7% 0px", threshold:.08}) : null;
+document.querySelectorAll(".rv, .tl").forEach(el => revealIO ? revealIO.observe(el) : el.classList.add("in"));
+const countIO = "IntersectionObserver" in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){count(e.target);countIO.unobserve(e.target);} }), {rootMargin:"0px 0px -5% 0px",threshold:.15}) : null;
+document.querySelectorAll("[data-n]").forEach(el => { if(reduce){el.textContent=nf(+el.dataset.n);} else {el.textContent="0"; if(countIO) countIO.observe(el); else count(el);} });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* преливане на снимките */
