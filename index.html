@@ -1149,6 +1149,23 @@ reveal();
   const count = document.getElementById("seasonCardCount");
   if (!count) return;
   const fmt = n => new Intl.NumberFormat("bg-BG").format(n);
+  let countAnimation = 0;
+  function animateCount(target) {
+    const startValue = Number((count.textContent || "").replace(/[^0-9]/g, "")) || 0;
+    const token = ++countAnimation;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      count.textContent = fmt(target); return;
+    }
+    const start = performance.now(), duration = 1050;
+    const tick = now => {
+      if (token !== countAnimation) return;
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      count.textContent = fmt(Math.round(startValue + (target - startValue) * eased));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
   async function refreshSeasonCards() {
     try {
       const response = await fetch("season-cards.json?ts=" + Date.now(), {cache:"no-store"});
@@ -1156,7 +1173,7 @@ reveal();
       const data = await response.json();
       if (!Number.isFinite(data.count) || !Number.isFinite(data.capacity) || data.capacity <= 0) return;
       const percent = Number.isFinite(data.percentage) ? data.percentage : data.count / data.capacity * 100;
-      count.textContent = fmt(data.count);
+      animateCount(data.count);
       document.getElementById("seasonCardCapacity").textContent = fmt(data.capacity);
       document.getElementById("seasonCardPercent").textContent = percent.toLocaleString("bg-BG",{minimumFractionDigits:2,maximumFractionDigits:2}) + "%";
       document.getElementById("seasonCardFill").style.width = Math.max(0,Math.min(100,percent)) + "%";
