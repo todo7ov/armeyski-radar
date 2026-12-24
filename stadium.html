@@ -486,7 +486,35 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
 @keyframes boot-blip{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes boot-halo{to{transform:rotate(405deg)}}
 @media(prefers-reduced-motion:reduce){#radar-boot .boot-halo,#radar-boot .boot-radar:before,#radar-boot .boot-ticket,#radar-boot .boot-radar i{animation:none!important}}
-</style></head>
+</style>
+<style id="mobile-smoothness-v1">
+@media (max-width: 820px), (pointer: coarse) {
+  html, body { -webkit-overflow-scrolling: touch; }
+  body { background-attachment: scroll !important; }
+  /* Avoid continuous paint/compositing work on mobile GPUs. */
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .site-shell, .glass, .card, .panel, .chip, .livechip, .nav, .topbar, .modal, .sheet {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+  .blob, .holo-sheen, .holo-sheen::after, .flag, .status i, .livechip i,
+  .meter .fill::after, .sub::after, .tl li.now:before {
+    animation: none !important; filter: none !important;
+  }
+  .blob { filter: none !important; }
+  .glass, .card, .panel, .home-link-card, .scenario-pinned, .site-shell {
+    box-shadow: 0 2px 8px rgba(30,0,8,.12) !important;
+  }
+  .tilt, .tilt > .ticket { transform: none !important; transform-style: flat !important; }
+  /* Keep touch feedback, but avoid animating expensive paint properties. */
+  * { transition-property: transform, opacity, color, background-color, border-color !important; }
+  * { -webkit-tap-highlight-color: transparent; }
+  img { content-visibility: auto; }
+}
+@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+  .rv, .up { transition: none !important; animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
 <body><div id="radar-boot" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-brand"><span class="boot-halo"></span><img src="icon-192.png" alt=""></div><div class="boot-title">АРМЕЙСКИ РАДАР</div><div class="boot-caption">Сканираме за армейски новини</div><div class="boot-scene"><div class="boot-ticket"><svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><path d="M5 8a5 5 0 0 1 5-5h52a5 5 0 0 1 5 5v6a6 6 0 0 0 0 12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-6a6 6 0 0 0 0-12V8Z" fill="#c8102e" stroke="#ffb5c1" stroke-width="1.5"/><path d="M27 5v34" stroke="#fff9" stroke-width="1.5" stroke-dasharray="3 3"/><path d="m42 15 3 3 6-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-radar"><i></i></div></div><div class="boot-progress"><div class="boot-percent"><span>ЗАРЕЖДАНЕ</span><span id="radar-boot-percent">0%</span></div><div class="boot-progress-line"><i id="radar-boot-fill"></i></div></div></div></div><div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Билетен радар – начална страница"><img src="icon-192.png" alt="Билетен радар"></a><nav class="site-nav" aria-label="Основна навигация"><a href="./" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg><span>Билети</span></a><a href="stadium.html" data-page="stadium"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/></svg><span>Стадионът</span></a><a href="matchday.html" data-page="matchday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>В деня на мача</span></a><a href="games.html" data-page="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5l-1 3a2 2 0 0 1-3.3.8L14 14H10l-2.5 2.8a2 2 0 0 1-3.3-.8l-1-3A4 4 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/></svg><span>Игри</span></a></nav></div></div><script>(()=>{const current=location.pathname.endsWith('/stadium.html')?'stadium':location.pathname.endsWith('/matchday.html')?'matchday':(location.pathname.endsWith('/games.html')||location.pathname.endsWith('/quiz.html'))?'games':'home';const shell=document.querySelector('.site-shell');if(!shell)return;const nav=shell.querySelector('.site-nav');const links=[...nav.querySelectorAll('a')];const index=links.findIndex(a=>(a.dataset.page|| (a.getAttribute('href')==='./'?'home':a.getAttribute('href')==='stadium.html'?'stadium':a.getAttribute('href')==='matchday.html'?'matchday':a.getAttribute('href')==='games.html'?'games':''))===current);links.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const key='armyRadarPersistentNav';document.addEventListener('click',ev=>{const a=ev.target.closest('a[href]');if(!a)return;let target='';try{const p=new URL(a.href,location.href).pathname;target=p.endsWith('/stadium.html')?'stadium':p.endsWith('/matchday.html')?'matchday':(p.endsWith('/games.html')||p.endsWith('/quiz.html'))?'games':(p.endsWith('/')||p.endsWith('/index.html'))?'home':''}catch(e){}if(!target||target===current)return;try{sessionStorage.setItem(key,JSON.stringify({from:index,to:target}))}catch(e){}});let previous=null;try{previous=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key)}catch(e){}if(index<0||!links[index])return;const to=links[index].getBoundingClientRect(),nr=nav.getBoundingClientRect();const marker=document.createElement('span');marker.className='site-nav-indicator';marker.style.left=(to.left-nr.left)+'px';marker.style.top=(to.top-nr.top)+'px';marker.style.width=to.width+'px';marker.style.height=to.height+'px';nav.appendChild(marker);if(!previous||previous.to!==current||!Number.isInteger(previous.from)||previous.from===index||!links[previous.from]||matchMedia('(prefers-reduced-motion: reduce)').matches||!marker.animate)return;const from=links[previous.from].getBoundingClientRect();const anim=marker.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px)',width:from.width+'px',height:from.height+'px'},{transform:'translate(0,0)',width:to.width+'px',height:to.height+'px'}],{duration:570,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});anim.onfinish=()=>{marker.style.transform='none';marker.style.width=to.width+'px';marker.style.height=to.height+'px';anim.cancel()}})();</script>
 <style>
 .radar-next{position:relative;z-index:5;background:#790817;color:#fff;padding:14px max(5vw,16px);font:16px/1.5 system-ui,sans-serif}
