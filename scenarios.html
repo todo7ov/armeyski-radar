@@ -128,8 +128,35 @@ footer{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:12px;b
   * { scroll-behavior: auto !important; }
 }
 </style>
-</head>
-<body>
+<style id="radar-boot-v2">
+#radar-boot{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#4a0b19 0,#21060d 48%,#100306 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .24s ease,visibility .24s}
+#radar-boot.is-done{opacity:0;visibility:hidden;pointer-events:none}
+#radar-boot .boot-inner{width:min(310px,calc(100vw - 48px));display:grid;justify-items:center;gap:15px;text-align:center}
+#radar-boot .boot-brand{position:relative;width:104px;height:104px;display:grid;place-items:center}
+#radar-boot .boot-brand img{position:relative;z-index:2;width:65px;height:65px;border-radius:19px;box-shadow:0 7px 25px #0006}
+#radar-boot .boot-halo{position:absolute;inset:3px;border:1px solid #ffffff38;border-radius:29px;transform:rotate(45deg);animation:boot-halo 5s linear infinite}
+#radar-boot .boot-halo:before,#radar-boot .boot-halo:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#ff7188;box-shadow:0 0 12px #ff7188}
+#radar-boot .boot-halo:before{top:9px;left:9px}#radar-boot .boot-halo:after{right:9px;bottom:9px;background:#fff}
+#radar-boot .boot-scene{position:relative;width:172px;height:84px;margin-top:1px}
+#radar-boot .boot-radar{position:absolute;right:9px;bottom:0;width:78px;height:78px;border:1px solid #ff9bab88;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#c8102e30 0 3px,transparent 4px 17px,#ff718833 18px 19px,transparent 20px 34px,#ff718833 35px 36px,transparent 37px),#ffffff08;box-shadow:0 0 22px #c8102e40}
+#radar-boot .boot-radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,#ff526f08 78%,#ff526f66 100%);animation:boot-sweep 1.7s linear infinite}
+#radar-boot .boot-radar:after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 9px #fff}
+#radar-boot .boot-radar i{position:absolute;left:63%;top:27%;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:boot-blip 1.7s ease-in-out infinite}
+#radar-boot .boot-ticket{position:absolute;left:9px;bottom:6px;width:62px;height:38px;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 5px 8px #0007);animation:boot-ticket 1.7s cubic-bezier(.45,0,.2,1) infinite}
+#radar-boot .boot-ticket svg{width:100%;height:100%}
+#radar-boot .boot-title{font:900 27px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.045em}
+#radar-boot .boot-caption{font:600 12px "Sofia Sans",sans-serif;color:#d9b8bf;letter-spacing:.14em;text-transform:uppercase}
+#radar-boot .boot-progress{width:100%;display:grid;gap:8px;margin-top:2px}
+#radar-boot .boot-progress-line{height:4px;width:100%;overflow:hidden;border-radius:9px;background:#ffffff25}
+#radar-boot .boot-progress-line i{display:block;width:5%;height:100%;border-radius:9px;background:linear-gradient(90deg,#c8102e,#ffb1be,#fff);box-shadow:0 0 12px #ff7188;transition:width .12s linear}
+#radar-boot .boot-percent{display:flex;justify-content:space-between;align-items:center;font:700 12px "Sofia Sans",sans-serif;color:#f5dce1;font-variant-numeric:tabular-nums}
+@keyframes boot-sweep{to{transform:rotate(360deg)}}
+@keyframes boot-ticket{0%,100%{transform:translate(0,7px) rotate(-13deg);opacity:.72}48%{transform:translate(66px,-8px) rotate(9deg);opacity:1}72%{transform:translate(71px,-3px) rotate(0);opacity:.9}}
+@keyframes boot-blip{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes boot-halo{to{transform:rotate(405deg)}}
+@media(prefers-reduced-motion:reduce){#radar-boot .boot-halo,#radar-boot .boot-radar:before,#radar-boot .boot-ticket,#radar-boot .boot-radar i{animation:none!important}}
+</style></head>
+<body><div id="radar-boot" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-brand"><span class="boot-halo"></span><img src="icon-192.png" alt=""></div><div class="boot-title">АРМЕЙСКИ РАДАР</div><div class="boot-caption">Сканираме за армейски новини</div><div class="boot-scene"><div class="boot-ticket"><svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><path d="M5 8a5 5 0 0 1 5-5h52a5 5 0 0 1 5 5v6a6 6 0 0 0 0 12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-6a6 6 0 0 0 0-12V8Z" fill="#c8102e" stroke="#ffb5c1" stroke-width="1.5"/><path d="M27 5v34" stroke="#fff9" stroke-width="1.5" stroke-dasharray="3 3"/><path d="m42 15 3 3 6-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-radar"><i></i></div></div><div class="boot-progress"><div class="boot-percent"><span>ЗАРЕЖДАНЕ</span><span id="radar-boot-percent">0%</span></div><div class="boot-progress-line"><i id="radar-boot-fill"></i></div></div></div></div>
 <div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Армейски радар – начална страница"><img src="icon-192.png" alt="Армейски радар"><span class="site-brand-flag" aria-label="Българско знаме"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Основна навигация"><a href="./" data-page="home"><span>Билети</span></a><a href="stadium.html" data-page="stadium"><span>Стадионът</span></a><a href="matchday.html" data-page="matchday"><span>В деня на мача</span></a><a href="games.html" data-page="games"><span>Игри</span></a></nav></div></div>
 <header class="top"><div class="top-inner">
 <a class="brand" href="./"><img src="icon-192.png" alt=""><span>АРМЕЙСКИ РАДАР</span></a>
@@ -295,4 +322,6 @@ results.forEach(x=>x.addEventListener('change',updatePoints));
 opponentTabs.dataset.active=opponent.value;venueTabs.dataset.active=venue.value;updateEurope();updateAwayStadium();updatePoints();updatePath();
 })();
 </script>
-</body></html>
+<script id="radar-boot-control-v2">
+(()=>{const screen=document.getElementById("radar-boot"),number=document.getElementById("radar-boot-percent"),fill=document.getElementById("radar-boot-fill");if(!screen||!number||!fill)return;let progress=4,loaded=document.readyState==="complete",dataReady=!document.body.hasAttribute("data-wait-data"),closed=false,last=0;const paint=()=>{number.textContent=Math.round(progress)+"%";fill.style.width=progress+"%"};const done=()=>{if(closed)return;closed=true;progress=100;paint();screen.classList.add("is-done");setTimeout(()=>screen.remove(),280)};const ready=()=>{loaded=true;if(dataReady)done()};window.addEventListener("load",ready,{once:true});window.addEventListener("radar:data-ready",()=>{dataReady=true;if(loaded)done()},{once:true});const step=t=>{if(closed)return;if(!last)last=t;const dt=Math.min(48,t-last);last=t;if(!(loaded&&dataReady))progress=Math.min(94,progress+dt*(progress<55?.055:.018));paint();requestAnimationFrame(step)};paint();requestAnimationFrame(step);setTimeout(()=>{if(!closed)done()},10000);if(loaded&&dataReady)setTimeout(done,220)})();
+</script></body></html>
