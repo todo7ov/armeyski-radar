@@ -131,33 +131,6 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 @keyframes boot-halo{to{transform:rotate(405deg)}}
 @media(prefers-reduced-motion:reduce){#radar-boot .boot-halo,#radar-boot .boot-radar:before,#radar-boot .boot-ticket,#radar-boot .boot-radar i{animation:none!important}}
 </style>
-<style id="mobile-smoothness-v1">
-@media (max-width: 820px), (pointer: coarse) {
-  html, body { -webkit-overflow-scrolling: touch; }
-  body { background-attachment: scroll !important; }
-  /* Avoid continuous paint/compositing work on mobile GPUs. */
-  *, *::before, *::after { scroll-behavior: auto !important; }
-  .site-shell, .glass, .card, .panel, .chip, .livechip, .nav, .topbar, .modal, .sheet {
-    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-  }
-  .blob, .holo-sheen, .holo-sheen::after, .flag, .status i, .livechip i,
-  .meter .fill::after, .sub::after, .tl li.now:before {
-    animation: none !important; filter: none !important;
-  }
-  .blob { filter: none !important; }
-  .glass, .card, .panel, .home-link-card, .scenario-pinned, .site-shell {
-    box-shadow: 0 2px 8px rgba(30,0,8,.12) !important;
-  }
-  .tilt, .tilt > .ticket { transform: none !important; transform-style: flat !important; }
-  /* Keep touch feedback, but avoid animating expensive paint properties. */
-  * { transition-property: transform, opacity, color, background-color, border-color !important; }
-  * { -webkit-tap-highlight-color: transparent; }
-  img { content-visibility: auto; }
-}
-@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
-  .rv, .up { transition: none !important; animation: none !important; opacity: 1 !important; transform: none !important; }
-}
-</style>
 </head>
 <body><div id="radar-boot" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-brand"><span class="boot-halo"></span><img src="icon-192.png" alt=""></div><div class="boot-title">АРМЕЙСКИ РАДАР</div><div class="boot-caption">Сканираме за армейски новини</div><div class="boot-scene"><div class="boot-ticket"><svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><path d="M5 8a5 5 0 0 1 5-5h52a5 5 0 0 1 5 5v6a6 6 0 0 0 0 12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-6a6 6 0 0 0 0-12V8Z" fill="#c8102e" stroke="#ffb5c1" stroke-width="1.5"/><path d="M27 5v34" stroke="#fff9" stroke-width="1.5" stroke-dasharray="3 3"/><path d="m42 15 3 3 6-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-radar"><i></i></div></div><div class="boot-progress"><div class="boot-percent"><span>ЗАРЕЖДАНЕ</span><span id="radar-boot-percent">0%</span></div><div class="boot-progress-line"><i id="radar-boot-fill"></i></div></div></div></div>
 <div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Начална страница"><img src="icon-192.png" alt="Армейски радар"></a><nav class="site-nav" aria-label="Основна навигация">
