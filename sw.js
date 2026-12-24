@@ -1,7 +1,8 @@
 // Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение.
-const CACHE = "radar-v63";
+const CACHE = "radar-v64";
 const NEW = "/armeyski-radar/";
-const SHELL = ["./", "index.html", "widgets.html", "scenarios.html", "stadium.html", "matchday.html", "manifest.webmanifest", "widgets.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "season-cards.json", "data.json", "fan-widgets.js", "quiz.html", "quiz-data.js", "games.html"];
+const SHELL = ["./", "index.html", "widgets.html", "scenarios.html", "stadium.html", "matchday.html", "manifest.webmanifest", "widgets.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "season-cards.json", "data.json", "fan-widgets.js", "quiz.html", "quiz-data.js", "games.html"  ,"penalty-tifo.webp"
+];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
