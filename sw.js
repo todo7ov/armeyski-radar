@@ -1,5 +1,5 @@
 // Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение.
-const CACHE = "radar-v67";
+const CACHE = "radar-v68";
 const NEW = "/armeyski-radar/";
 const SHELL = ["./", "index.html", "privacy.html", "terms.html", "widgets.html", "scenarios.html", "stadium.html", "matchday.html", "manifest.webmanifest", "widgets.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "season-cards.json", "data.json", "fan-widgets.js", "quiz.html", "quiz-data.js", "games.html"  ,"penalty-tifo.webp"
 ];
