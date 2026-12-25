@@ -405,6 +405,11 @@ table{max-width:100%}
 .nav a{position:relative;z-index:1}
 .nav a[aria-current=page]{background:transparent!important;box-shadow:none!important;color:#8e0716}
 @media(prefers-reduced-motion:reduce){.nav .nav-indicator{display:none}.nav a[aria-current=page]{background:#fff!important;box-shadow:0 6px 18px rgba(60,0,8,.3)!important}}
+
+/* Reliable scroll-triggered motion and count-up on the stadium page */
+.up{opacity:0;transform:translateY(22px);animation:none!important}
+.up.in{animation:up .78s cubic-bezier(.2,.8,.2,1) both!important}
+@media(prefers-reduced-motion:reduce){.up{opacity:1!important;transform:none!important}.up.in{animation:none!important}}
 </style>
 <link rel="stylesheet" href="conductor.css?v=14">
 <style id="radar-page-transitions">
@@ -829,13 +834,6 @@ document.querySelectorAll(".st,.en").forEach(g => {
   g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 });
 show("s", "G"); mapc.classList.remove("has");
-const nf = n => n.toLocaleString("bg-BG").replace(/\s/g, " ");
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function count(el){ const to = +el.dataset.n, t0 = performance.now(), dur = 1450; const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = nf(Math.round(to * e)); if (k < 1) requestAnimationFrame(step); else el.textContent = nf(to); }; requestAnimationFrame(step); }
-const revealIO = "IntersectionObserver" in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } }), {rootMargin:"0px 0px -7% 0px", threshold:.08}) : null;
-document.querySelectorAll(".rv, .tl").forEach(el => revealIO ? revealIO.observe(el) : el.classList.add("in"));
-const countIO = "IntersectionObserver" in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){count(e.target);countIO.unobserve(e.target);} }), {rootMargin:"0px 0px -5% 0px",threshold:.15}) : null;
-document.querySelectorAll("[data-n]").forEach(el => { if(reduce){el.textContent=nf(+el.dataset.n);} else {el.textContent="0"; if(countIO) countIO.observe(el); else count(el);} });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* преливане на снимките */
@@ -849,5 +847,24 @@ document.querySelectorAll(".slides").forEach((box, j) => {
 
 <script id="radar-boot-control-v2">
 (()=>{const screen=document.getElementById("radar-boot"),number=document.getElementById("radar-boot-percent"),fill=document.getElementById("radar-boot-fill");if(!screen||!number||!fill)return;let progress=4,loaded=document.readyState==="complete",dataReady=!document.body.hasAttribute("data-wait-data"),closed=false,last=0;const paint=()=>{number.textContent=Math.round(progress)+"%";fill.style.width=progress+"%"};const done=()=>{if(closed)return;closed=true;progress=100;paint();screen.classList.add("is-done");setTimeout(()=>screen.remove(),280)};const ready=()=>{loaded=true;if(dataReady)done()};window.addEventListener("load",ready,{once:true});window.addEventListener("radar:data-ready",()=>{dataReady=true;if(loaded)done()},{once:true});const step=t=>{if(closed)return;if(!last)last=t;const dt=Math.min(48,t-last);last=t;if(!(loaded&&dataReady))progress=Math.min(94,progress+dt*(progress<55?.055:.018));paint();requestAnimationFrame(step)};paint();requestAnimationFrame(step);setTimeout(()=>{if(!closed)done()},10000);if(loaded&&dataReady)setTimeout(done,220)})();
-</script></body>
+</script>
+<script>
+(()=>{
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fmt=n=>Number(n).toLocaleString('bg-BG').replace(/\u00a0/g,' ');
+ const reveal=document.querySelectorAll('.rv,.tl,.up,.glass.card,.secw,.grid2');
+ const counters=[...document.querySelectorAll('[data-n]')];
+ const animateCount=el=>{const target=Number(el.dataset.n);if(!Number.isFinite(target)){return}const duration=1450,start=performance.now();const tick=now=>{const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(target*ease));if(p<1)requestAnimationFrame(tick);else el.textContent=fmt(target)};requestAnimationFrame(tick)};
+ if(reduced||!('IntersectionObserver' in window)){
+  reveal.forEach(el=>el.classList.add('in'));
+  counters.forEach(el=>el.textContent=fmt(el.dataset.n));
+  return;
+ }
+ const seen=new WeakSet();
+ const io=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const el=entry.target;el.classList.add('in');io.unobserve(el);if(el.matches('[data-n]')&&!seen.has(el)){seen.add(el);animateCount(el)}})},{root:null,rootMargin:'0px 0px -7% 0px',threshold:.08});
+ reveal.forEach(el=>io.observe(el));
+ counters.forEach(el=>{el.textContent='0';io.observe(el)});
+})();
+</script>
+</body>
 </html>
