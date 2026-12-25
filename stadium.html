@@ -333,7 +333,7 @@ main,section,header,footer{overflow-x:clip}
 .wc svg{width:30px;height:30px;display:block;margin:0 auto 6px;color:var(--red)}
 .osm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
 .osm .frame{padding:10px}
-.osm iframe{display:block;width:100%;height:clamp(320px,42vw,460px);border:0;border-radius:14px;background:var(--line)}
+.map-consent{min-height:clamp(320px,42vw,460px);display:grid;place-items:center;text-align:center;padding:clamp(18px,4vw,36px);border-radius:14px;background:linear-gradient(145deg,light-dark(#f7e9eb,#2b1016),light-dark(#fff,#17080c));border:1px solid var(--line)}.map-consent-inner{max-width:440px}.map-consent p{color:var(--mut);margin:10px 0 16px}.map-consent .buy{min-height:48px;padding:0 20px;cursor:pointer}.map-credit{font-size:13px}.map-credit a{color:var(--red);font-weight:700}.osm iframe{display:block;width:100%;height:clamp(320px,42vw,460px);border:0;border-radius:14px;background:var(--line)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btns .buy{min-height:48px;font-size:17px;padding:0 18px}
 .btns .pill{min-height:48px}
@@ -677,7 +677,7 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
 
 <section class="band" id="where">
   <div class="wrap osm">
-    <div class="glass frame rv l"><iframe title="Стадион „Българска армия“ на картата" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=23.3315%2C42.6805%2C23.3480%2C42.6880&amp;layer=mapnik&amp;marker=42.68417%2C23.33972"></iframe></div>
+    <div class="glass frame rv l"><div class="map-consent" role="region" aria-label="Интерактивна карта"><div class="map-consent-inner"><strong>Интерактивна карта на OpenStreetMap</strong><p>Картата се зарежда от външен доставчик само след натискане. При зареждането OpenStreetMap може да получи технически данни, например IP адрес.</p><button class="buy" type="button" id="loadOsmMap">Зареди картата</button><p class="map-credit">Карта: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</p></div></div></div>
     <div class="rv r" style="--d:.12s">
       <h2>Къде е и как да стигна</h2>
       <p style="margin:0 0 10px"><b>Адрес:</b> бул. „Драган Цанков“ 3, Борисовата градина, София.</p>
@@ -882,6 +882,9 @@ document.querySelectorAll(".slides").forEach((box, j) => {
  const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(scan)}};
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});scan();
 })();
+</script>
+<script>
+(()=>{const button=document.getElementById("loadOsmMap");if(!button)return;button.addEventListener("click",()=>{const frame=document.createElement("iframe");frame.title="Стадион „Българска армия“ на картата";frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";frame.src="https://www.openstreetmap.org/export/embed.html?bbox=23.3315%2C42.6805%2C23.3480%2C42.6880&layer=mapnik&marker=42.68417%2C23.33972";button.closest(".map-consent").replaceWith(frame);},{once:true})})();
 </script>
 </body>
 </html>
