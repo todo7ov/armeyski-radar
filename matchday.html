@@ -708,5 +708,22 @@ document.querySelectorAll(".slides").forEach((box, j) => {
  .rv,.tl li,.slides i,.ic .ico{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
 }
 </style>
+
+<script id="radar-scroll-motion-tickets">
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const items=[...document.querySelectorAll('.rv,.tl,.up')];
+ const stats=[...document.querySelectorAll('[data-n]')];
+ const done=new WeakSet();
+ const number=el=>{if(done.has(el))return;done.add(el);const target=Number(el.dataset.n);if(!Number.isFinite(target))return;if(reduce){el.textContent=target.toLocaleString('bg-BG');return}const start=performance.now(),duration=1350;const frame=now=>{const p=Math.min(1,(now-start)/duration),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e).toLocaleString('bg-BG');if(p<1)requestAnimationFrame(frame);else el.textContent=target.toLocaleString('bg-BG')};requestAnimationFrame(frame)};
+ const reveal=el=>{if(!el.classList.contains('in'))el.classList.add('in');if(el.hasAttribute('data-n'))number(el)};
+ if(reduce){items.forEach(reveal);stats.forEach(reveal);return}
+ const pending=new Set([...items,...stats]);
+ let scheduled=false;
+ const scan=()=>{scheduled=false;const vh=window.innerHeight||document.documentElement.clientHeight;for(const el of [...pending]){const r=el.getBoundingClientRect();if(r.top<vh*.92&&r.bottom>vh*.04){reveal(el);pending.delete(el)}}if(!pending.size){window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)}};
+ const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(scan)}};
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});scan();
+})();
+</script>
 </body>
 </html>
