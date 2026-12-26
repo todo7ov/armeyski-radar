@@ -41,7 +41,7 @@ try {
           for (const el of document.querySelectorAll(selectors)) {
             if (!visible(el)) continue;
             const r=el.getBoundingClientRect(),s=getComputedStyle(el);
-            const text=(el.innerText||el.getAttribute("aria-label")||"").trim().replace(/\\s+/g," ").slice(0,90);
+            const text=(el.innerText||el.getAttribute("aria-label")||"").trim().replace(/\s+/g," ").slice(0,90);
             if (r.left < -2 || r.right > innerWidth+2) {
               textIssues.push({kind:"text-outside-viewport",tag:el.tagName,cls:typeof el.className==="string"?el.className:"",text,left:Math.round(r.left),right:Math.round(r.right)});
             }
