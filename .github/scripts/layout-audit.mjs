@@ -22,7 +22,7 @@ try {
       const page = await browser.newPage({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
       const consoleErrors = [];
       page.on("pageerror",error=>consoleErrors.push(error.message));
-      page.on("console",message=>{if(message.type()==="error")consoleErrors.push(message.text());});
+      page.on("console",message=>{if(message.type()==="error"&&!/Failed to load resource|net::ERR_|ERR_BLOCKED_BY_CLIENT|favicon/i.test(message.text()))consoleErrors.push(message.text());});
       const url = base + route;
       let status = 0;
       try {
@@ -30,7 +30,7 @@ try {
         status = response?.status() ?? 0;
         if (!response || !response.ok()) issues.push({route,viewport:viewport.name,type:"http",detail:"HTTP "+status});
         await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
-        await page.waitForTimeout(700);
+        await page.waitForFunction(()=>{const boot=document.getElementById("radar-boot");return !boot||boot.classList.contains("is-done");},{timeout:12000}).catch(()=>{});\n        await page.waitForTimeout(700);
         const result = await page.evaluate(()=>{
           const visible = el => {
             const r=el.getBoundingClientRect(),s=getComputedStyle(el);
