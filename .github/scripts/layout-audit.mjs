@@ -76,7 +76,7 @@ try {
         if(result.duplicateIds.length) issues.push({route,viewport:viewport.name,type:"duplicate-ids",detail:result.duplicateIds});
         if(consoleErrors.length) issues.push({route,viewport:viewport.name,type:"browser-console",detail:consoleErrors.slice(0,8)});
         report.push({route,viewport:viewport.name,status,...result,consoleErrors});
-        if(viewport.name==="phone-390"||viewport.name==="desktop-1365"){
+        if(viewport.name==="phone-360"||viewport.name==="phone-390"||viewport.name==="desktop-1365"){
           const file=path.join(evidence,(route||"home").replace(/[^a-z0-9-]/gi,"_")+"-"+viewport.name+".png");
           await page.screenshot({path:file,fullPage:true,animations:"disabled",timeout:20000}).catch(()=>{});
         }
