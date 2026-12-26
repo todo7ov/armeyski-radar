@@ -12,11 +12,15 @@
  el("fanNext").onclick=()=>{if(gallery.length){index=(index+1)%gallery.length;photo()}};
  async function update(){
   try{
-   const r=await fetch("widget-feed.json",{cache:"no-cache"});if(!r.ok)throw Error();
-   const fresh=await r.json();if(!fresh.facts.length||!fresh.gallery.length)throw Error();
+   const [feedResponse,dataResponse]=await Promise.all([
+    fetch("widget-feed.json",{cache:"no-cache"}),
+    fetch("data.json",{cache:"no-cache"})
+   ]);
+   if(!feedResponse.ok||!dataResponse.ok)throw Error();
+   const [fresh,d]=await Promise.all([feedResponse.json(),dataResponse.json()]);
+   if(!fresh.facts.length||!fresh.gallery.length)throw Error();
    if(!feed||JSON.stringify(feed)!==JSON.stringify(fresh)){feed=fresh;daily();}
-   const dr=await fetch("data.json",{cache:"no-cache"});if(!dr.ok)throw Error();
-   const d=await dr.json(),m=d.match||{};
+   const m=d.match||{};
    const home=/цска/i.test(m.home||"")&&/българска армия/i.test(m.venue||"")&&!m.postponed&&Date.parse(m.kick)>Date.now();
    const cap=/лига на конференциите|уефа|шампионска лига|лига европа/i.test(m.comp||"")?feed.capacity.uefa:feed.capacity.league;
    const n=Number(d.estSold)||0;
