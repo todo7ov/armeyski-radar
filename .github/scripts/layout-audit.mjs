@@ -29,7 +29,7 @@ try {
         const response = await page.goto(url,{waitUntil:"domcontentloaded",timeout:35000});
         status = response?.status() ?? 0;
         if (!response || !response.ok()) issues.push({route,viewport:viewport.name,type:"http",detail:"HTTP "+status});
-        await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
+        await page.evaluate(()=>Promise.race([document.fonts.ready.then(()=>true),new Promise(resolve=>setTimeout(()=>resolve(false),3000))]));
         await page.waitForFunction(()=>{const boot=document.getElementById("radar-boot");return !boot||boot.classList.contains("is-done");},{timeout:12000}).catch(()=>{});\n        await page.waitForTimeout(700);
         const result = await page.evaluate(()=>{
           const visible = el => {
