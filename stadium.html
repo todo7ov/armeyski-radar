@@ -545,6 +545,22 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+/* Връщаме плавните ефекти на мобилни устройства; уважаваме настройката за намалено движение. */
+@media (max-width:820px),(pointer:coarse) {
+  .blob { animation:drift 24s ease-in-out infinite alternate !important; }
+  .flag { animation:wave 4.8s ease-in-out infinite !important; }
+  .slides i { animation:kb 24s ease-in-out infinite alternate !important; transition:opacity 2.4s ease,filter 2.4s ease !important; }
+  .rv { opacity:0 !important; transform:translateY(24px) scale(.99) !important; filter:none !important; transition:opacity .72s ease,transform .72s ease !important; }
+  .rv.l,.rv.r { transform:translateY(24px) scale(.99) !important; }
+  .rv.in { opacity:1 !important; transform:none !important; }
+  .tl li { opacity:0 !important; transform:translateX(-10px) !important; transition:opacity .55s ease,transform .55s ease !important; }
+  .tl.in li { opacity:1 !important; transform:none !important; }
+  .tl li:before { transform:scale(0) !important; transition:transform .42s ease !important; }
+  .tl.in li:before { transform:scale(1) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob,.flag,.slides i,.rv,.tl li,.tl li:before { animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; }
+}
 
 </style>
 <aside class="radar-next" aria-label="Статус на мача"><div class="radar-next-inner">
@@ -839,7 +855,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
 /* преливане на снимките */
 document.querySelectorAll(".slides").forEach((box, j) => {
   const im = [...box.children]; if (!im.length) return; let i = j % im.length; im[i].classList.add("on");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches || document.hidden || im.length < 2) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden || im.length < 2) return;
   setInterval(() => { im[i].classList.remove("on"); i = (i + 1) % im.length; im[i].classList.add("on"); }, 7000 + j * 900);
 });
 </script>
