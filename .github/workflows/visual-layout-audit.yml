@@ -1,0 +1,45 @@
+name: Visual layout audit
+
+on:
+  push:
+    branches: [main, gh-pages]
+    paths:
+      - "**/*.html"
+      - "**/*.css"
+      - "**/*.js"
+      - ".github/workflows/visual-layout-audit.yml"
+      - ".github/scripts/layout-audit.mjs"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-layout-audit
+  cancel-in-progress: true
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test runner
+        run: npm install --no-save playwright@1.58.2
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check page layout at multiple sizes
+        run: node .github/scripts/layout-audit.mjs
+      - name: Upload visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-layout-evidence
+          path: visual-audit/
+          if-no-files-found: ignore
+          retention-days: 7
