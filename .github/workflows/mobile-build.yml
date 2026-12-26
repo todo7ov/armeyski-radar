@@ -85,7 +85,7 @@ jobs:
   ios-simulator:
     needs: retry_gate
     if: needs.retry_gate.outputs.should_run == 'true'
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
