@@ -134,8 +134,8 @@ braceMeshes.count=bi;braceMeshes.instanceMatrix.needsUpdate=true;scene.add(brace
 const roofGlass=new THREE.MeshStandardMaterial({color:0xd9ded8,roughness:.31,metalness:.34,side:THREE.DoubleSide});
 ring(166,130,24,112,76,13,.75,roofMat,25.2);
 ring(162,126,23,114,78,13,.16,roofGlass,26.05);
-const beamMat=M(0x69716e,.4,.72);
-for(let i=0;i<96;i++){const a=i/96*Math.PI*2,rx=Math.cos(a),rz=Math.sin(a);box(.34,.48,34,beamMat,69*rx,25.6,54*rz,Math.atan2(rx,rz));}
+const roofBeamMat=M(0x69716e,.4,.72);
+for(let i=0;i<96;i++){const a=i/96*Math.PI*2,rx=Math.cos(a),rz=Math.sin(a);box(.34,.48,34,roofBeamMat,69*rx,25.6,54*rz,Math.atan2(rx,rz));}
 ring(116,80,14,113.5,77.5,13,.22,M(0x252a29,.42,.35),23.6);
 ring(117,81,14,115,79,13,.12,new THREE.MeshBasicMaterial({color:0x9d1830}),23.9);
 // Pitch-facing scoreboards.
