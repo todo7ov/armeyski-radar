@@ -10,11 +10,18 @@
 <section class="stage"><canvas id="scene" aria-label="3D модел на стадиона. Плъзни за завъртане и използвай щипване за приближаване."></canvas><div class="load" id="load"><span>ИЗГРАЖДАМЕ АРМИЯТА…</span></div><div class="fallback" id="fallback">3D сцената не се зареди. Провери интернет връзката или отвори <a href="stadium.html#map">схемата на стадиона</a>.</div><div class="hud"><span class="tag">● БЪЛГАРСКА АРМИЯ · СОФИЯ</span><div class="controls"><button class="btn" id="home">Общ изглед</button><button class="btn" id="top">Отгоре</button><button class="btn" id="field">Терен</button></div></div></section>
 <div class="sectors"><button class="btn" data-sector="A">Сектор А</button><button class="btn" data-sector="B">Сектор Б</button><button class="btn" data-sector="V">Сектор В</button><button class="btn" data-sector="G">Сектор Г</button></div>
 <div class="bottom"><div class="box">Управление: плъзни с пръст или мишка, за да завъртиш. Щипни с два пръста или използвай колелцето, за да приближиш. Двойно докосване връща общия изглед.</div><aside class="box" aria-live="polite"><strong>ИЗБРАНА ГЛЕДНА ТОЧКА</strong><h2 id="title">Общ изглед</h2><span id="desc">Поглед към стадионната конструкция, покрива и терена.</span></aside></div>
-<div class="note">Авторски 3D модел, съобразен с публикуваните архитектурни изображения и данни на ИПА Архитекти. Геометрията е интерпретация, не официален BIM модел или лазерно сканиране. Това е визуална интерпретация, не официален BIM модел или лазерно сканиране. За първото зареждане е нужна интернет връзка за Three.js.</div></main>
+<div class="note">Авторски 3D модел, съобразен с публикуваните архитектурни изображения и данни на ИПА Архитекти. Геометрията е интерпретация, не официален BIM модел или лазерно сканиране. Това е визуална интерпретация, не официален BIM модел или лазерно сканиране. 3D библиотеката се зарежда от CDN; при проблем се пробва резервен източник.</div></main>
 <script type="module">
 try{
-const THREE=await import('three');
-const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+const timedImport=(promise,ms)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('3D библиотеката не отговори навреме')),ms))]);
+let THREE,OrbitControls;
+try{
+ const modules=await timedImport(Promise.all([import('three'),import('three/addons/controls/OrbitControls.js')]),12000);
+ THREE=modules[0];OrbitControls=modules[1].OrbitControls;
+}catch(primaryError){
+ const modules=await timedImport(Promise.all([import('https://esm.sh/three@0.170.0'),import('https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js')]),12000);
+ THREE=modules[0];OrbitControls=modules[1].OrbitControls;
+}
 const canvas=document.querySelector('#scene'),stage=canvas.parentElement,mobile=matchMedia('(max-width:700px)').matches;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x111a15);scene.fog=new THREE.Fog(0x111a15,170,330);
 const camera=new THREE.PerspectiveCamera(42,1,.1,600);camera.position.set(116,76,126);
