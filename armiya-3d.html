@@ -43,18 +43,19 @@ line([[-34,0],[34,0]]);
 line(Array.from({length:97},(_,i)=>[9.15*Math.cos(i/96*Math.PI*2),9.15*Math.sin(i/96*Math.PI*2)]));
 for(const z of [-1,1]){
  const end=z*52.5;
- line([[-16.5,end],[16.5,end],[16.5,z*31.5],[-16.5,z*31.5]],true);
- line([[-5.5,end],[5.5,end],[5.5,z*43.5],[-5.5,z*43.5]],true);
- const spot=z*36.5;const arc=[];
- for(let i=0;i<=32;i++){const a=(i/32)*Math.PI*2;const px=9.15*Math.cos(a),pz=spot+9.15*Math.sin(a);if(z*pz<=31.5+0.01)arc.push([px,pz]);}
+ line([[-20.16,end],[20.16,end],[20.16,z*36],[-20.16,z*36]],true);
+ line([[-9.16,end],[9.16,end],[9.16,z*47],[-9.16,z*47]],true);
+ const spot=z*41.5;const arc=[];
+ for(let i=0;i<=32;i++){const a=(i/32)*Math.PI*2;const px=9.15*Math.cos(a),pz=spot+9.15*Math.sin(a);if(z*pz<=36.0+0.01)arc.push([px,pz]);}
  line(arc);
  const goalZ=z*53.2,postMat=white,postGeo=new THREE.CylinderGeometry(.11,.11,2.44,8);
  for(const x of [-3.66,3.66]){const post=new THREE.Mesh(postGeo,postMat);post.position.set(x,1.22,goalZ);scene.add(post)}
  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,7.32,8),postMat);bar.rotation.z=Math.PI/2;bar.position.set(0,2.44,goalZ);scene.add(bar);
  const net=new THREE.Mesh(new THREE.BoxGeometry(7.32,2.44,2.2),new THREE.MeshBasicMaterial({color:0xd9ded4,wireframe:true,transparent:true,opacity:.22}));net.position.set(0,1.22,z*54.3);scene.add(net);
 }
+for(const sx of [-1,1])for(const sz of [-1,1]){const pts=[];for(let j=0;j<=12;j++){const a=j/12*Math.PI/2;pts.push([sx*(33+Math.cos(a)),sz*(51.5+Math.sin(a))])}line(pts)}
 const spotGeo=new THREE.CircleGeometry(.18,16),spotMat=new THREE.MeshBasicMaterial({color:0xf0f0e9});
-for(const [x,z] of [[0,0],[-36.5,0],[36.5,0]]){const s=new THREE.Mesh(spotGeo,spotMat);s.rotation.x=-Math.PI/2;s.position.set(x,.26,z);scene.add(s)}
+for(const [x,z] of [[0,0],[0,-41.5],[0,41.5]]){const s=new THREE.Mesh(spotGeo,spotMat);s.rotation.x=-Math.PI/2;s.position.set(x,.26,z);scene.add(s)}
 
 // The pitch runs along Z. Sectors A and V are the long-side stands; B and G are behind the goals.
 function stadiumPoints(rx,rz){const c=Math.min(rx,rz)*.34,pts=[],corners=[[rx-c,-rz+c,-Math.PI/2,0],[rx-c,rz-c,0,Math.PI/2],[-rx+c,rz-c,Math.PI/2,Math.PI],[-rx+c,-rz+c,Math.PI,Math.PI*1.5]];for(const [cx,cz,a0,a1] of corners){for(let j=0;j<=16;j++){const a=a0+(a1-a0)*j/16;pts.push([cx+c*Math.cos(a),cz+c*Math.sin(a)])}}pts.push(pts[0]);return pts}
@@ -73,15 +74,15 @@ function addStand(sector){
  const length=finish-start,columns=Math.floor(length/seatStep);
  for(let row=0;row<standRows;row++){
   const depth=(isLong?39.2:56.5)+row*.58,y=1.85+row*.55,center=(start+finish)/2;
-  if(isLong)box(.78,.32,length,dark,sign*depth,y,center);
-  else box(length,.32,.78,dark,center,y,sign*depth);
+  if(isLong)box(.78,.55,length,dark,sign*depth,y,center);
+  else box(length,.55,.78,dark,center,y,sign*depth);
   for(let col=0;col<columns;col++){
    const along=start+(col+.5)*seatStep;
    if(sector==='A'&&Math.abs(along)<3.8)continue;
    let x,z,rotation;
    if(isLong){x=sign*depth;z=along;rotation=sector==='A'?Math.PI/2:-Math.PI/2}
    else{x=along;z=sign*depth;rotation=sector==='G'?Math.PI:0}
-   seatDummy.position.set(x,y+.28,z);seatDummy.rotation.set(0,rotation,0);seatDummy.updateMatrix();
+   seatDummy.position.set(x,y+.42,z);seatDummy.rotation.set(0,rotation,0);seatDummy.updateMatrix();
    let color=0;
    if(sector==='V'&&letterSeat(col,columns,row))color=1;
    else if(sector==='B'&&along>5)color=(col%9===0?2:0);
