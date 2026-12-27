@@ -317,6 +317,9 @@ table{max-width:100%}
 .sub.is-compact{flex:0 0 46px;overflow:hidden}
 .sub.is-compact svg{flex:none}
 @media(prefers-reduced-motion:reduce){.sub{transition:none!important}}
+
+/* Само буквата „л“ в основното заглавие на билетния радар */
+.title-side-l{display:inline-block;transform:rotate(-90deg);transform-origin:50% 50%;}
 </style>
 <style>
 #pendingInfo{display:none}.awaiting #pendingInfo{display:block}
@@ -548,7 +551,7 @@ main .band:nth-child(even){background:light-dark(#f4f4f4,#111)}
     
     <div class="top up" style="animation-delay:.1s">
       <div class="brand-block" id="brandBlock">
-        <h1>Армейски билетен радар</h1>
+        <h1>Армейски би<span class="title-side-l">л</span>етен радар</h1>
         <p>Следващият мач на ЦСКА, календар, резултати и информация за билетите. Фенски проект, не е официален сайт на клуба.</p>
         <div id="brandActions"><button class="sub" id="sub" type="button" aria-label="Активирай локалните известия"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="subt">Активирай известията</span></button></div>
       </div>
