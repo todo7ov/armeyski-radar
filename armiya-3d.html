@@ -39,16 +39,16 @@ for(const z of [-1,1]){
  line([[-16.5,end],[16.5,end],[16.5,z*20.16],[-16.5,z*20.16]],true);
  line([[-5.5,end],[5.5,end],[5.5,z*29.16],[-5.5,z*29.16]],true);
  const spot=z*23.5;const arc=[];
- for(let i=0;i<=32;i++){const a=(i/32)*Math.PI*2;const px=9.15*Math.cos(a),pz=spot+9.15*Math.sin(a);if(z*pz>=20.16-0.01)arc.push([px,pz]);}
+ for(let i=0;i<=32;i++){const a=(i/32)*Math.PI*2;const px=9.15*Math.cos(a),pz=spot+9.15*Math.sin(a);if(z*pz<=20.16+0.01)arc.push([px,pz]);}
  line(arc);
  const goalZ=z*35.2,postMat=white,postGeo=new THREE.CylinderGeometry(.11,.11,2.44,8);
- for(const x of [-3.66,3.66]){const post=new THREE.Mesh(postGeo,postMat);post.position.set(x,1.42,goalZ);scene.add(post)}
- const bar=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,7.32,8),postMat);bar.rotation.z=Math.PI/2;bar.position.set(0,2.64,goalZ);scene.add(bar);
- const net=new THREE.Mesh(new THREE.BoxGeometry(7.32,2.44,2.2),new THREE.MeshBasicMaterial({color:0xd9ded4,wireframe:true,transparent:true,opacity:.22}));net.position.set(0,1.35,z*36.3);scene.add(net);
+ for(const x of [-3.66,3.66]){const post=new THREE.Mesh(postGeo,postMat);post.position.set(x,1.22,goalZ);scene.add(post)}
+ const bar=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,7.32,8),postMat);bar.rotation.z=Math.PI/2;bar.position.set(0,2.44,goalZ);scene.add(bar);
+ const net=new THREE.Mesh(new THREE.BoxGeometry(7.32,2.44,2.2),new THREE.MeshBasicMaterial({color:0xd9ded4,wireframe:true,transparent:true,opacity:.22}));net.position.set(0,1.22,z*36.3);scene.add(net);
 }
 const spotGeo=new THREE.CircleGeometry(.18,16),spotMat=new THREE.MeshBasicMaterial({color:0xf0f0e9});
 for(const [x,z] of [[0,0],[0,-23.5],[0,23.5]]){const s=new THREE.Mesh(spotGeo,spotMat);s.rotation.x=-Math.PI/2;s.position.set(x,.26,z);scene.add(s)}
-for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4,pts=[];for(let j=0;j<=8;j++){const t=a+j/8*Math.PI/2;pts.push([52.5*Math.cos(t),34*Math.sin(t)])}line(pts)}
+for(const sx of [-1,1])for(const sz of [-1,1]){const pts=[];for(let j=0;j<=12;j++){const a=(sx>0?0:Math.PI)+(sz>0?1:-1)*j/12*Math.PI/2;pts.push([sx*51.5+Math.cos(a),sz*33+Math.sin(a)])}line(pts)}
 // Bowl proportions follow the completed stadium reference: compact rounded rectangle, no athletics track.
 function stadiumPoints(rx,rz){const c=Math.min(rx,rz)*.27;return [[-rx+c,-rz],[rx-c,-rz],[rx,-rz+c],[rx,rz-c],[rx-c,rz],[-rx+c,rz],[-rx,rz-c],[-rx,-rz+c],[-rx+c,-rz]]}
 function makePath(rx,rz){const pts=stadiumPoints(rx,rz),cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return {pts,cum,total:cum[cum.length-1],at(d){d=((d%this.total)+this.total)%this.total;let i=1;while(i<this.cum.length-1&&this.cum[i]<d)i++;const a=this.cum[i-1],b=this.cum[i],q=(d-a)/(b-a||1),p0=this.pts[i-1],p1=this.pts[i];return {x:p0[0]+(p1[0]-p0[0])*q,z:p0[1]+(p1[1]-p0[1])*q,tx:p1[0]-p0[0],tz:p1[1]-p0[1]}}}}
@@ -77,14 +77,14 @@ for(let row=0;row<standRows;row++){
 ring(158,122,22,148,112,18,.75,concrete,1.15);
 ring(158,122,22,148,112,18,.55,dark,19.5);
 // Main facade: thousands of short horizontal aluminium louvers in warm, muted tones.
-const louverGeo=new THREE.BoxGeometry(2.28,.105,.075);
+const louverGeo=new THREE.BoxGeometry(2.28,.17,.075);
 const louverMat=new THREE.MeshStandardMaterial({color:0xb1a995,roughness:.38,metalness:.62});
-const louverCount=42*192,louvers=new THREE.InstancedMesh(louverGeo,louverMat,louverCount),ld=new THREE.Object3D();
+const facadePath=makePath(80,61),louverRows=62,louverCount=louverRows*192,louvers=new THREE.InstancedMesh(louverGeo,louverMat,louverCount),ld=new THREE.Object3D();
 let li=0;
-for(let row=0;row<42;row++){
- const y=2.7+row*.49;
+for(let row=0;row<louverRows;row++){
+ const y=2.5+row*.34;
  for(let i=0;i<192;i++){
-  const p=makePath(80,61).at(i/192*makePath(80,61).total),dx=p.tx,dz=p.tz;
+  const p=facadePath.at(i/192*facadePath.total),dx=p.tx,dz=p.tz;
   ld.position.set(p.x,y,p.z);ld.rotation.set(0,Math.atan2(-dz,dx),0);ld.updateMatrix();louvers.setMatrixAt(li,ld.matrix);
   if(louvers.setColorAt)louvers.setColorAt(li,new THREE.Color().setHSL(.105+(row%4)*.002,.105,.58+((i+row)%5)*.012));
   li++;
