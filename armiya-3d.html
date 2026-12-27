@@ -74,7 +74,8 @@ function addStand(sector){
  const length=finish-start,columns=Math.floor(length/seatStep);
  for(let row=0;row<standRows;row++){
   const depth=(isLong?39.2:56.5)+row*.58,y=1.85+row*.55,center=(start+finish)/2;
-  if(isLong)box(.78,.55,length,dark,sign*depth,y,center);
+  if(isLong&&sector==='A'){const leftEnd=-4,rightStart=4;box(.78,.55,leftEnd-start,dark,sign*depth,y,(start+leftEnd)/2);box(.78,.55,finish-rightStart,dark,sign*depth,y,(rightStart+finish)/2)}
+  else if(isLong)box(.78,.55,length,dark,sign*depth,y,center);
   else box(length,.55,.78,dark,center,y,sign*depth);
   for(let col=0;col<columns;col++){
    const along=start+(col+.5)*seatStep;
