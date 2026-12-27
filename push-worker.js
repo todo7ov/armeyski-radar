@@ -244,9 +244,23 @@ export default {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(Promise.allSettled([
       checkTickets(env),
-      checkSeasonCards(env)
+      checkSeasonCards(env),
+      (async () => {
+        const campaignKey = "campaign:games-radar-2026-12-27-v1";
+        if (await env.SUBSCRIPTIONS.get(campaignKey)) return;
+        await sendToAll(env, {
+          title: "Нови игри в Армейския радар!",
+          body: "Изпробвай ги сега!",
+          url: "https://todo7ov.github.io/armeyski-radar/games.html"
+        });
+        await env.SUBSCRIPTIONS.put(campaignKey, new Date().toISOString());
+        console.log("One-time games campaign dispatched");
+      })()
     ]).then(results => results.forEach((result, index) => {
-      if (result.status === "rejected") console.error(index === 0 ? "Ticket check failed" : "Season card check failed", String(result.reason));
+      if (result.status === "rejected") console.error(
+        ["Ticket check failed", "Season card check failed", "Games campaign failed"][index],
+        String(result.reason)
+      );
     })));
   }
 };
