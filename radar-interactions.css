@@ -1,7 +1,7 @@
 :root{--ir-ease:cubic-bezier(.2,.8,.2,1);--ir-red:#c8102e}
 @media(prefers-reduced-motion:no-preference){
-:where(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta){transition:transform .18s var(--ir-ease),box-shadow .22s var(--ir-ease),background-color .2s ease,border-color .2s ease}
-:where(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta):active{transform:translateY(1px) scale(.965)!important}
+:where(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta){transition:transform .18s var(--ir-ease),scale .18s var(--ir-ease),box-shadow .22s var(--ir-ease),background-color .2s ease,border-color .2s ease}
+:where(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta):hover{scale:1.025}:where(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta):active{transform:translateY(1px) scale(.965)!important;scale:.98}
 :where(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta):focus-visible{outline:3px solid var(--ir-red);outline-offset:3px}
 .ir-button-icon svg{transition:transform .28s var(--ir-ease)}.ir-button-icon:hover svg,.ir-button-icon:focus-visible svg{transform:rotate(-9deg) scale(1.12)}
 .opponent-indicator,.venue-indicator,.path-indicator,.league-choice-indicator{transition:transform .42s var(--ir-ease),width .42s var(--ir-ease),left .42s var(--ir-ease)}
