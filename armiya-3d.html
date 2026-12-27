@@ -72,7 +72,7 @@ function addStand(sector){
  const finish=sector==='A'?56:sector==='V'?43:sector==='B'?27:36;
  const length=finish-start,columns=Math.floor(length/seatStep);
  for(let row=0;row<standRows;row++){
-  const depth=39.2+row*.58,y=1.85+row*.55,center=(start+finish)/2;
+  const depth=(isLong?39.2:56.5)+row*.58,y=1.85+row*.55,center=(start+finish)/2;
   if(isLong)box(.78,.32,length,dark,sign*depth,y,center);
   else box(length,.32,.78,dark,center,y,sign*depth);
   for(let col=0;col<columns;col++){
@@ -119,10 +119,10 @@ function portal(x,z,alongZ){
 }
 [-34,-20,-6,9,24,39].forEach(z=>portal(-64,z,true));
 [-36,-22,-8,8,22,36].forEach(z=>portal(64,z,true));
-[-25,-10,5,20].forEach(x=>portal(x,64,false));
-[-24,-8,8,24].forEach(x=>portal(x,-64,false));
+[-25,-10,5,20].forEach(x=>portal(x,82,false));
+[-24,-8,8,24].forEach(x=>portal(x,-82,false));
 // Sector B is split into home and away allocations.
-const awayBarrier=new THREE.Mesh(new THREE.BoxGeometry(.22,2.2,1.1),gapGlass);awayBarrier.position.set(5,2.1,51);scene.add(awayBarrier);
+const awayBarrier=new THREE.Mesh(new THREE.BoxGeometry(.22,2.2,20),gapGlass);awayBarrier.position.set(5,2.1,66.5);scene.add(awayBarrier);
 // Scan-informed facade frame: approximately 570 m perimeter, 18.3 m high, 220 vertical ribs.
 // The scan report describes a lower outward flare and a 1.07 m inward lean above roughly 9 m.
 const facadePath=makePath(68,84),ribCount=220;
@@ -194,7 +194,7 @@ const treeCapacity=300,trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(
 const crowns=new THREE.InstancedMesh(new THREE.SphereGeometry(3.5,9,7),M(0x294a34,.98),treeCapacity),td=new THREE.Object3D();
 let tn=0;
 for(let x=-126;x<=126;x+=12)for(let z=-96;z<=96;z+=12){
- if((Math.abs(x)<84&&Math.abs(z)<65)||(Math.abs(x)<27&&z<-66)||tn>=treeCapacity)continue;
+ if((Math.abs(x)<84&&Math.abs(z)<84)||(Math.abs(x)<27&&z<-66)||tn>=treeCapacity)continue;
  const px=x+Math.sin(x*2.7+z)*3,pz=z+Math.cos(z*2.1-x)*3;
  td.position.set(px,2.4,pz);td.scale.set(1,1,1);td.rotation.set(0,0,0);td.updateMatrix();trunk.setMatrixAt(tn,td.matrix);
  td.position.set(px,7.2,pz);td.scale.set(1+Math.sin(tn)*.18,1+Math.cos(tn*.7)*.14,1+Math.sin(tn*.3)*.12);td.updateMatrix();crowns.setMatrixAt(tn,td.matrix);tn++;
