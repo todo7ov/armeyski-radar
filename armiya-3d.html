@@ -125,6 +125,9 @@ function portal(x,z,alongZ){
 [-24,-8,8,24].forEach(x=>portal(x,-82,false));
 // Sector B is split into home and away allocations.
 const awayBarrier=new THREE.Mesh(new THREE.BoxGeometry(.22,2.2,20),gapGlass);awayBarrier.position.set(5,2.1,66.5);scene.add(awayBarrier);
+// Solid outer concrete concourse rings around the four separate stand blocks.
+ring(136,168,24,126,158,20,.75,concrete,1.15);
+ring(136,168,24,126,158,20,.55,dark,19.5);
 // Scan-informed facade frame: approximately 570 m perimeter, 18.3 m high, 220 vertical ribs.
 // The scan report describes a lower outward flare and a 1.07 m inward lean above roughly 9 m.
 const facadePath=makePath(68,84),ribCount=220;
