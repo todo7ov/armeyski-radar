@@ -1,0 +1,17 @@
+:root{--ir-ease:cubic-bezier(.2,.8,.2,1);--ir-red:#c8102e}
+@media(prefers-reduced-motion:no-preference){
+:where(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta){transition:transform .18s var(--ir-ease),box-shadow .22s var(--ir-ease),background-color .2s ease,border-color .2s ease}
+:where(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta):active{transform:translateY(1px) scale(.965)!important}
+:where(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta):focus-visible{outline:3px solid var(--ir-red);outline-offset:3px}
+.ir-button-icon svg{transition:transform .28s var(--ir-ease)}.ir-button-icon:hover svg,.ir-button-icon:focus-visible svg{transform:rotate(-9deg) scale(1.12)}
+.opponent-indicator,.venue-indicator,.path-indicator,.league-choice-indicator{transition:transform .42s var(--ir-ease),width .42s var(--ir-ease),left .42s var(--ir-ease)}
+.ir-spotlight{position:relative;isolation:isolate}.ir-spotlight:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(230px circle at var(--ir-x,50%) var(--ir-y,50%),rgba(255,255,255,.17),transparent 72%);transition:opacity .25s ease}.ir-spotlight:hover:after{opacity:1}
+.ir-expand{transform:translateZ(0);transition:transform .3s var(--ir-ease),box-shadow .3s var(--ir-ease)}
+.ir-sort-item{transition:transform .28s var(--ir-ease),opacity .22s ease,box-shadow .22s ease}
+.ir-dragging{z-index:20!important;opacity:.72!important;transform:scale(1.035) rotate(.6deg)!important;box-shadow:0 18px 44px rgba(0,0,0,.24)!important;cursor:grabbing!important}
+.ir-undo{position:fixed;z-index:9999;left:50%;bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);padding:10px 12px 10px 16px;border:1px solid rgba(255,255,255,.22);border-radius:16px;background:#211014;color:#fff;box-shadow:0 12px 36px rgba(0,0,0,.28);font:600 14px/1.3 system-ui,sans-serif;opacity:0;transform:translate(-50%,18px) scale(.96);pointer-events:none;transition:opacity .2s ease,transform .28s var(--ir-ease)}
+.ir-undo.is-visible{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}.ir-undo button{border:0;border-radius:10px;padding:9px 13px;background:#c8102e;color:white;font:800 14px system-ui;cursor:pointer}.ir-undo button:focus-visible{outline:2px solid white;outline-offset:2px}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.ir-expand:hover,.ir-expand:focus-within{transform:translateY(-4px) scale(1.012);box-shadow:0 18px 38px rgba(0,0,0,.16)}.ir-magnetic{will-change:transform}.ir-sort-item[draggable=true]{cursor:grab}}
+@media(hover:none),(pointer:coarse){.ir-spotlight:after{display:none}.ir-expand:active{transform:scale(.985)}.ir-sort-item{touch-action:pan-y}}
+@media(prefers-reduced-motion:reduce){.ir-undo{display:none!important}.ir-sort-item,.ir-expand,.ir-button-icon svg{transition:none!important}}
