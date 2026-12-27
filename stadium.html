@@ -862,7 +862,7 @@ function show(kind, id, keep){
   if (!keep) pi = 0; cur = [kind, id];
   document.querySelectorAll(".st,.en").forEach(g => g.classList.toggle("sel", (kind === "s" ? g.dataset.s : g.dataset.e) === id));
   mapc.classList.toggle("has", kind === "s");
-  panel.innerHTML = `<div class="fade">${photo(x)}<span class="k">${x.k}</span><h3>${x.n}</h3>${x.d ? `<p style="margin:0">${x.d}</p>` : ""}<ul>${x.li.map(t => `<li>${t}</li>`).join("")}</ul>${chips}</div>`;
+  panel.innerHTML = `<div class="fade">${photo(x)}<span class="k">${x.k}</span><h3>${x.n}</h3>${x.d ? `<p style="margin:0">${x.d}</p>` : ""}<ul>${x.li.map(t => `<li>${t}</li>`).join("")}</ul>${kind === "s" ? `<a class="pill" href="armiya-3d.html#sector-${id}" style="display:inline-flex;margin:0 0 12px">Разгледай сектор ${id} в 3D ↗</a>` : ""}${chips}</div>`;
   panel.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", kind === "s" && b.dataset.p === id));
 }
 panel.addEventListener("click", e => {
