@@ -315,6 +315,19 @@ main,section,header,footer{overflow-x:clip}
 .map.has .st:not(.sel){opacity:.6}
 .plexi{filter:drop-shadow(0 0 4px #7df9ff)}
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 14px;font-size:14px;color:var(--mut);margin:12px 4px 4px}
+.osm-nearby{margin:12px 4px 4px;padding:14px;border:1px solid var(--line);border-radius:14px;background:light-dark(rgba(255,255,255,.82),rgba(255,255,255,.045))}
+.osm-nearby-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.osm-nearby-head b{font:900 19px "Sofia Sans Condensed",sans-serif}
+.osm-nearby-head span{font-size:12px;font-weight:800;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+.osm-nearby-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.osm-nearby-counts div{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:light-dark(#f5f5f5,rgba(255,255,255,.06))}
+.osm-nearby-counts strong{font:900 30px/1 "Sofia Sans Condensed",sans-serif;color:var(--red)}
+.osm-nearby-counts span{font-size:13px;font-weight:700;line-height:1.2}
+.osm-nearby p{margin:8px 0;color:var(--mut);font-size:13px;line-height:1.4}
+.osm-nearby>a{display:inline-block;font-weight:800;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.osm-nearby small{display:block;margin-top:8px;color:var(--mut);font-size:11px}
+@media(max-width:420px){.osm-nearby{margin-inline:0;padding:11px}.osm-nearby-counts{gap:6px}.osm-nearby-counts div{padding:8px;gap:7px}.osm-nearby-counts strong{font-size:26px}.osm-nearby-counts span{font-size:12px}}
+
 .legend span{display:flex;align-items:center;gap:8px}
 .legend i{flex:none;display:inline-grid;place-items:center;width:22px;height:16px;border-radius:4px;font:800 10px "Sofia Sans",sans-serif;color:#fff;font-style:normal}
 .panel{padding:clamp(20px,2.6vw,30px);position:sticky;top:16px}
@@ -685,6 +698,16 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
           <span><i style="background:#fff;color:#c8102e;border:2px solid #c8102e;border-radius:99px">+</i>Подход за линейки</span>
           <span><i style="background:#1d0b0d;border:1px dashed #fff">T</i>Тунел за спешни коли</span>
         </div>
+        <aside class="osm-nearby" id="osm-nearby-facilities" aria-label="Обществени удобства около стадиона според OpenStreetMap">
+          <div class="osm-nearby-head"><b>Около стадиона · OpenStreetMap</b><span>радиус 300 м</span></div>
+          <div class="osm-nearby-counts">
+            <div><strong>10</strong><span>обществени тоалетни</span></div>
+            <div><strong>2</strong><span>питейни чешми</span></div>
+          </div>
+          <p>Това са картографирани обществени точки в района на Борисовата градина, не бройки тоалетни вътре в секторите. Вътрешните санитарни зони са отбелязани отделно на схемата.</p>
+          <a href="https://www.openstreetmap.org/#map=18/42.6840/23.3399" target="_blank" rel="noopener noreferrer">Виж точките върху OpenStreetMap ↗</a>
+          <small>Данни: OpenStreetMap · парк „Борисова градина“, relation 14376983 · ODbL 1.0</small>
+        </aside>
       </div>
       <div class="glass panel rv r" id="panel" aria-live="polite"></div>
     </div>
@@ -901,7 +924,7 @@ document.querySelectorAll(".slides").forEach((box, j) => {
 })();
 </script>
 <script>
-(()=>{const button=document.getElementById("loadOsmMap");if(!button)return;button.addEventListener("click",()=>{const frame=document.createElement("iframe");frame.title="Стадион „Българска армия“ на картата";frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";frame.src="https://www.openstreetmap.org/export/embed.html?bbox=23.3315%2C42.6805%2C23.3480%2C42.6880&layer=mapnik&marker=42.68417%2C23.33972";button.closest(".map-consent").replaceWith(frame);},{once:true})})();
+(()=>{const button=document.getElementById("loadOsmMap");if(!button)return;button.addEventListener("click",()=>{const frame=document.createElement("iframe");frame.title="Стадион „Българска армия“ на картата";frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";frame.src="https://www.openstreetmap.org/export/embed.html?bbox=23.3350%2C42.6818%2C23.3448%2C42.6862&layer=mapnik&marker=42.6840%2C23.3399";button.closest(".map-consent").replaceWith(frame);},{once:true})})();
 </script>
 <script src="radar-interactions.js?v=1" defer></script>
 </body>
