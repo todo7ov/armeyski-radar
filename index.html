@@ -505,6 +505,8 @@ body{background-color:var(--bg)!important;background-attachment:scroll!important
 .hero .tilt{position:relative;z-index:2;margin-top:-18px;perspective:1200px}
 .hero .ticket{grid-template-columns:minmax(0,1.55fr) minmax(230px,.7fr);border-radius:5px;border:1px solid rgba(255,255,255,.2);background:#101010;color:#fff;box-shadow:0 28px 80px rgba(0,0,0,.42)}
 .hero .ticket .main{border-right:1px dashed rgba(255,255,255,.28)}
+.hero .ticket .main{transform:translate3d(calc(var(--hero-scroll,0)*-16px),0,0)}
+.hero .ticket .stub{transform:translate3d(calc(var(--hero-scroll,0)*16px),0,0)}
 .hero .ticket .stub{background:linear-gradient(145deg,#171717,#0c0c0c);border-left:1px solid rgba(255,255,255,.08)}
 .hero .meta,.hero .cdl,.hero .small{color:#aaa}
 .hero .status{background:rgba(200,16,46,.18);color:#ff8798}
