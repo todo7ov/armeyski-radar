@@ -119,14 +119,14 @@ const treeCapacity=300,trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(
 const crowns=new THREE.InstancedMesh(new THREE.SphereGeometry(3.5,9,7),M(0x294a34,.98),treeCapacity),td=new THREE.Object3D();
 let tn=0;
 for(let x=-126;x<=126;x+=12)for(let z=-96;z<=96;z+=12){
- if(Math.abs(x)<84&&Math.abs(z)<65||tn>=treeCapacity)continue;
+ if((Math.abs(x)<84&&Math.abs(z)<65)||(Math.abs(x)<27&&z<-66)||tn>=treeCapacity)continue;
  const px=x+Math.sin(x*2.7+z)*3,pz=z+Math.cos(z*2.1-x)*3;
  td.position.set(px,2.4,pz);td.scale.set(1,1,1);td.rotation.set(0,0,0);td.updateMatrix();trunk.setMatrixAt(tn,td.matrix);
  td.position.set(px,7.2,pz);td.scale.set(1+Math.sin(tn)*.18,1+Math.cos(tn*.7)*.14,1+Math.sin(tn*.3)*.12);td.updateMatrix();crowns.setMatrixAt(tn,td.matrix);tn++;
 }
 trunk.count=tn;crowns.count=tn;scene.add(trunk,crowns);
 const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.065;controls.minDistance=42;controls.maxDistance=250;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,11,0);controls.rotateSpeed=mobile?.58:.8;controls.zoomSpeed=.8;
-const views={home:[[116,76,126],[0,11,0],'Общ изглед','Поглед към цялата стадионна конструкция, покрива и терена.'],top:[[4,205,8],[0,0,0],'Изглед отгоре','Поглед към формата на трибуните и покривната конструкция.'],field:[[3,27,83],[0,8,0],'Към терена','Поглед от южната страна към игрището и отсрещните трибуни.'],A:[[-84,26,0],[-8,12,0],'Сектор А','Главната трибуна и основните обслужващи пространства.'],B:[[0,26,82],[0,10,0],'Сектор Б','Южната трибуна с отделена зона за гостуващите привърженици.'],V:[[84,26,0],[8,10,0],'Сектор В','Източната трибуна по дължината на терена.'],G:[[0,26,-82],[0,10,0],'Сектор Г','Северната трибуна зад вратата.']};let move=null;
+const views={home:[[116,76,126],[0,11,0],'Общ изглед','Поглед към цялата стадионна конструкция, покрива и терена.'],top:[[4,205,8],[0,0,0],'Изглед отгоре','Поглед към формата на трибуните и покривната конструкция.'],field:[[3,27,83],[0,8,0],'Към терена','Поглед от южната страна към игрището и отсрещните трибуни.'],A:[[-124,28,0],[-62,12,0],'Сектор А','Главната трибуна и основните обслужващи пространства.'],B:[[0,26,82],[0,10,0],'Сектор Б','Южната трибуна с отделена зона за гостуващите привърженици.'],V:[[84,26,0],[8,10,0],'Сектор В','Източната трибуна по дължината на терена.'],G:[[0,26,-82],[0,10,0],'Сектор Г','Северната трибуна зад вратата.']};let move=null;
 function go(id){const v=views[id]||views.home;move={t:performance.now(),from:camera.position.clone(),to:new THREE.Vector3(...v[0]),ft:controls.target.clone(),tt:new THREE.Vector3(...v[1])};document.querySelector('#title').textContent=v[2];document.querySelector('#desc').textContent=v[3];document.querySelectorAll('[data-sector]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sector===id))}
 document.querySelector('#home').onclick=()=>go('home');document.querySelector('#top').onclick=()=>go('top');document.querySelector('#field').onclick=()=>go('field');document.querySelectorAll('[data-sector]').forEach(b=>b.onclick=()=>go(b.dataset.sector));canvas.ondblclick=()=>go('home');
 let w=0,h=0;const ro=new ResizeObserver(()=>{const nw=stage.clientWidth,nh=stage.clientHeight;if(!nw||!nh||nw===w&&nh===h)return;w=nw;h=nh;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()});ro.observe(stage);
