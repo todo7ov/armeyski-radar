@@ -10,14 +10,14 @@
 <section class="stage"><canvas id="scene" aria-label="3D модел на стадиона. Плъзни за завъртане и използвай щипване за приближаване."></canvas><div class="load" id="load"><span>ИЗГРАЖДАМЕ АРМИЯТА…</span></div><div class="fallback" id="fallback">3D сцената не се зареди. Провери интернет връзката или отвори <a href="stadium.html#map">схемата на стадиона</a>.</div><div class="hud"><span class="tag">● БЪЛГАРСКА АРМИЯ · СОФИЯ</span><div class="controls"><button class="btn" id="home">Общ изглед</button><button class="btn" id="top">Отгоре</button><button class="btn" id="field">Терен</button></div></div></section>
 <div class="sectors"><button class="btn" data-sector="A">Сектор А</button><button class="btn" data-sector="B">Сектор Б</button><button class="btn" data-sector="V">Сектор В</button><button class="btn" data-sector="G">Сектор Г</button></div>
 <div class="bottom"><div class="box">Управление: плъзни с пръст или мишка, за да завъртиш. Щипни с два пръста или използвай колелцето, за да приближиш. Двойно докосване връща общия изглед.</div><aside class="box" aria-live="polite"><strong>ИЗБРАНА ГЛЕДНА ТОЧКА</strong><h2 id="title">Общ изглед</h2><span id="desc">Поглед към стадионната конструкция, покрива и терена.</span></aside></div>
-<div class="note">Авторски 3D модел по публичните архитектурни данни на ИПА Архитекти и Главболгарстрой. Това е визуална интерпретация, не официален BIM модел или лазерно сканиране. За първото зареждане е нужна интернет връзка за Three.js.</div></main>
+<div class="note">Авторски 3D модел, съобразен с публикуваните архитектурни изображения и данни на ИПА Архитекти. Геометрията е интерпретация, не официален BIM модел или лазерно сканиране. Това е визуална интерпретация, не официален BIM модел или лазерно сканиране. За първото зареждане е нужна интернет връзка за Three.js.</div></main>
 <script type="module">
 try{
 const THREE=await import('three');
 const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
 const canvas=document.querySelector('#scene'),stage=canvas.parentElement,mobile=matchMedia('(max-width:700px)').matches;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x111a15);scene.fog=new THREE.Fog(0x111a15,170,330);
-const camera=new THREE.PerspectiveCamera(42,1,.1,600);camera.position.set(132,112,148);
+const camera=new THREE.PerspectiveCamera(42,1,.1,600);camera.position.set(116,76,126);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.2:1.6));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=!mobile;
 scene.add(new THREE.HemisphereLight(0xcbd8e6,0x26301f,2));const sun=new THREE.DirectionalLight(0xffe6d2,3);sun.position.set(-65,115,55);sun.castShadow=!mobile;sun.shadow.mapSize.set(1024,1024);scene.add(sun);const fill=new THREE.DirectionalLight(0xa6c8ff,1.1);fill.position.set(70,65,-90);scene.add(fill);
 const M=(c,r=.7,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:metal});const concrete=M(0x777a78),dark=M(0x343a39),red=M(0xb90e2d,.6),white=M(0xe4ded7,.6),black=M(0x24272a),roofMat=new THREE.MeshStandardMaterial({color:0xc9c9c3,roughness:.36,metalness:.48,side:THREE.DoubleSide});
@@ -31,24 +31,73 @@ const lm=new THREE.LineBasicMaterial({color:0xe9eee5});function line(a,closed){c
 line([[-52.5,-34],[52.5,-34],[52.5,34],[-52.5,34]],true);line([[0,-34],[0,34]]);line(Array.from({length:80},(_,i)=>[9.15*Math.cos(i/80*Math.PI*2),9.15*Math.sin(i/80*Math.PI*2)]),true);
 for(const z of [-1,1])line([[-16.5,z*20.16],[16.5,z*20.16],[16.5,z*34],[-16.5,z*34]],true);
 for(const z of [-1,1]){const gz=z*36.7;box(7.32,2.44,.2,white,0,1.42,gz);box(.2,2.44,7.32,white,-3.66,1.42,gz);box(.2,2.44,7.32,white,3.66,1.42,gz)}
-// Concrete terraces and continuous outer bowl.
-for(let row=0;row<25;row++){const w=114+row*.95,h=74+row*.76;ring(w,h,11+row*.18,w-1.3,h-1.3,10+row*.18,.24,dark,1.8+row*.58)}
-ring(139,107,18,119,87,14,22,concrete,1.4);ring(142,110,19,116,84,13,1.4,dark,23.5);ring(145,113,20,111,79,12,.8,roofMat,26.2);
-// Thousands of seats in one instanced draw call, arranged in four continuous stands.
-const geo=new THREE.BoxGeometry(.78,.28,.48),ims=[red,white,black].map(m=>{const im=new THREE.InstancedMesh(geo,m,3000);scene.add(im);return im}),dummy=new THREE.Object3D(),counts=[0,0,0];
-for(let row=0;row<25;row++){const hw=57+row*.48,hh=37+row*.38,n=96,y=2.2+row*.58;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),x=hw*Math.sign(ca)*Math.pow(Math.abs(ca),.72),z=hh*Math.sign(sa)*Math.pow(Math.abs(sa),.72);const inward=new THREE.Vector3(-x,0,-z).normalize();dummy.position.set(x,y,z);dummy.rotation.set(0,Math.atan2(inward.x,inward.z),0);dummy.updateMatrix();const sector=Math.abs(z)>Math.abs(x)?(z<0?'G':'B'):(x>0?'V':'A');let c=sector==='G'&&i%13<3?1:((i+row*3)%29===0?1:((i+row)%37===0?2:0));const k=counts[c]++;if(k<ims[c].count)ims[c].setMatrixAt(k,dummy.matrix)}}
-ims.forEach((im,i)=>{im.count=counts[i];im.instanceMatrix.needsUpdate=true});
-// Metallic facade fins.
-const finGeo=new THREE.BoxGeometry(.22,20,.62),fins=new THREE.InstancedMesh(finGeo,M(0xaaa99f,.35,.72),420),fd=new THREE.Object3D();let fn=0;
-for(let i=0;i<420;i++){const a=i/420*Math.PI*2,x=68*Math.cos(a),z=52*Math.sin(a);fd.position.set(x,12.3,z);fd.rotation.y=Math.atan2(-x,-z);fd.updateMatrix();fins.setMatrixAt(fn++,fd.matrix)}fins.count=fn;scene.add(fins);
-const glass=new THREE.MeshStandardMaterial({color:0x9ca9a6,roughness:.25,metalness:.3,transparent:true,opacity:.22,side:THREE.DoubleSide});ring(139,107,18,116,84,12,.12,glass,27.15);
-const beams=M(0x555d5d,.42,.68);for(let i=0;i<64;i++){const a=i/64*Math.PI*2;box(.28,.45,35,beams,61*Math.cos(a),25.8,46*Math.sin(a),a)}
-// Park canopy around the arena.
-const trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.28,.42,4,6),M(0x514438),160),crowns=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(3.2,1),M(0x284d35,.96),160),td=new THREE.Object3D();let tn=0;
-for(let x=-100;x<=100;x+=13)for(let z=-80;z<=80;z+=13){if(Math.abs(x)<78&&Math.abs(z)<61||tn>=160)continue;const px=x+Math.sin(x*3+z)*3,pz=z+Math.cos(z*2-x)*3;td.position.set(px,1,pz);td.scale.setScalar(1);td.updateMatrix();trunk.setMatrixAt(tn,td.matrix);td.position.set(px,5,pz);td.scale.set(1+Math.sin(tn)*.18,1+Math.cos(tn)*.2,1);td.updateMatrix();crowns.setMatrixAt(tn,td.matrix);tn++}
+// Bowl proportions follow the completed stadium reference: compact rounded rectangle, no athletics track.
+function superPoint(t,rx,rz,p=.78){const c=Math.cos(t),s=Math.sin(t);return [rx*Math.sign(c)*Math.pow(Math.abs(c),p),rz*Math.sign(s)*Math.pow(Math.abs(s),p)]}
+function makePath(rx,rz){const pts=[],cum=[0],N=1200;for(let i=0;i<=N;i++)pts.push(superPoint(i/N*Math.PI*2,rx,rz));for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return {pts,cum,total:cum[N],at(d){d=((d%this.total)+this.total)%this.total;let lo=0,hi=this.cum.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(this.cum[mid]<d)lo=mid+1;else hi=mid}const i=Math.max(1,lo),a=this.cum[i-1],b=this.cum[i],q=(d-a)/(b-a||1),p0=this.pts[i-1],p1=this.pts[i],t0=this.pts[i-2]||p0,t1=this.pts[Math.min(i+1,this.pts.length-1)];return {x:p0[0]+(p1[0]-p0[0])*q,z:p0[1]+(p1[1]-p0[1])*q,tx:t1[0]-t0[0],tz:t1[1]-t0[1]}}}}
+const standRows=32,seatStep=.76,seatGeo=new THREE.BoxGeometry(.52,.22,.42),seatMats=[red,white,black];
+const seatMeshes=seatMats.map(m=>{const im=new THREE.InstancedMesh(seatGeo,m,19000);im.castShadow=!mobile;im.receiveShadow=true;scene.add(im);return im});
+const seatDummy=new THREE.Object3D(),seatCounts=[0,0,0];
+for(let row=0;row<standRows;row++){
+ const rx=59+row*.61,rz=40+row*.53,y=2.1+row*.54,path=makePath(rx,rz),n=Math.floor(path.total/seatStep);
+ for(let i=0;i<n;i++){
+  const p=path.at(i*seatStep+seatStep*.5),yaw=Math.atan2(-p.x,-p.z);
+  seatDummy.position.set(p.x,y,p.z);seatDummy.rotation.set(0,yaw,0);seatDummy.updateMatrix();
+  const sector=Math.abs(p.z)>Math.abs(p.x)?(p.z<0?'G':'B'):(p.x>0?'V':'A');
+  let color=0;
+  if((sector==='G'||sector==='B')&&row>10&&row<25&&i%31<5)color=1;
+  else if((i+row*7)%43===0)color=1;
+  else if((i*3+row)%79===0)color=2;
+  const k=seatCounts[color]++;if(k<seatMeshes[color].count)seatMeshes[color].setMatrixAt(k,seatDummy.matrix);
+ }
+}
+seatMeshes.forEach((m,i)=>{m.count=seatCounts[i];m.instanceMatrix.needsUpdate=true});
+// Tier risers and the continuous concourse band.
+for(let row=0;row<standRows;row++){
+ const rx=59+row*.61,rz=40+row*.53,y=1.95+row*.54;
+ ring(rx*2,rz*2,12,rx*2-1.05,rz*2-1.05,11.3,.22,dark,y);
+}
+ring(158,122,22,148,112,18,.75,concrete,1.15);
+ring(158,122,22,148,112,18,.55,dark,19.5);
+// Main facade: thousands of short horizontal aluminium louvers in warm, muted tones.
+const louverGeo=new THREE.BoxGeometry(2.28,.105,.075);
+const louverMat=new THREE.MeshStandardMaterial({color:0xb1a995,roughness:.38,metalness:.62});
+const louverCount=42*192,louvers=new THREE.InstancedMesh(louverGeo,louverMat,louverCount),ld=new THREE.Object3D();
+let li=0;
+for(let row=0;row<42;row++){
+ const y=2.7+row*.49;
+ for(let i=0;i<192;i++){
+  const a=i/192*Math.PI*2,p=superPoint(a,80,61),q=superPoint(a+.002,80,61),dx=q[0]-p[0],dz=q[1]-p[1];
+  ld.position.set(p[0],y,p[1]);ld.rotation.set(0,Math.atan2(-dz,dx),0);ld.updateMatrix();louvers.setMatrixAt(li,ld.matrix);
+  if(louvers.setColorAt)louvers.setColorAt(li,new THREE.Color().setHSL(.105+(row%4)*.002,.105,.58+((i+row)%5)*.012));
+  li++;
+ }
+}
+louvers.count=li;louvers.instanceMatrix.needsUpdate=true;if(louvers.instanceColor)louvers.instanceColor.needsUpdate=true;scene.add(louvers);
+// Full metal canopy with a broad open centre and radial trusses.
+const roofGlass=new THREE.MeshStandardMaterial({color:0xd9ded8,roughness:.31,metalness:.34,side:THREE.DoubleSide});
+ring(166,130,24,112,76,13,.75,roofMat,25.2);
+ring(162,126,23,114,78,13,.16,roofGlass,26.05);
+const beamMat=M(0x69716e,.4,.72);
+for(let i=0;i<96;i++){const a=i/96*Math.PI*2,rx=Math.cos(a),rz=Math.sin(a);box(.34,.48,34,beamMat,69*rx,25.6,54*rz,Math.atan2(rx,rz));}
+ring(116,80,14,113.5,77.5,13,.22,M(0x252a29,.42,.35),23.6);
+ring(117,81,14,115,79,13,.12,new THREE.MeshBasicMaterial({color:0x9d1830}),23.9);
+// Pitch-facing scoreboards.
+const screenMat=new THREE.MeshStandardMaterial({color:0x111619,emissive:0x101b20,roughness:.28,metalness:.2});
+for(const z of [-1,1]){const screen=new THREE.Mesh(new THREE.PlaneGeometry(17,5.8),screenMat);screen.position.set(0,18.3,z*48);if(z>0)screen.rotation.y=Math.PI;scene.add(screen);}
+const roofLight=new THREE.PointLight(0xffe7c7,55,125);roofLight.position.set(-18,37,8);scene.add(roofLight);
+// Borisova Garden: layered tree canopy around the compact stadium footprint.
+const treeCapacity=300,trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.38,5.2,7),M(0x514638,.96),treeCapacity);
+const crowns=new THREE.InstancedMesh(new THREE.SphereGeometry(3.5,9,7),M(0x294a34,.98),treeCapacity),td=new THREE.Object3D();
+let tn=0;
+for(let x=-126;x<=126;x+=12)for(let z=-96;z<=96;z+=12){
+ if(Math.abs(x)<84&&Math.abs(z)<65||tn>=treeCapacity)continue;
+ const px=x+Math.sin(x*2.7+z)*3,pz=z+Math.cos(z*2.1-x)*3;
+ td.position.set(px,2.4,pz);td.scale.set(1,1,1);td.rotation.set(0,0,0);td.updateMatrix();trunk.setMatrixAt(tn,td.matrix);
+ td.position.set(px,7.2,pz);td.scale.set(1+Math.sin(tn)*.18,1+Math.cos(tn*.7)*.14,1+Math.sin(tn*.3)*.12);td.updateMatrix();crowns.setMatrixAt(tn,td.matrix);tn++;
+}
 trunk.count=tn;crowns.count=tn;scene.add(trunk,crowns);
-const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.065;controls.minDistance=42;controls.maxDistance=250;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,8,0);controls.rotateSpeed=mobile?.58:.8;controls.zoomSpeed=.8;
-const views={home:[[132,112,148],[0,9,0],'Общ изглед','Поглед към цялата стадионна конструкция, покрива и терена.'],top:[[4,205,8],[0,0,0],'Изглед отгоре','Поглед към формата на трибуните и покривната конструкция.'],field:[[3,27,83],[0,8,0],'Към терена','Поглед от южната страна към игрището и отсрещните трибуни.'],A:[[-91,30,0],[-8,12,0],'Сектор А','Главната трибуна и основните обслужващи пространства.'],B:[[0,30,86],[0,10,0],'Сектор Б','Южната трибуна с отделена зона за гостуващите привърженици.'],V:[[91,30,0],[8,10,0],'Сектор В','Източната трибуна по дължината на терена.'],G:[[0,30,-86],[0,10,0],'Сектор Г','Северната трибуна зад вратата.']};let move=null;
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.065;controls.minDistance=42;controls.maxDistance=250;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,11,0);controls.rotateSpeed=mobile?.58:.8;controls.zoomSpeed=.8;
+const views={home:[[116,76,126],[0,11,0],'Общ изглед','Поглед към цялата стадионна конструкция, покрива и терена.'],top:[[4,205,8],[0,0,0],'Изглед отгоре','Поглед към формата на трибуните и покривната конструкция.'],field:[[3,27,83],[0,8,0],'Към терена','Поглед от южната страна към игрището и отсрещните трибуни.'],A:[[-84,26,0],[-8,12,0],'Сектор А','Главната трибуна и основните обслужващи пространства.'],B:[[0,26,82],[0,10,0],'Сектор Б','Южната трибуна с отделена зона за гостуващите привърженици.'],V:[[84,26,0],[8,10,0],'Сектор В','Източната трибуна по дължината на терена.'],G:[[0,26,-82],[0,10,0],'Сектор Г','Северната трибуна зад вратата.']};let move=null;
 function go(id){const v=views[id]||views.home;move={t:performance.now(),from:camera.position.clone(),to:new THREE.Vector3(...v[0]),ft:controls.target.clone(),tt:new THREE.Vector3(...v[1])};document.querySelector('#title').textContent=v[2];document.querySelector('#desc').textContent=v[3];document.querySelectorAll('[data-sector]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sector===id))}
 document.querySelector('#home').onclick=()=>go('home');document.querySelector('#top').onclick=()=>go('top');document.querySelector('#field').onclick=()=>go('field');document.querySelectorAll('[data-sector]').forEach(b=>b.onclick=()=>go(b.dataset.sector));canvas.ondblclick=()=>go('home');
 let w=0,h=0;const ro=new ResizeObserver(()=>{const nw=stage.clientWidth,nh=stage.clientHeight;if(!nw||!nh||nw===w&&nh===h)return;w=nw;h=nh;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()});ro.observe(stage);
