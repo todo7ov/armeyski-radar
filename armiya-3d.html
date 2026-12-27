@@ -82,7 +82,7 @@ const facadePath=makePath(84,68),ribCount=220;
 const beamMat=new THREE.MeshStandardMaterial({color:0x777d7c,roughness:.31,metalness:.78});
 const ribGeo=new THREE.CylinderGeometry(.105,.14,1,7),ribMeshes=new THREE.InstancedMesh(ribGeo,beamMat,ribCount*2);
 const girderGeo=new THREE.CylinderGeometry(.075,.075,1,6),girderMeshes=new THREE.InstancedMesh(girderGeo,beamMat,ribCount*7);
-const braceGeo=new THREE.CylinderGeometry(.055,.055,1,6),braceMeshes=new THREE.InstancedMesh(braceGeo,beamMat,220);
+const braceGeo=new THREE.CylinderGeometry(.055,.055,1,6),braceMeshes=new THREE.InstancedMesh(braceGeo,beamMat,440);
 const frameDummy=new THREE.Object3D(),upAxis=new THREE.Vector3(0,1,0);
 function setBeam(mesh,index,a,b,thick=1){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),dir=new THREE.Vector3().subVectors(vb,va);frameDummy.position.copy(va).add(vb).multiplyScalar(.5);frameDummy.quaternion.setFromUnitVectors(upAxis,dir.clone().normalize());frameDummy.scale.set(thick,dir.length(),thick);frameDummy.updateMatrix();mesh.setMatrixAt(index,frameDummy.matrix)}
 const ribBases=[];
@@ -119,7 +119,7 @@ for(let bay=0;bay<ribCount;bay+=4){
   const y0=.5+level*2.95,y1=y0+2.95;
   const at=(v,y)=>{const f=y<=9.1?(y/9.1):((y-9.1)/9.2);return new THREE.Vector3(v.base.x+(v.top.x-v.base.x)*f,y,v.base.z+(v.top.z-v.base.z)*f)};
   const a0=at(a,y0),a1=at(a,y1),b0=at(b,y0),b1=at(b,y1);
-  if(bi+2<=220){setBeam(braceMeshes,bi++,a0.toArray(),b1.toArray());setBeam(braceMeshes,bi++,b0.toArray(),a1.toArray())}
+  if(bi+2<=440){setBeam(braceMeshes,bi++,a0.toArray(),b1.toArray());setBeam(braceMeshes,bi++,b0.toArray(),a1.toArray())}
  }
 }
 braceMeshes.count=bi;braceMeshes.instanceMatrix.needsUpdate=true;scene.add(braceMeshes);
