@@ -74,23 +74,55 @@ for(let row=0;row<standRows;row++){
  const rx=59+row*.61,rz=40+row*.53,y=1.95+row*.54;
  ring(rx*2,rz*2,12,rx*2-1.05,rz*2-1.05,11.3,.22,dark,y);
 }
-ring(158,122,22,148,112,18,.75,concrete,1.15);
-ring(158,122,22,148,112,18,.55,dark,19.5);
-// Main facade: thousands of short horizontal aluminium louvers in warm, muted tones.
-const louverGeo=new THREE.BoxGeometry(2.28,.17,.075);
-const louverMat=new THREE.MeshStandardMaterial({color:0xb1a995,roughness:.38,metalness:.62});
-const facadePath=makePath(80,61),louverRows=62,louverCount=louverRows*192,louvers=new THREE.InstancedMesh(louverGeo,louverMat,louverCount),ld=new THREE.Object3D();
-let li=0;
-for(let row=0;row<louverRows;row++){
- const y=2.5+row*.34;
- for(let i=0;i<192;i++){
-  const p=facadePath.at(i/192*facadePath.total),dx=p.tx,dz=p.tz;
-  ld.position.set(p.x,y,p.z);ld.rotation.set(0,Math.atan2(-dz,dx),0);ld.updateMatrix();louvers.setMatrixAt(li,ld.matrix);
-  if(louvers.setColorAt)louvers.setColorAt(li,new THREE.Color().setHSL(.105+(row%4)*.002,.105,.58+((i+row)%5)*.012));
-  li++;
+ring(168,136,24,158,126,20,.75,concrete,1.15);
+ring(168,136,24,158,126,20,.55,dark,19.5);
+// Scan-informed facade frame: approximately 570 m perimeter, 18.3 m high, 220 vertical ribs.
+// The scan report describes a lower outward flare and a 1.07 m inward lean above roughly 9 m.
+const facadePath=makePath(84,68),ribCount=220;
+const beamMat=new THREE.MeshStandardMaterial({color:0x777d7c,roughness:.31,metalness:.78});
+const ribGeo=new THREE.CylinderGeometry(.105,.14,1,7),ribMeshes=new THREE.InstancedMesh(ribGeo,beamMat,ribCount*2);
+const girderGeo=new THREE.CylinderGeometry(.075,.075,1,6),girderMeshes=new THREE.InstancedMesh(girderGeo,beamMat,ribCount*7);
+const braceGeo=new THREE.CylinderGeometry(.055,.055,1,6),braceMeshes=new THREE.InstancedMesh(braceGeo,beamMat,220);
+const frameDummy=new THREE.Object3D(),upAxis=new THREE.Vector3(0,1,0);
+function setBeam(mesh,index,a,b,thick=1){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(...b),dir=new THREE.Vector3().subVectors(vb,va);frameDummy.position.copy(va).add(vb).multiplyScalar(.5);frameDummy.quaternion.setFromUnitVectors(upAxis,dir.clone().normalize());frameDummy.scale.set(thick,dir.length(),thick);frameDummy.updateMatrix();mesh.setMatrixAt(index,frameDummy.matrix)}
+const ribBases=[];
+for(let i=0;i<ribCount;i++){
+ const p=facadePath.at(i/ribCount*facadePath.total),t=new THREE.Vector3(p.tx,0,p.tz).normalize(),outward=new THREE.Vector3(t.z,0,-t.x);
+ const base=new THREE.Vector3(p.x,0,p.z).addScaledVector(outward,.34);
+ const mid=new THREE.Vector3(p.x,9.1,p.z);
+ const top=new THREE.Vector3(p.x,18.3,p.z).addScaledVector(outward,-1.07);
+ ribBases.push({base,mid,top,outward});
+ setBeam(ribMeshes,i*2,base.toArray(),mid.toArray());
+ setBeam(ribMeshes,i*2+1,mid.toArray(),top.toArray());
+}
+ribMeshes.instanceMatrix.needsUpdate=true;scene.add(ribMeshes);
+// Seven continuous horizontal ring girders, matching the measured elevation bands.
+let gi=0;
+for(let level=0;level<7;level++){
+ const y=.5+level*2.95;
+ for(let i=0;i<ribCount;i++){
+  const p=facadePath.at(i/ribCount*facadePath.total),q=facadePath.at((i+1)/ribCount*facadePath.total);
+  const inward=level>=3?Math.min(1.07,(y-9.1)/9.2*1.07):0;
+  const t=new THREE.Vector3(p.tx,0,p.tz).normalize(),normal=new THREE.Vector3(t.z,0,-t.x);
+  const t2=new THREE.Vector3(q.tx,0,q.tz).normalize(),normal2=new THREE.Vector3(t2.z,0,-t2.x);
+  const a=new THREE.Vector3(p.x,y,p.z).addScaledVector(normal,-inward);
+  const b=new THREE.Vector3(q.x,y,q.z).addScaledVector(normal2,-inward);
+  setBeam(girderMeshes,gi++,a.toArray(),b.toArray());
  }
 }
-louvers.count=li;louvers.instanceMatrix.needsUpdate=true;if(louvers.instanceColor)louvers.instanceColor.needsUpdate=true;scene.add(louvers);
+girderMeshes.count=gi;girderMeshes.instanceMatrix.needsUpdate=true;scene.add(girderMeshes);
+// Cross-bracing in selected bays; omitted at openings and access gaps to keep the facade legible.
+let bi=0;
+for(let bay=0;bay<ribCount;bay+=4){
+ const a=ribBases[bay],b=ribBases[(bay+4)%ribCount];
+ for(const level of [0,1,2,3]){
+  const y0=.5+level*2.95,y1=y0+2.95;
+  const at=(v,y)=>{const f=y<=9.1?(y/9.1):((y-9.1)/9.2);return new THREE.Vector3(v.base.x+(v.top.x-v.base.x)*f,y,v.base.z+(v.top.z-v.base.z)*f)};
+  const a0=at(a,y0),a1=at(a,y1),b0=at(b,y0),b1=at(b,y1);
+  if(bi+2<=220){setBeam(braceMeshes,bi++,a0.toArray(),b1.toArray());setBeam(braceMeshes,bi++,b0.toArray(),a1.toArray())}
+ }
+}
+braceMeshes.count=bi;braceMeshes.instanceMatrix.needsUpdate=true;scene.add(braceMeshes);
 // Full metal canopy with a broad open centre and radial trusses.
 const roofGlass=new THREE.MeshStandardMaterial({color:0xd9ded8,roughness:.31,metalness:.34,side:THREE.DoubleSide});
 ring(166,130,24,112,76,13,.75,roofMat,25.2);
