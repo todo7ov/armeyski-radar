@@ -12,9 +12,9 @@
 <div class="bottom"><div class="box">Управление: плъзни с пръст или мишка, за да завъртиш. Щипни с два пръста или използвай колелцето, за да приближиш. Двойно докосване връща общия изглед.</div><aside class="box" aria-live="polite"><strong>ИЗБРАНА ГЛЕДНА ТОЧКА</strong><h2 id="title">Общ изглед</h2><span id="desc">Поглед към стадионната конструкция, покрива и терена.</span></aside></div>
 <div class="note">Авторски 3D модел по публичните архитектурни данни на ИПА Архитекти и Главболгарстрой. Това е визуална интерпретация, не официален BIM модел или лазерно сканиране. За първото зареждане е нужна интернет връзка за Three.js.</div></main>
 <script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 try{
+const THREE=await import('three');
+const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
 const canvas=document.querySelector('#scene'),stage=canvas.parentElement,mobile=matchMedia('(max-width:700px)').matches;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x111a15);scene.fog=new THREE.Fog(0x111a15,170,330);
 const camera=new THREE.PerspectiveCamera(42,1,.1,600);camera.position.set(132,112,148);
