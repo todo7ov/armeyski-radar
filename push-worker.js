@@ -246,15 +246,15 @@ export default {
       checkTickets(env),
       checkSeasonCards(env),
       (async () => {
-        const campaignKey = "campaign:games-radar-2026-12-27-v1";
+        const campaignKey = "campaign:daily-quiz-2026-12-28-v1";
         if (await env.SUBSCRIPTIONS.get(campaignKey)) return;
         await sendToAll(env, {
-          title: "Нови игри в Армейския радар!",
-          body: "Изпробвай ги сега!",
-          url: "https://todo7ov.github.io/armeyski-radar/games.html"
+          title: "Време е за дневния куиз!",
+          body: "Провери знанията си за ЦСКА и запази своя streak.",
+          url: "https://todo7ov.github.io/armeyski-radar/quiz.html"
         });
         await env.SUBSCRIPTIONS.put(campaignKey, new Date().toISOString());
-        console.log("One-time games campaign dispatched");
+        console.log("One-time daily quiz campaign dispatched");
       })()
     ]).then(results => results.forEach((result, index) => {
       if (result.status === "rejected") console.error(
