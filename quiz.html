@@ -644,7 +644,24 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
 @media(prefers-reduced-motion:reduce){#radar-boot .boot-halo,#radar-boot .boot-radar:before,#radar-boot .boot-ticket,#radar-boot .boot-radar i{animation:none!important}}
 </style>
 <link rel="stylesheet" href="radar-interactions.css?v=1">
-</head>
+<style id="quiz-streak-styles">
+.quiz-streak{width:min(920px,calc(100% - 32px));margin:0 auto 34px;padding:clamp(18px,3vw,28px);border:1px solid rgba(255,255,255,.15);border-radius:22px;background:linear-gradient(135deg,rgba(95,14,34,.92),rgba(35,9,20,.96));box-shadow:0 18px 48px rgba(0,0,0,.2);color:#fff}
+.streak-summary{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.streak-kicker{font-size:.75rem;letter-spacing:.14em;font-weight:800;color:#ffb5c5}
+.streak-value{display:flex;align-items:baseline;gap:9px;margin-top:3px}.streak-value strong{font-size:clamp(2.6rem,7vw,4rem);line-height:1;font-weight:900;color:#ff7897;font-variant-numeric:tabular-nums}.streak-value span{font-weight:750;font-size:1.05rem}
+.streak-summary p{margin:8px 0 0;color:#e7c5cf}
+.streak-record{min-width:145px;padding:13px 16px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.06)}
+.streak-record span,.streak-record strong{display:block}.streak-record span{font-size:.82rem;color:#e7c5cf}.streak-record strong{margin-top:3px;font-size:1.25rem}
+.streak-history{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.streak-history h3{margin:0 0 12px;font-size:1.1rem}
+#quizHistoryList{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+#quizHistoryList li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);font-size:.9rem}
+#quizHistoryList li strong{font-size:1.05rem;color:#ffb2c2;font-variant-numeric:tabular-nums}
+#quizHistoryList li small{color:#e7c5cf}
+#quizHistoryList li.history-empty{grid-column:1/-1;color:#e7c5cf}
+.history-note{margin:10px 0 0;color:#cdaeb8;font-size:.8rem}
+@media(max-width:520px){.streak-record{width:100%}#quizHistoryList{grid-template-columns:1fr}}
+</style></head>
 <body><div id="radar-boot" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-brand"><span class="boot-halo"></span><img src="icon-192.png" alt=""></div><div class="boot-title">АРМЕЙСКИ РАДАР</div><div class="boot-caption">Сканираме за армейски новини</div><div class="boot-scene"><div class="boot-ticket"><svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><path d="M5 8a5 5 0 0 1 5-5h52a5 5 0 0 1 5 5v6a6 6 0 0 0 0 12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-6a6 6 0 0 0 0-12V8Z" fill="#c8102e" stroke="#ffb5c1" stroke-width="1.5"/><path d="M27 5v34" stroke="#fff9" stroke-width="1.5" stroke-dasharray="3 3"/><path d="m42 15 3 3 6-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-radar"><i></i></div></div><div class="boot-progress"><div class="boot-percent"><span>ЗАРЕЖДАНЕ</span><span id="radar-boot-percent">0%</span></div><div class="boot-progress-line"><i id="radar-boot-fill"></i></div></div></div></div><div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Билетен радар – начална страница"><img src="icon-192.png" alt="Билетен радар"></a><nav class="site-nav" aria-label="Основна навигация"><a href="./" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg><span>Билети</span></a><a href="stadium.html" data-page="stadium"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/></svg><span>Стадионът</span></a><a href="matchday.html" data-page="matchday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>В деня на мача</span></a><a href="games.html" data-page="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5l-1 3a2 2 0 0 1-3.3.8L14 14H10l-2.5 2.8a2 2 0 0 1-3.3-.8l-1-3A4 4 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/></svg><span>Игри</span></a></nav></div></div><script>(()=>{const current=location.pathname.endsWith('/stadium.html')?'stadium':location.pathname.endsWith('/matchday.html')?'matchday':(location.pathname.endsWith('/games.html')||location.pathname.endsWith('/quiz.html'))?'games':'home';const shell=document.querySelector('.site-shell');if(!shell)return;const nav=shell.querySelector('.site-nav');const links=[...nav.querySelectorAll('a')];const index=links.findIndex(a=>(a.dataset.page|| (a.getAttribute('href')==='./'?'home':a.getAttribute('href')==='stadium.html'?'stadium':a.getAttribute('href')==='matchday.html'?'matchday':a.getAttribute('href')==='games.html'?'games':''))===current);links.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const key='armyRadarPersistentNav';document.addEventListener('click',ev=>{const a=ev.target.closest('a[href]');if(!a)return;let target='';try{const p=new URL(a.href,location.href).pathname;target=p.endsWith('/stadium.html')?'stadium':p.endsWith('/matchday.html')?'matchday':(p.endsWith('/games.html')||p.endsWith('/quiz.html'))?'games':(p.endsWith('/')||p.endsWith('/index.html'))?'home':''}catch(e){}if(!target||target===current)return;try{sessionStorage.setItem(key,JSON.stringify({from:index,to:target}))}catch(e){}});let previous=null;try{previous=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key)}catch(e){}if(index<0||!links[index])return;const to=links[index].getBoundingClientRect(),nr=nav.getBoundingClientRect();const marker=document.createElement('span');marker.className='site-nav-indicator';marker.style.left=(to.left-nr.left)+'px';marker.style.top=(to.top-nr.top)+'px';marker.style.width=to.width+'px';marker.style.height=to.height+'px';nav.appendChild(marker);if(!previous||previous.to!==current||!Number.isInteger(previous.from)||previous.from===index||!links[previous.from]||matchMedia('(prefers-reduced-motion: reduce)').matches||!marker.animate)return;const from=links[previous.from].getBoundingClientRect();const anim=marker.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px)',width:from.width+'px',height:from.height+'px'},{transform:'translate(0,0)',width:to.width+'px',height:to.height+'px'}],{duration:570,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});anim.onfinish=()=>{marker.style.transform='none';marker.style.width=to.width+'px';marker.style.height=to.height+'px';anim.cancel()}})();</script>
 <header class="band hero ph" id="top">
 <div class="conductor-bg" aria-hidden="true"><img src="assets/conductor-v2.png" alt=""></div>
@@ -670,7 +687,15 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
 <div class="feedback" id="feedback" aria-live="polite" hidden><strong id="verdict"></strong><p id="explain"></p></div>
 <button class="quiz-next" id="next" type="button" hidden>Продължи напред</button>
 <div id="result" class="quiz-result" aria-live="polite" hidden></div>
-</div></div><p class="note">Резултатът се запазва на това устройство за деня.</p></div></section></main>
+</div></div>
+<section class="quiz-streak" id="quizHistory" aria-label="Дневна серия и предишни резултати">
+  <div class="streak-summary">
+    <div><div class="streak-kicker">ТВОЯТА ДНЕВНА СЕРИЯ</div><div class="streak-value"><strong id="streakCount">0</strong> <span>дни поред</span></div><p id="streakHint">Завърши днешния куиз, за да започнеш серията.</p></div>
+    <div class="streak-record"><span>Най-добра серия</span><strong id="bestStreak">0 дни</strong></div>
+  </div>
+  <div class="streak-history"><h3>Предишни резултати</h3><ol id="quizHistoryList"><li class="history-empty">Все още няма завършени куизове.</li></ol><p class="history-note">Историята се пази на това устройство.</p></div>
+</section>
+<p class="note">Резултатът се запазва на това устройство за деня.</p></div></section></main>
 <footer class="band"><div class="wrap"><p>Неофициална фенска страница. Не е свързана с ПФК ЦСКА София.</p></div><nav class="radar-legal-links" aria-label="Правна информация" style="display:flex;flex-wrap:wrap;gap:12px;margin:18px auto 0;width:min(1240px,calc(100% - 32px));font-size:14px"><a href="privacy.html">Поверителност</a><a href="terms.html">Условия и отказ от отговорност</a></nav></footer>
 <script src="quiz-data.js"></script><script>
 (function(){
@@ -782,10 +807,48 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
   $("answers").querySelectorAll(".answer").forEach(el=>el.classList.add("locked"));
   updateJokers();
  }
+ const HISTORY_KEY="armyQuizHistory:v1";
+ function readHistory(){
+  try{
+   const value=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+   return Array.isArray(value)?value.filter(item=>item&&/^\d{4}-\d{2}-\d{2}$/.test(item.date)&&Number.isFinite(item.percent)&&Number.isFinite(item.score)):[];
+  }catch(e){return [];}
+ }
+ function renderHistory(history=readHistory()){
+  const byDate=new Map(history.map(item=>[item.date,item]));
+  const dayNumber=value=>Math.floor(Date.parse(value+"T00:00:00Z")/86400000);
+  const todayNumber=dayNumber(dayKey);
+  let cursor=byDate.has(dayKey)?todayNumber:todayNumber-1,streak=0;
+  while(byDate.has(new Date(cursor*86400000).toISOString().slice(0,10))){streak++;cursor--;}
+  let best=0,current=0,previous=null;
+  [...byDate.keys()].sort().forEach(date=>{
+   const n=dayNumber(date);current=previous!==null&&n===previous+1?current+1:1;best=Math.max(best,current);previous=n;
+  });
+  $("streakCount").textContent=String(streak);
+  $("bestStreak").textContent=best+" "+(best===1?"ден":"дни");
+  $("streakHint").textContent=byDate.has(dayKey)?"Днешният куиз е завършен. Утре продължи серията!":streak?"Завърши днешния куиз, за да продължиш серията.":"Завърши дневния куиз, за да започнеш серията.";
+  const list=$("quizHistoryList");list.replaceChildren();
+  const recent=[...history].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7);
+  if(!recent.length){const empty=document.createElement("li");empty.className="history-empty";empty.textContent="Все още няма завършени куизове.";list.append(empty);return;}
+  recent.forEach(item=>{
+   const li=document.createElement("li"),date=document.createElement("span"),score=document.createElement("strong"),detail=document.createElement("small");
+   date.textContent=new Intl.DateTimeFormat("bg-BG",{day:"numeric",month:"short"}).format(new Date(item.date+"T12:00:00"));
+   score.textContent=item.percent+"%";detail.textContent=item.score+"/10";
+   li.append(date,score,detail);list.append(li);
+  });
+ }
+ function recordResult(score,percent){
+  const history=readHistory(),existing=history.find(item=>item.date===dayKey);
+  if(!existing)history.push({date:dayKey,score,percent});
+  history.sort((a,b)=>a.date.localeCompare(b.date));
+  try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(-365)));}catch(e){}
+  renderHistory(history);
+ }
  function finish(){
   soundEffect("finish");
   const score=questions.reduce((sum,q,i)=>sum+(state.answers[i]!==null&&state.answers[i]===q.correct?1:0),0);
   const percent=Math.round(score/10*100);
+  recordResult(score,percent);
   $("quiz").hidden=true;$("feedback").hidden=true;$("next").hidden=true;$("lifelines").hidden=true;$("jokerHint").hidden=true;
   $("counter").textContent="КУИЗЪТ Е ЗАВЪРШЕН";$("progressFill").style.width="100%";$("result").hidden=false;$("result").replaceChildren();
   const title=document.createElement("strong");title.textContent="Твоят резултат";
@@ -798,6 +861,7 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
  $("hint").addEventListener("click",useHint);
  $("skip").addEventListener("click",useSkip);
  $("next").addEventListener("click",()=>{if(!answered())return;soundEffect("next");state.index++;save();render();});
+ renderHistory();
  render();
 })();
 </script>
