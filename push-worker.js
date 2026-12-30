@@ -55,14 +55,25 @@ async function vapid(env) {
   };
 }
 
-async function sendToAll(env, message) {
+async function sendToAll(env, message, campaignKey) {
   const vapidKeys = await vapid(env);
   let cursor;
+  let total = 0;
   let sent = 0;
   let removed = 0;
+  let failed = 0;
+  let skipped = 0;
   do {
     const page = await env.SUBSCRIPTIONS.list({ prefix: "sub:", cursor, limit: 100 });
     for (const key of page.keys) {
+      total++;
+      const deliveryKey = campaignKey
+        ? "delivery:" + campaignKey + ":" + key.name.slice(4)
+        : null;
+      if (deliveryKey && await env.SUBSCRIPTIONS.get(deliveryKey)) {
+        skipped++;
+        continue;
+      }
       const raw = await env.SUBSCRIPTIONS.get(key.name);
       if (!raw) continue;
       try {
@@ -77,22 +88,44 @@ async function sendToAll(env, message) {
         if (result.kind === "gone") {
           await env.SUBSCRIPTIONS.delete(key.name);
           removed++;
+          if (deliveryKey) await env.SUBSCRIPTIONS.put(deliveryKey, "gone");
         } else {
           sent++;
+          if (deliveryKey) await env.SUBSCRIPTIONS.put(deliveryKey, new Date().toISOString());
         }
       } catch (error) {
         const status = Number(error?.status || error?.response?.status || 0);
         if (status === 404 || status === 410 || error?.name === "InvalidInputError") {
           await env.SUBSCRIPTIONS.delete(key.name);
           removed++;
+          if (deliveryKey) await env.SUBSCRIPTIONS.put(deliveryKey, "gone");
         } else {
+          failed++;
           console.error("Push send failed", status, String(error));
         }
       }
     }
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
-  console.log("Push delivery", { sent, removed });
+  const summary = { campaignKey: campaignKey || null, total, sent, removed, failed, skipped };
+  console.log("Push delivery", summary);
+  return summary;
+}
+
+async function runCampaign(env, campaignKey, message) {
+  const startedAt = await env.SUBSCRIPTIONS.get(campaignKey);
+  if (startedAt && Date.now() - Date.parse(startedAt) > 24 * 60 * 60 * 1000) {
+    return;
+  }
+  if (!startedAt) await env.SUBSCRIPTIONS.put(campaignKey, new Date().toISOString());
+  const result = await sendToAll(env, message, campaignKey);
+  console.log("Push campaign progress", {
+    campaignKey,
+    sent: result.sent,
+    failed: result.failed,
+    skipped: result.skipped,
+    total: result.total
+  });
 }
 
 
@@ -245,28 +278,16 @@ export default {
     ctx.waitUntil(Promise.allSettled([
       checkTickets(env),
       checkSeasonCards(env),
-      (async () => {
-        const campaignKey = "campaign:daily-quiz-2026-12-30-v2";
-        if (await env.SUBSCRIPTIONS.get(campaignKey)) return;
-        await sendToAll(env, {
-          title: "Време е за дневния куиз!",
-          body: "Провери знанията си за ЦСКА и запази своя streak.",
-          url: "https://todo7ov.github.io/armeyski-radar/quiz.html"
-        });
-        await env.SUBSCRIPTIONS.put(campaignKey, new Date().toISOString());
-        console.log("One-time daily quiz campaign dispatched");
-      })(),
-      (async () => {
-        const campaignKey = "campaign:season-cards-2026-12-30-v2";
-        if (await env.SUBSCRIPTIONS.get(campaignKey)) return;
-        await sendToAll(env, {
-          title: "Виж абонаментните карти!",
-          body: "Провери актуалната информация за абонаментните карти за сезон 2026/27 в Армейския радар.",
-          url: "https://todo7ov.github.io/armeyski-radar/season-cards.html"
-        });
-        await env.SUBSCRIPTIONS.put(campaignKey, new Date().toISOString());
-        console.log("Second one-time season cards campaign dispatched");
-      })()
+      runCampaign(env, "campaign:daily-quiz-2026-12-30-v2", {
+        title: "Време е за дневния куиз!",
+        body: "Провери знанията си за ЦСКА и запази своя streak.",
+        url: "https://todo7ov.github.io/armeyski-radar/quiz.html"
+      }),
+      runCampaign(env, "campaign:season-cards-2026-12-30-v2", {
+        title: "Виж абонаментните карти!",
+        body: "Провери актуалната информация за абонаментните карти за сезон 2026/27 в Армейския радар.",
+        url: "https://todo7ov.github.io/armeyski-radar/season-cards.html"
+      })
     ]).then(results => results.forEach((result, index) => {
       if (result.status === "rejected") console.error(
         ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed"][index],
