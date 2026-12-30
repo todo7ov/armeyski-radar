@@ -257,7 +257,7 @@ export default {
         console.log("One-time daily quiz campaign dispatched");
       })(),
       (async () => {
-        const campaignKey = "campaign:season-cards-2026-12-30-v1";
+        const campaignKey = "campaign:season-cards-2026-12-30-v2";
         if (await env.SUBSCRIPTIONS.get(campaignKey)) return;
         await sendToAll(env, {
           title: "Виж абонаментните карти!",
@@ -265,11 +265,11 @@ export default {
           url: "https://todo7ov.github.io/armeyski-radar/season-cards.html"
         });
         await env.SUBSCRIPTIONS.put(campaignKey, new Date().toISOString());
-        console.log("One-time season cards campaign dispatched");
+        console.log("Second one-time season cards campaign dispatched");
       })()
     ]).then(results => results.forEach((result, index) => {
       if (result.status === "rejected") console.error(
-        ["Ticket check failed", "Season card check failed", "Games campaign failed"][index],
+        ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed"][index],
         String(result.reason)
       );
     })));
