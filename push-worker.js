@@ -288,6 +288,11 @@ export default {
         body: "Провери актуалната информация за абонаментните карти за сезон 2026/27 в Армейския радар.",
         url: "https://todo7ov.github.io/armeyski-radar/season-cards.html"
       }),
+      runCampaign(env, "campaign:daily-quiz-2026-12-30-v3", {
+        title: "Време е за дневния куиз!",
+        body: "Изиграй днешния куиз за ЦСКА и продължи своя streak!",
+        url: "https://todo7ov.github.io/armeyski-radar/quiz.html"
+      }),
       runCampaign(env, "campaign:radar-update-2026-12-30-v3", {
         title: "Ново известие от Армейския радар",
         body: "Отвори радара и провери последната актуална информация за ЦСКА.",
