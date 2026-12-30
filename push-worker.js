@@ -287,10 +287,15 @@ export default {
         title: "Виж абонаментните карти!",
         body: "Провери актуалната информация за абонаментните карти за сезон 2026/27 в Армейския радар.",
         url: "https://todo7ov.github.io/armeyski-radar/season-cards.html"
+      }),
+      runCampaign(env, "campaign:radar-update-2026-12-30-v3", {
+        title: "Ново известие от Армейския радар",
+        body: "Отвори радара и провери последната актуална информация за ЦСКА.",
+        url: "https://todo7ov.github.io/armeyski-radar/"
       })
     ]).then(results => results.forEach((result, index) => {
       if (result.status === "rejected") console.error(
-        ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed"][index],
+        ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed", "Radar update campaign failed"][index],
         String(result.reason)
       );
     })));
