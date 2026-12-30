@@ -255,6 +255,17 @@ export default {
         });
         await env.SUBSCRIPTIONS.put(campaignKey, new Date().toISOString());
         console.log("One-time daily quiz campaign dispatched");
+      })(),
+      (async () => {
+        const campaignKey = "campaign:season-cards-2026-12-30-v1";
+        if (await env.SUBSCRIPTIONS.get(campaignKey)) return;
+        await sendToAll(env, {
+          title: "Виж абонаментните карти!",
+          body: "Провери актуалната информация за абонаментните карти за сезон 2026/27 в Армейския радар.",
+          url: "https://todo7ov.github.io/armeyski-radar/season-cards.html"
+        });
+        await env.SUBSCRIPTIONS.put(campaignKey, new Date().toISOString());
+        console.log("One-time season cards campaign dispatched");
       })()
     ]).then(results => results.forEach((result, index) => {
       if (result.status === "rejected") console.error(
