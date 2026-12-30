@@ -246,7 +246,7 @@ export default {
       checkTickets(env),
       checkSeasonCards(env),
       (async () => {
-        const campaignKey = "campaign:daily-quiz-2026-12-28-v1";
+        const campaignKey = "campaign:daily-quiz-2026-12-30-v2";
         if (await env.SUBSCRIPTIONS.get(campaignKey)) return;
         await sendToAll(env, {
           title: "Време е за дневния куиз!",
