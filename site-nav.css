@@ -40,8 +40,8 @@ html.radar-skip-boot #radar-boot{display:none!important;visibility:hidden!import
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:radarFadeOut .34s cubic-bezier(.22,.7,.25,1) both;mix-blend-mode:normal;}
 ::view-transition-new(root){animation:radarFadeIn .34s cubic-bezier(.22,.7,.25,1) both;mix-blend-mode:normal;}
-@keyframes radarFadeOut{from{opacity:1}to{opacity:0}}to{opacity:0}}
-@keyframes radarFadeIn{from{opacity:0}to{opacity:1}}to{opacity:1}}
+@keyframes radarFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes radarFadeIn{from{opacity:0}to{opacity:1}}
 ::view-transition-group(root){animation-duration:.34s}
 @media(prefers-reduced-motion:reduce){
  ::view-transition-old(root),::view-transition-new(root),::view-transition-group(root){animation:none!important}
