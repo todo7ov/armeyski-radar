@@ -1,9 +1,9 @@
 // Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение.
-const CACHE = "radar-v50";
+const CACHE = "radar-v51";
 const NEW = "/armeyski-radar/";
 const SHELL = ["./", "index.html", "stadium.html", "matchday.html", "manifest.webmanifest", "data.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "fan-widgets.js", "quiz.html", "quiz-data.js", "quiz-series-2027.js", "news.html", "games.html", "site-nav.css", "site-nav.js", "radar-interactions.js", "stadium-gallery.css", "stadium-gallery.js", "news-feed.json"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(path => new Request(new URL(path, self.location.href), {cache: "reload"})))).then(() => self.skipWaiting())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("radar-v") && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const request = e.request;
   const u = new URL(request.url);
@@ -30,7 +30,12 @@ self.addEventListener("fetch", e => {
     const refreshable = /\.(?:css|js|html)$/.test(u.pathname) || u.pathname.endsWith("/");
     if (refreshable) {
       try {
-        const response = await fetch(request);
+        // Revalidate HTML, CSS and scripts even when a phone has a fresh HTTP cache entry.
+        const response = await fetch(request, {cache: "no-cache"});
+        if (!response.ok && response.status >= 500) {
+          const fallback = await cache.match(cacheKey);
+          if (fallback) return fallback;
+        }
         if (response.ok) await cache.put(cacheKey, response.clone());
         return response;
       } catch (error) {
@@ -58,4 +63,3 @@ self.addEventListener("notificationclick", e => {
   const url = (e.notification.data && e.notification.data.url) || NEW;
   e.waitUntil(self.clients.openWindow(url));
 });
-
