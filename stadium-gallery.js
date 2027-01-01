@@ -11,7 +11,7 @@
   "https://commons.wikimedia.org/wiki/Special:FilePath/CSKA_Sofia,_31-10-2026.jpg?width=1600",
   "https://commons.wikimedia.org/wiki/Special:FilePath/New_Bulgarian_Army_Stadium_31-10-2026.jpg?width=1600",
   "https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Substitutes'_bench,_\\"Bulgarian_Army\\"_Stadium,_Sofia,_Bulgaria.jpg?width=1600"
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Substitutes'_bench,_%22Bulgarian_Army%22_Stadium,_Sofia,_Bulgaria.jpg?width=1600"
  ];
  const path=location.pathname.toLowerCase();
  const page=path.endsWith('/quiz.html')?'quiz':path.endsWith('/news.html')?'news':path.endsWith('/games.html')?'games':path.endsWith('/stadium.html')?'stadium':path.endsWith('/matchday.html')?'matchday':'home';
