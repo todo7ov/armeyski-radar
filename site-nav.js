@@ -1,8 +1,14 @@
 (()=> {
+ // Older installed copies can still contain the retired match strip.
+ if (["stadium.html", "matchday.html"].includes(location.pathname.split("/").pop())) {
+  const hideLegacyStrip = () => document.querySelectorAll('body > aside.radar-next').forEach(el => { el.style.setProperty('display','none','important'); });
+  hideLegacyStrip();
+  window.addEventListener('pageshow', hideLegacyStrip);
+ }
  const links=[
   {href:"./",id:"home",label:"Билети",icon:'<path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/>'},
-  {href:"stadium.html",id:"stadium",label:"Стадионът",icon:'<ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/>'},
-  {href:"matchday.html",id:"matchday",label:"В деня на мача",icon:'<circle cx="12" cy="12" r="9"/><path d="m14.8 9.2-2 5.6-5.6 2 2-5.6 5.6-2Z"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/>'},
+  {href:"stadium.html?v=51",id:"stadium",label:"Стадионът",icon:'<ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/>'},
+  {href:"matchday.html?v=51",id:"matchday",label:"В деня на мача",icon:'<circle cx="12" cy="12" r="9"/><path d="m14.8 9.2-2 5.6-5.6 2 2-5.6 5.6-2Z"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/>'},
   {href:"quiz.html",id:"quiz",label:"Въпрос на деня",icon:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3"/><path d="M12 17.5h.01"/>'},
   {href:"news.html",id:"news",label:"Новини",icon:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4M16 15h.01"/>'},
   {href:"games.html",id:"games",label:"Игри",icon:'<path d="M7 8h10a4 4 0 0 1 3.8 5l-1 3a2 2 0 0 1-3.3.8L14 14H10l-2.5 2.8a2 2 0 0 1-3.3-.8l-1-3A4 4 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/>'}
