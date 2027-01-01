@@ -17,7 +17,7 @@
  const page=path.endsWith('/quiz.html')?'quiz':path.endsWith('/news.html')?'news':path.endsWith('/games.html')?'games':path.endsWith('/stadium.html')?'stadium':path.endsWith('/matchday.html')?'matchday':'home';
  document.body.dataset.radarPage=page;
  // Each section has a dedicated photo set. The ticket home deliberately has no background photo.
- const pools={home:[],stadium:[10,1,3],matchday:[7,5,4],quiz:[0,2,6],news:[3,4,9],games:[6,11,8]};
+ const pools={home:[],stadium:[10,1,8],matchday:[7,5],quiz:[0,2],news:[3,4],games:[6,11]};
  const pool=pools[page]||[];
  let previous=-1;
  try{const saved=sessionStorage.getItem("radar:last-photo:"+page);previous=saved===null?-1:Number(saved);}catch(_){}
