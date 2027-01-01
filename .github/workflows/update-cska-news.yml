@@ -1,5 +1,8 @@
 name: Update CSKA news feed
 on:
+  push:
+    paths:
+      - ".github/workflows/update-cska-news.yml"
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
