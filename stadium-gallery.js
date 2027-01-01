@@ -31,13 +31,13 @@
   const layer=document.createElement('div');layer.className='radar-photo-rotator';layer.setAttribute('aria-hidden','true');
   sequence.forEach((index,i)=>{
    const img=document.createElement('img');img.src=photos[index];img.alt='';img.decoding='async';
-   if(i===0)img.fetchPriority='high';else if(i>2)img.loading='lazy';
+   if(i===0){img.fetchPriority="high";img.loading="eager";}else if(i<4){img.fetchPriority="auto";img.loading="eager";}else{img.loading="lazy";}
    img.style.setProperty('--photo-index',i);layer.append(img);
   });
   host.prepend(layer);
  };
  const hero=document.querySelector('header.hero,header.band.hero,header.ph,.hero');
- if(hero)makeRotator(hero);
+ if(hero&&page!=="home")makeRotator(hero);
  document.querySelectorAll('.slides').forEach(slides=>makeRotator(slides.parentElement));
  // Keep the conductor attached to the match ticket instead of floating in the hero.
  const conductor=document.querySelector('.conductor-bg');
