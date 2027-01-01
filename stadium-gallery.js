@@ -16,6 +16,7 @@
  const path=location.pathname.toLowerCase();
  const page=path.endsWith('/quiz.html')?'quiz':path.endsWith('/news.html')?'news':path.endsWith('/games.html')?'games':path.endsWith('/stadium.html')?'stadium':path.endsWith('/matchday.html')?'matchday':'home';
  document.body.dataset.radarPage=page;
+ const main=document.querySelector('main');if(main)main.style.setProperty('background','transparent','important');
  // Each section, including tickets, has its own CSKA photo rotation.
  const pools={home:[8,9,10],stadium:[10,1,8],matchday:[7,5],quiz:[0,2],news:[3,4],games:[6,11]};
  const pool=pools[page]||[];
