@@ -26,3 +26,16 @@ body[data-radar-page="news"] .story.feature{background:linear-gradient(145deg,rg
 body[data-radar-page="games"] .hero{background:linear-gradient(125deg,#ef536a,#c8102e 58%,#a90827)!important;color:#fff}
 body[data-radar-page="games"] .hero .radar-photo-rotator:after{background:linear-gradient(110deg,rgba(200,16,46,.78),rgba(231,47,77,.55)),linear-gradient(0deg,rgba(95,0,18,.28),transparent 75%)}
 body[data-radar-page="games"] .pinned-game{border-color:rgba(200,16,46,.45);box-shadow:0 16px 40px rgba(200,16,46,.13)}
+
+/* Force the light CSKA-red palette on News and Games, regardless of saved theme. */
+html:has(body[data-radar-page="news"]),html:has(body[data-radar-page="games"]){color-scheme:light!important;background:#fff3f4!important}
+body[data-radar-page="news"],body[data-radar-page="games"]{background:#fff3f4!important;background-color:#fff3f4!important;color:#281014!important}
+body[data-radar-page="news"] main,body[data-radar-page="games"] main{color:#281014!important}
+body[data-radar-page="games"] .game,body[data-radar-page="games"] .pinned-game{background:linear-gradient(145deg,#fff,#ffe9ed)!important;border:1px solid rgba(200,16,46,.18)!important;color:#281014!important;box-shadow:0 14px 36px rgba(120,0,24,.09),inset 0 1px 0 #fff!important}
+body[data-radar-page="games"] .pinned-game{border:2px solid rgba(200,16,46,.42)!important}
+body[data-radar-page="games"] .game-intro,body[data-radar-page="games"] .slot label,body[data-radar-page="games"] .lineup-count,body[data-radar-page="games"] .status,body[data-radar-page="games"] .directions{color:#765d61!important}
+body[data-radar-page="games"] .clue-box,body[data-radar-page="games"] .scorebox{background:#fff0f2!important;color:#281014!important;border-color:rgba(200,16,46,.14)!important}
+body[data-radar-page="games"] .option,body[data-radar-page="games"] select{background:#fff!important;color:#281014!important;border-color:rgba(200,16,46,.2)!important}
+body[data-radar-page="games"] .hero,body[data-radar-page="news"] .hero{background:linear-gradient(125deg,#ef536a,#c8102e 58%,#a90827)!important;color:#fff!important}
+body[data-radar-page="news"] .story{background:linear-gradient(145deg,#fff,#fff0f2)!important;color:#281014!important;border-color:rgba(200,16,46,.16)!important}
+body[data-radar-page="news"] .story p,body[data-radar-page="news"] .disclaimer{color:#765d61!important}
