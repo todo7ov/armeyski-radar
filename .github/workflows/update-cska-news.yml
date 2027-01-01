@@ -37,6 +37,8 @@ jobs:
               "ЦСКА София футбол новини",
               "стадион Българска армия ЦСКА"
           ]
+          allowed_sources = ("бгнес", "sportal", "арена спорт", "football24", "btv", "бта", "bta", "dir.bg", "бнт", "topsport", "gong", "стандарт", "sportlive", "90min", "90 минути", "lupa", "fakti", "novsport", "bnr", "dsport", "бпфл", "bpfl")
+          cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=45)
           collected = {}
           for query in queries:
               params = urllib.parse.urlencode({"q": query, "hl": "bg", "gl": "BG", "ceid": "BG:bg"})
@@ -52,17 +54,22 @@ jobs:
                       desc = re.sub(r"\s+", " ", desc).strip()
                       source_node = item.find("source")
                       source = (source_node.text or "Медия").strip() if source_node is not None else "Медия"
+                      if not any(token in source.lower() for token in allowed_sources):
+                          continue
                       pub = item.findtext("pubDate") or ""
                       try:
                           dt = email.utils.parsedate_to_datetime(pub)
-                          date_iso = dt.astimezone(datetime.timezone.utc).isoformat()
+                          dt = dt.astimezone(datetime.timezone.utc)
+                          if dt < cutoff:
+                              continue
+                          date_iso = dt.isoformat()
                           date_label = dt.astimezone(datetime.timezone(datetime.timedelta(hours=2))).strftime("%d.%m.%Y %H:%M")
                       except Exception:
                           date_iso, date_label = "", ""
                       if not title or not link.startswith("http"):
                           continue
                       low = (title + " " + desc).lower()
-                      if any(word in low for word in ("трансфер", "привлича", "напуска", "продава", "подсил", "лапоухов", "цварц", "селекц")):
+                      if any(word in low for word in ("трансфер", "привлича", "напуска", "продава", "продаде", "подсил", "лапоухов", "цварц", "zwarts", "парма", "селекц", "оферта", "интерес към")):
                           kind = "transfer"
                       elif any(word in low for word in ("стадион", "армия", "музей", "трибуна")):
                           kind = "stadium"
@@ -74,7 +81,7 @@ jobs:
                   print("RSS source failed:", query, str(exc))
           merged = {}
           for item in old_items + list(collected.values()):
-              if isinstance(item, dict) and item.get("title") and item.get("link"):
+              if isinstance(item, dict) and item.get("title") and item.get("link") and any(token in str(item.get("source", "")).lower() for token in allowed_sources):
                   merged[item["link"]] = item
           items = sorted(merged.values(), key=lambda x: x.get("published", ""), reverse=True)[:24]
           payload = {"updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "items": items}
