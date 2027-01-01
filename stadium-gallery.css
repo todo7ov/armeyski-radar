@@ -1,0 +1,24 @@
+/* Stadium photo rotation and shared CSKA red visual language. */
+.radar-photo-rotator{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;isolation:isolate}
+.radar-photo-rotator img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;animation:radarPhotoCycle 72s linear infinite;animation-delay:calc(var(--photo-index)*-6s);filter:saturate(1.04) contrast(1.02)}
+.radar-photo-rotator:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(115,0,20,.62),rgba(170,8,35,.48)),linear-gradient(0deg,rgba(20,0,5,.3),transparent 72%);z-index:1}
+@keyframes radarPhotoCycle{0%,7.8%{opacity:1}9%,100%{opacity:0}}
+header.hero,header.ph,.hero{position:relative;isolation:isolate}
+header.hero>:not(.radar-photo-rotator),header.ph>:not(.radar-photo-rotator),.hero>:not(.radar-photo-rotator){position:relative;z-index:2}
+.slides{display:none!important}
+body[data-radar-page="quiz"] .hero .radar-photo-rotator:after{background:linear-gradient(110deg,rgba(94,0,14,.5),rgba(180,12,42,.35)),linear-gradient(0deg,rgba(30,0,8,.35),transparent 75%)}
+body[data-radar-page="news"]{background:#fff3f4!important;color:#281014}
+body[data-radar-page="news"]:before,body[data-radar-page="news"]:after{display:none!important}
+body[data-radar-page="news"] .hero{background:linear-gradient(125deg,#ef536a,#c8102e 58%,#a90827)!important;color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+body[data-radar-page="news"] .hero .radar-photo-rotator:after{background:linear-gradient(110deg,rgba(200,16,46,.76),rgba(231,47,77,.55))}
+body[data-radar-page="news"] main{color:#281014}
+body[data-radar-page="news"] .story{background:rgba(255,255,255,.82)!important;border:1px solid rgba(200,16,46,.14)!important;color:#281014;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:0 12px 34px rgba(120,0,24,.09),inset 0 1px 0 #fff}
+body[data-radar-page="news"] .story p,body[data-radar-page="news"] .disclaimer{color:#765d61}
+body[data-radar-page="news"] .story h2,body[data-radar-page="news"] .section-title{color:#8e0716}
+body[data-radar-page="news"] .filter{background:rgba(255,255,255,.8);border-color:rgba(200,16,46,.18);color:#8e0716}
+body[data-radar-page="news"] .filter.active{background:#c8102e;color:#fff;border-color:#c8102e}
+body[data-radar-page="news"] .story.feature{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,232,236,.92))!important;border-color:rgba(200,16,46,.35)!important}
+.radar-story-reveal{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px);transition:opacity .62s cubic-bezier(.2,.7,.25,1),transform .62s cubic-bezier(.2,.7,.25,1),filter .62s ease;transition-delay:calc(var(--story-order)*45ms)}
+.radar-story-reveal.is-visible{opacity:1;transform:none;filter:none}
+.radar-story-reveal:hover{transform:translateY(-4px);transition-delay:0ms}
+@media(prefers-reduced-motion:reduce){.radar-photo-rotator img{animation:none!important;opacity:0}.radar-photo-rotator img:first-child{opacity:1}.radar-story-reveal{opacity:1;transform:none;filter:none;transition:none}}
