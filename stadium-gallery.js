@@ -16,8 +16,8 @@
  const path=location.pathname.toLowerCase();
  const page=path.endsWith('/quiz.html')?'quiz':path.endsWith('/news.html')?'news':path.endsWith('/games.html')?'games':path.endsWith('/stadium.html')?'stadium':path.endsWith('/matchday.html')?'matchday':'home';
  document.body.dataset.radarPage=page;
- // Each section has a dedicated photo set. The ticket home deliberately has no background photo.
- const pools={home:[],stadium:[10,1,8],matchday:[7,5],quiz:[0,2],news:[3,4],games:[6,11]};
+ // Each section, including tickets, has its own CSKA photo rotation.
+ const pools={home:[8,9,10],stadium:[10,1,8],matchday:[7,5],quiz:[0,2],news:[3,4],games:[6,11]};
  const pool=pools[page]||[];
  let previous=-1;
  try{const saved=sessionStorage.getItem("radar:last-photo:"+page);previous=saved===null?-1:Number(saved);}catch(_){}
@@ -37,10 +37,9 @@
   host.prepend(layer);
  };
  const hero=document.querySelector('header.hero,header.band.hero,header.ph,.hero');
- if(page!=="home"&&hero)makeRotator(hero);
+ if(hero)makeRotator(hero);
  if(page!=="home")document.querySelectorAll('.slides').forEach(slides=>makeRotator(slides.parentElement));
- // Never let an old cached rotator reappear on the ticket homepage.
- if(page==="home")document.querySelectorAll('.radar-photo-rotator').forEach(el=>el.remove());
+
  // Reuse the News blur reveal on cards and sections throughout the site.
  const targets=[...document.querySelectorAll('main .rv,main .story,main .game,main .stat,main .card,main .panel,main .photo,main .fan-card')];
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
