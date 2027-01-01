@@ -46,7 +46,7 @@ jobs:
                       title = html.unescape((item.findtext("title") or "").strip())
                       link = (item.findtext("link") or "").strip()
                       desc = html.unescape(re.sub(r"<[^>]+>", " ", item.findtext("description") or ""))
-                      desc = re.sub(r"\\s+", " ", desc).strip()
+                      desc = re.sub(r"\s+", " ", desc).strip()
                       source_node = item.find("source")
                       source = (source_node.text or "Медия").strip() if source_node is not None else "Медия"
                       pub = item.findtext("pubDate") or ""
@@ -75,7 +75,7 @@ jobs:
                   merged[item["link"]] = item
           items = sorted(merged.values(), key=lambda x: x.get("published", ""), reverse=True)[:24]
           payload = {"updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "items": items}
-          target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print("Stored", len(items), "news items; fetched", len(collected), "new feed entries.")
           PY
       - name: Publish changed feed
