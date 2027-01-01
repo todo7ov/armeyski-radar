@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8e0716">
+<title>Новини | Армейски радар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#c8102e;--bg:light-dark(#fff5f5,#120405);--ink:light-dark(#1d0b0d,#fbefef);--mut:light-dark(#755d60,#d4b8ba);--glass:light-dark(rgba(255,255,255,.82),rgba(40,10,14,.72));--line:light-dark(rgba(120,20,30,.14),rgba(255,255,255,.13))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Sofia Sans",system-ui,sans-serif}
+a{color:inherit}.hero{background:radial-gradient(ellipse at 15% 0%,#e82b48 0,transparent 45%),linear-gradient(125deg,#7a0614,#c8102e 55%,#41000b);color:white;padding:28px 18px 38px}
+.wrap{max-width:1050px;margin:auto}.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.nav a{padding:8px 13px;border:1px solid #ffffff55;border-radius:99px;text-decoration:none;background:#ffffff12;font-weight:700}.nav a[aria-current=page]{background:#fff;color:#8e0716}
+h1,h2,h3{font-family:"Sofia Sans Condensed",sans-serif;line-height:1.04;margin:0}h1{font-size:clamp(42px,8vw,76px);font-weight:900} .hero p{max-width:650px;font-size:18px;margin:12px 0 0;color:#ffe9ec}
+main{padding:26px 18px 60px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px}.filter{border:1px solid var(--line);border-radius:99px;padding:9px 15px;background:var(--glass);color:var(--ink);font:700 14px inherit;cursor:pointer}.filter.active{background:var(--red);color:#fff;border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.story{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 34px #65001212;display:flex;flex-direction:column;min-height:230px}.story.feature{grid-column:1/-1;background:linear-gradient(145deg,light-dark(#fff,#301016),light-dark(#ffe8eb,#1d080c));border-color:#c8102e66}.eyebrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}.tag{color:light-dark(#9a0a20,#ff9eac);background:#c8102e16;padding:4px 9px;border-radius:99px}.story h2{font-size:clamp(25px,3vw,34px);font-weight:900;margin-bottom:10px;text-transform:uppercase}.story p{margin:0 0 18px;color:var(--mut);font-size:16px}.story .source{margin-top:auto;display:inline-flex;align-items:center;gap:7px;color:var(--red);font-weight:800;text-decoration:none;border-top:1px solid var(--line);padding-top:14px;width:max-content;max-width:100%}.story .source:hover{text-decoration:underline}.story .source:focus-visible,.nav a:focus-visible,.filter:focus-visible{outline:3px solid var(--red);outline-offset:3px}.empty{display:none;padding:30px;text-align:center;color:var(--mut)}.disclaimer{margin-top:22px;color:var(--mut);font-size:13px}.section-title{font-size:30px;margin:28px 0 14px}.story[hidden]{display:none}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.story.feature{grid-column:auto}.story{min-height:0}.hero{padding-top:20px}}
+</style></head>
+<body>
+<header class="hero"><div class="wrap">
+<nav class="nav" aria-label="Основна навигация"><a href="./">Билети</a><a href="stadium.html">Стадионът</a><a href="matchday.html">В деня на мача</a><a href="quiz.html">Въпрос на деня</a><a href="news.html" aria-current="page">Новини</a></nav>
+<h1>НОВИНИ ОТ ЧЕРВЕНАТА СТРАНА</h1><p>ЦСКА, трансфери, „Българска армия“ и известията от Армейския радар. Всяка публикация води към първоизточника или медията, която я е съобщила.</p>
+</div></header>
+<main class="wrap">
+<div class="toolbar" role="group" aria-label="Филтрирай новините">
+<button class="filter active" data-filter="all">Всички</button><button class="filter" data-filter="transfer">Трансфери</button><button class="filter" data-filter="club">ЦСКА</button><button class="filter" data-filter="stadium">Стадион</button><button class="filter" data-filter="push">Известия от радара</button>
+</div>
+<h2 class="section-title">Последни новини</h2>
+<section class="grid" aria-label="Новини">
+<article class="story feature" data-kind="transfer push">
+<div class="eyebrow"><span class="tag">Трансфер</span><span>1 януари 2027 · Известие от радара</span></div>
+<h2>ЦСКА И ПАРМА СЕ РАЗБРАХА ЗА ЖОЕЛ ЦВАРЦ</h2>
+<p>Фабрицио Романо съобщи за договорка между клубовете за трансфера на нидерландския нападател. Според публикации медицинските прегледи са насрочени за 2 януари. Италианският клуб ще плати 3 млн. евро според Fakti.bg. Сделката е договорена, но към тази публикация медицинските прегледи предстоят.</p>
+<a class="source" href="https://bnrnews.bg/horizont/post/579641/tsska-prodava-zhoel-tsvarts-v-italiya" target="_blank" rel="noopener noreferrer">Източник: БНР · Прочети новината ↗</a>
+</article>
+<article class="story" data-kind="transfer push">
+<div class="eyebrow"><span class="tag">Известие от радара</span><span>1 януари 2027</span></div>
+<h2>ПАРМА С ИНТЕРЕС КЪМ ЦВАРЦ</h2>
+<p>Първоначалната информация на Фабрицио Романо и Матео Морето беше, че нападателят на ЦСКА е предложен на Парма, която търси нов централен нападател.</p>
+<a class="source" href="https://lupa.bg/news/parma-iska-da-izmakne-cvarc-ot-cska_442260news.html" target="_blank" rel="noopener noreferrer">Източник: Lupa.bg · Прочети новината ↗</a>
+</article>
+<article class="story" data-kind="transfer">
+<div class="eyebrow"><span class="tag">Трансфер</span><span>1 януари 2027</span></div>
+<h2>ТРАНСФЕРЪТ Е ЗА 3 МЛН. ЕВРО</h2>
+<p>Fakti.bg съобщава, че Парма и ЦСКА са постигнали договорка за постоянен трансфер на Жоел Цварц за 3 млн. евро. Посочени са и медицински прегледи на 2 януари.</p>
+<a class="source" href="https://fakti.bg/sport/1116556-parma-se-dogovori-s-cska-za-transfera-na-joel-cvarc" target="_blank" rel="noopener noreferrer">Източник: Fakti.bg · Прочети новината ↗</a>
+</article>
+<article class="story" data-kind="stadium club">
+<div class="eyebrow"><span class="tag">Стадион</span><span>31 декември 2026</span></div>
+<h2>ЦСКА: ПРЕЗ 2027-А ЩЕ СЕ ВИДИМ У ДОМА</h2>
+<p>Клубът изпрати годината с послание към феновете и акцентира върху завръщането на отбора на обновения стадион „Българска армия“ и предстоящите емоции на трибуните.</p>
+<a class="source" href="https://www.bta.bg/bg/news/sport/1275883-ot-tsska-kam-fenovete-chakat-ni-novi-veliki-emotsii-i-pametni-pobedi-" target="_blank" rel="noopener noreferrer">Източник: БТА · Прочети новината ↗</a>
+</article>
+<article class="story" data-kind="stadium club">
+<div class="eyebrow"><span class="tag">Стадион</span><span>преди 3 седмици</span></div>
+<h2>ПЪРВА ПОБЕДА НА ОБНОВЕНАТА „БЪЛГАРСКА АРМИЯ“</h2>
+<p>ЦСКА записа първа победа на обновения си стадион срещу Септември. Голът на Жоел Цварц остана исторически момент за новия дом на армейците.</p>
+<a class="source" href="https://www.bta.bg/bg/news/1261784-tsska-postigna-parva-pobeda-na-obnoveniya-stadion-balgarska-armiya-" target="_blank" rel="noopener noreferrer">Източник: БТА · Прочети новината ↗</a>
+</article>
+</section>
+<p class="disclaimer">Бележка: това е фенски информационен раздел, а не официален канал на ЦСКА. Трансферните новини са обозначени според статуса им в цитираните публикации. Новите материали се добавят при редакционно обновяване; страницата не следи сайтове автоматично в реално време.</p>
+</main>
+<script>
+document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===button));
+ const filter=button.dataset.filter;
+ document.querySelectorAll('.story').forEach(card=>{card.hidden=filter!=='all'&&!card.dataset.kind.split(' ').includes(filter)});
+}));
+</script>
+</body></html>
