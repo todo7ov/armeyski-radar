@@ -51,3 +51,23 @@ body[data-radar-page="news"] .story p,body[data-radar-page="news"] .disclaimer{c
 .radar-story-reveal.is-visible{opacity:1;transform:none;filter:none}
 .radar-story-reveal:hover{transform:translateY(-3px);transition-delay:0ms}
 @media(prefers-reduced-motion:reduce){.radar-photo-rotator img{animation:none!important;opacity:0;filter:none;transform:none}.radar-photo-rotator img:first-child{opacity:1}.radar-story-reveal{opacity:1;transform:none;filter:none;transition:none}}
+
+
+/* News: readable light-red cards and a clear fade/defog reveal. */
+body[data-radar-page="news"]{background:#fff3f4!important;color:#281014!important}
+body[data-radar-page="news"] main{color:#281014!important}
+body[data-radar-page="news"] .story,body[data-radar-page="news"] .story.feature{
+ background:linear-gradient(145deg,#fff 0%,#fff5f6 100%)!important;
+ color:#281014!important;border:1px solid rgba(200,16,46,.2)!important;
+ box-shadow:0 14px 34px rgba(120,0,24,.09),inset 0 1px 0 #fff!important;
+}
+body[data-radar-page="news"] .story h2,body[data-radar-page="news"] .section-title{color:#8e0716!important}
+body[data-radar-page="news"] .story p{color:#503b40!important;opacity:1!important}
+body[data-radar-page="news"] .eyebrow,body[data-radar-page="news"] .disclaimer{color:#654e53!important}
+body[data-radar-page="news"] .tag{background:#fce1e5!important;color:#8e0716!important}
+body[data-radar-page="news"] .story .source{color:#b10b29!important;border-color:rgba(200,16,46,.18)!important}
+body[data-radar-page="news"] .filter{background:#fff!important;color:#8e0716!important;border-color:rgba(200,16,46,.22)!important}
+body[data-radar-page="news"] .filter.active{background:#c8102e!important;color:#fff!important}
+body[data-radar-page="news"] .radar-story-reveal{opacity:0;transform:translateY(24px) scale(.985);filter:blur(10px);transition:opacity .78s cubic-bezier(.2,.7,.25,1),transform .78s cubic-bezier(.2,.7,.25,1),filter .78s ease;transition-delay:calc(var(--story-order)*35ms)}
+body[data-radar-page="news"] .radar-story-reveal.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+@media(prefers-reduced-motion:reduce){body[data-radar-page="news"] .radar-story-reveal{opacity:1;transform:none;filter:none;transition:none}}
