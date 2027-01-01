@@ -28,9 +28,10 @@
  const makeRotator=host=>{
   if(!host||host.querySelector(':scope > .radar-photo-rotator')||!sequence.length)return;
   const old=host.querySelector(':scope > .slides');if(old)old.remove();
-  const layer=document.createElement('div');layer.className='radar-photo-rotator';layer.setAttribute('aria-hidden','true');
+  host.style.position='relative';host.style.isolation='isolate';
+  const layer=document.createElement('div');layer.className='radar-photo-rotator';layer.setAttribute('aria-hidden','true');layer.style.cssText='position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none';
   sequence.forEach((index,i)=>{
-   const img=document.createElement('img');img.src=photos[index];img.alt='';img.decoding='async';
+   const img=document.createElement('img');img.src=photos[index];img.alt='';img.decoding='async';img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block';
    if(i===0){img.fetchPriority="high";img.loading="eager";}else if(i===1){img.fetchPriority="high";img.loading="eager";}else{img.loading="lazy";}
    img.style.setProperty('--photo-index',i);layer.append(img);
   });
