@@ -10,22 +10,25 @@
  }
  el("fanPrev").onclick=()=>{if(gallery.length){index=(index+gallery.length-1)%gallery.length;photo()}};
  el("fanNext").onclick=()=>{if(gallery.length){index=(index+1)%gallery.length;photo()}};
- async function update(){
+ function updateOccupancy(d){
+  if(!feed||!d)return;
+  const m=d.match||{};
+  const home=/цска/i.test(m.home||"")&&/българска армия/i.test(m.venue||"")&&!m.postponed&&Date.parse(m.kick)>Date.now();
+  const cap=/лига на конференциите|уефа|шампионска лига|лига европа/i.test(m.comp||"")?feed.capacity.uefa:feed.capacity.league;
+  const n=Number(d.estSold)||0;
+  el("fanFill").style.width="0%";
+  if(home&&n>0){const pct=Math.min(100,Math.round(n/cap*100));el("fanOccupancy").textContent=pct+"% · оценка за продадени билети ("+n.toLocaleString("bg-BG")+" от "+cap.toLocaleString("bg-BG")+")";el("fanFill").style.width=pct+"%";}
+  else if(home){el("fanOccupancy").textContent="Домакинство · няма потвърдена бройка билети.";}
+  else{el("fanOccupancy").textContent="Няма насрочено домакинство на „Българска армия“ с данни за запълване.";}
+}
+async function loadFeed(){
   try{
-   const r=await fetch("widget-feed.json",{cache:"no-cache"});if(!r.ok)throw Error();
-   const fresh=await r.json();if(!fresh.facts.length||!fresh.gallery.length)throw Error();
-   if(!feed||JSON.stringify(feed)!==JSON.stringify(fresh)){feed=fresh;daily();}
-   const dr=await fetch("data.json",{cache:"no-cache"});if(!dr.ok)throw Error();
-   const d=await dr.json(),m=d.match||{};
-   const home=/цска/i.test(m.home||"")&&/българска армия/i.test(m.venue||"")&&!m.postponed&&Date.parse(m.kick)>Date.now();
-   const cap=/лига на конференциите|уефа|шампионска лига|лига европа/i.test(m.comp||"")?feed.capacity.uefa:feed.capacity.league;
-   const n=Number(d.estSold)||0;
-   el("fanFill").style.width="0%";
-   if(home&&n>0){const pct=Math.min(100,Math.round(n/cap*100));el("fanOccupancy").textContent=pct+"% · оценка за продадени билети ("+n.toLocaleString("bg-BG")+" от "+cap.toLocaleString("bg-BG")+")";el("fanFill").style.width=pct+"%";}
-   else if(home){el("fanOccupancy").textContent="Домакинство · няма потвърдена бройка билети.";}
-   else{el("fanOccupancy").textContent="Няма насрочено домакинство на „Българска армия“ с данни за запълване.";}
-  }catch(e){if(!feed)el("dailyFact").textContent="Данните временно не се зареждат.";el("fanOccupancy").textContent="Няма връзка с актуалните данни.";}
- }
- update();
- setInterval(()=>{const now=Math.floor(Date.now()/86400000);if(now!==day){day=now;daily();}update();},60000);
+    const r=await fetch("widget-feed.json");if(!r.ok)throw Error();
+    const fresh=await r.json();if(!fresh.facts.length||!fresh.gallery.length)throw Error();
+    feed=fresh;daily();
+  }catch(e){el("dailyFact").textContent="Данните временно не се зареждат.";}
+}
+window.addEventListener("radar:data-updated",e=>updateOccupancy(e.detail));
+loadFeed();
+ setInterval(()=>{const now=Math.floor(Date.now()/86400000);if(now!==day){day=now;daily();}},60000);
 })();
