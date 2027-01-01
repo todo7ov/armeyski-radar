@@ -1,0 +1,25 @@
+(()=> {
+ const links=[
+  {href:"./",id:"home",label:"Билети",icon:'<path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/>'},
+  {href:"stadium.html",id:"stadium",label:"Стадионът",icon:'<ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/>'},
+  {href:"matchday.html",id:"matchday",label:"В деня на мача",icon:'<circle cx="12" cy="12" r="9"/><path d="m14.8 9.2-2 5.6-5.6 2 2-5.6 5.6-2Z"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/>'},
+  {href:"quiz.html",id:"quiz",label:"Въпрос на деня",icon:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3"/><path d="M12 17.5h.01"/>'},
+  {href:"news.html",id:"news",label:"Новини",icon:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4M16 15h.01"/>'}
+ ];
+ const path=location.pathname.toLowerCase();
+ const current=path.endsWith("/stadium.html")?"stadium":path.endsWith("/matchday.html")?"matchday":path.endsWith("/quiz.html")?"quiz":path.endsWith("/news.html")?"news":"home";
+ document.querySelectorAll("nav.nav, .site-shell").forEach(el=>el.remove());
+ const oldNewsChip=document.querySelector('a.chip[href="news.html"]');if(oldNewsChip)oldNewsChip.remove();
+ const shell=document.createElement("div");shell.className="radar-site-shell";
+ const inner=document.createElement("div");inner.className="radar-site-shell-inner";
+ const brand=document.createElement("a");brand.className="radar-site-brand";brand.href="./";brand.setAttribute("aria-label","Армейски радар – начало");
+ const logo=document.createElement("img");logo.src="icon-192.png";logo.alt="";brand.append(logo);
+ const nav=document.createElement("nav");nav.className="radar-site-nav";nav.setAttribute("aria-label","Основни раздели");
+ links.forEach(item=>{
+  const a=document.createElement("a");a.href=item.href;a.title=item.label;a.setAttribute("aria-label",item.label);
+  a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+item.icon+'</svg><span class="radar-sr">'+item.label+'</span>';
+  if(item.id===current)a.setAttribute("aria-current","page");
+  nav.append(a);
+ });
+ inner.append(brand,nav);shell.append(inner);document.body.prepend(shell);
+})();
