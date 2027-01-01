@@ -8,7 +8,7 @@
  ];
  const path=location.pathname.toLowerCase();
  const current=path.endsWith("/stadium.html")?"stadium":path.endsWith("/matchday.html")?"matchday":path.endsWith("/quiz.html")?"quiz":path.endsWith("/news.html")?"news":"home";
- document.querySelectorAll("nav.nav, .site-shell").forEach(el=>el.remove());
+ document.querySelectorAll("nav.nav, nav.site-nav, header .site-nav, .site-shell").forEach(el=>el.remove());
  const oldNewsChip=document.querySelector('a.chip[href="news.html"]');if(oldNewsChip)oldNewsChip.remove();
  const shell=document.createElement("div");shell.className="radar-site-shell";
  const inner=document.createElement("div");inner.className="radar-site-shell-inner";
