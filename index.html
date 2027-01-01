@@ -470,7 +470,7 @@ main,section,header,footer{overflow-x:clip}
     </div>
   </div>
 </section>
-<section class="band fan-section" id="fan-widget"><div class="wrap"><h2>Армейски изглед</h2><div class="fan-grid"><article class="glass card"><small>Днес от историята</small><p class="fan-fact" id="dailyFact">Зареждане на факта…</p><a id="factSource" hidden target="_blank" rel="noopener">Източник ↗</a></article><article class="glass card"><small>Посещаемост</small><p id="fanOccupancy">Зареждане…</p><div class="fan-track"><i id="fanFill"></i></div></article><article class="glass card fan-gallery"><small>Галерия „Армията“</small><img id="fanImage" alt="Снимка на стадиона" hidden><div class="fan-controls"><button class="pill" id="fanPrev" aria-label="Предишна снимка">‹</button><span id="fanCaption"></span><button class="pill" id="fanNext" aria-label="Следваща снимка">›</button></div></article></div></div></section>
+<section class="band fan-section" id="fan-widget"><div class="wrap"><h2>Армейски изглед</h2><div class="fan-grid"><article class="glass card"><small>Днес от историята</small><p class="fan-fact" id="dailyFact">Зареждане на факта…</p><a id="factSource" hidden target="_blank" rel="noopener">Източник ↗</a></article><article class="glass card"><small>Посещаемост</small><p id="fanOccupancy">Зареждане…</p><div class="fan-track"><i id="fanFill"></i></div></article><article class="glass card fan-gallery"><small>Галерия „Армията“</small><img id="fanImage" alt="Снимка на стадиона" loading="lazy" decoding="async" hidden><div class="fan-controls"><button class="pill" id="fanPrev" aria-label="Предишна снимка">‹</button><span id="fanCaption"></span><button class="pill" id="fanNext" aria-label="Следваща снимка">›</button></div></article></div></div></section>
 </main>
 <section class="band">
   <div class="wrap">
@@ -939,6 +939,7 @@ async function pollData(){
     const r = await fetch("data.json?t=" + Date.now(), {cache:"no-store"});
     if (!r.ok) return;
     const d = await r.json();
+    window.dispatchEvent(new CustomEvent("radar:data-updated", {detail:d}));
     const keep = {status:live.status, onlyLastSeason:live.onlyLastSeason, occupancy:live.occupancy, checked:live.checked};
     live = Object.assign({}, live, d, keep.checked && new Date(keep.checked) > new Date(d.checked || 0) ? keep : {});
     renderData(); firstLoad = false;
