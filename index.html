@@ -314,18 +314,18 @@ main,section,header,footer{overflow-x:clip}
 <link rel="stylesheet" href="stadium-gallery.css?v=2">
 <style id="radar-compact-ticket-hero">
 /* Ticket page only: match ticket first, no conductor image or empty intro space. */
-#top.hero.band{position:relative;display:block!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;background:linear-gradient(125deg,#a50920,#c8102e 48%,#780817)!important}
+#top.hero.band{position:relative;display:block!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;background:linear-gradient(125deg,#a50920,#c8102e 48%,#780817)!important}#top.hero.band:before,#top.hero.band:after{display:none!important}
 #top .brand,#top .top{display:none!important}
-#top .wrap{position:relative!important;z-index:2!important;width:100%!important;max-width:1240px!important;margin:0 auto!important;padding:0!important}
-#top .tilt{display:block!important;position:relative!important;z-index:3!important;min-height:0!important;height:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;margin:0!important;padding:0!important}
+#top .wrap{position:relative!important;z-index:2!important;width:100%!important;max-width:1240px!important;margin:0 auto!important;padding:0!important}#top .wrap>.tilt{margin-block:0!important}
+#top .tilt,#top .tilt.up{display:block!important;position:relative!important;z-index:3!important;min-height:0!important;height:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;margin:0!important;padding:0!important}
 #top .ticket{display:grid!important;position:relative!important;isolation:isolate;min-height:0!important;height:auto!important;margin:0!important;background:linear-gradient(145deg,#241014 0%,#12090c 56%,#321018 100%)!important;border:1px solid rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:0 18px 48px rgba(25,0,7,.38),inset 0 1px 0 rgba(255,255,255,.12)!important}
 #top .ticket .main,#top .ticket .stub{position:relative;z-index:3;padding:clamp(14px,2.2vw,26px);color:#fff!important}#top .ticket .meta,#top .ticket .small,#top .ticket .kv dt,#top .ticket .meter .lab,#top .ticket .cdl{color:#f2dfe3!important}#top .ticket .match{color:#fff!important}#top .ticket .match .vs{color:#ff7189!important}#top .ticket .kv dd{color:#fff!important}#top .ticket .meter .bar{background:rgba(255,255,255,.16)!important}#top .ticket .main{border-color:rgba(255,255,255,.22)!important}
 #top .conductor-bg{display:none!important}
-#top .radar-photo-rotator{display:none!important}
+#top .radar-photo-rotator{display:none!important}#top>.radar-photo-rotator{display:none!important}
 #top .radar-photo-rotator:after{background:linear-gradient(110deg,rgba(115,0,20,.62),rgba(170,8,35,.48)),linear-gradient(0deg,rgba(20,0,5,.3),transparent 72%)}
 #top .blob{z-index:1}#top .ticket-conductor{position:absolute;z-index:1;right:12px;top:8px;width:clamp(88px,18vw,164px);height:clamp(88px,18vw,164px);display:flex;align-items:flex-start;justify-content:flex-end;opacity:.22;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%)}#top .ticket-conductor img{width:100%;height:100%;object-fit:contain;object-position:top right;filter:drop-shadow(0 0 18px rgba(255,70,100,.32))}#top .ticket .main>*:not(.ticket-conductor){position:relative;z-index:2}#top .ticket .stub{background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015))!important}
 @media(max-width:700px){
- body{padding-top:68px!important}
+ body{padding-top:calc(env(safe-area-inset-top,0px) + 66px)!important}
  #top.hero.band{padding:0!important;margin:0!important}
  #top .ticket{grid-template-columns:minmax(0,1fr)!important;border-radius:0 0 18px 18px!important}#top .ticket-conductor{width:82px;height:82px;right:8px;top:6px;opacity:.2}#top .ticket .main{padding-top:12px!important}
  #top .ticket .main{border-right:0!important;border-bottom:2px dashed rgba(142,7,22,.2)!important;padding:14px!important}
@@ -976,6 +976,6 @@ reveal();
 </script>
 
 <script src="site-nav.js?v=6"></script>
-<script src="stadium-gallery.js?v=3" defer></script>
+<script src="stadium-gallery.js?v=4" defer></script>
 </body>
 </html>
