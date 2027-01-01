@@ -279,47 +279,6 @@ main .band:nth-child(even){background:light-dark(rgba(253,233,234,.72),rgba(27,6
 html,body{overflow-x:clip;max-width:100%}
 main,section,header,footer{overflow-x:clip}
 @media(max-width:820px){.rv.l,.rv.r{transform:translateY(44px)}}
-
-/* RESPONSIVE FINISHING: desktop, tablet and narrow phones */
-:where(img,video,canvas,svg){max-width:100%}
-:where(.grid2,.info,.ticket,.quiz-board,.mapw,.osm,.fan-grid)>*{min-width:0}
-:where(p,li,td,th,a,button){overflow-wrap:anywhere}
-:where(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
-:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #ff9aab;outline-offset:3px}
-table{max-width:100%}
-@media(max-width:640px){
-  .band{padding-inline:16px}
-  .wrap{width:100%}
-  .card,.glass{border-radius:18px}
-  .hero .lead{font-size:16px}
-  .acts{max-width:100%}
-  .acts>*{max-width:100%}
-  .quiz-overline{flex-wrap:wrap}
-  .answer{overflow-wrap:anywhere}
-}
-@media(min-width:1200px){
-  .wrap{max-width:1240px}
-}
-@media(hover:none){
-  .answer:hover,.buy:hover,.sub:hover,.cta .go:hover{transform:none}
-}
-
-
-/* Animated navigation indicator */
-.nav{position:relative;isolation:isolate}
-.nav .nav-indicator{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(60,0,8,.3);pointer-events:none}
-.nav a{position:relative;z-index:1}
-.nav a[aria-current=page]{background:transparent!important;box-shadow:none!important;color:#8e0716}
-@media(prefers-reduced-motion:reduce){.nav .nav-indicator{display:none}.nav a[aria-current=page]{background:#fff!important;box-shadow:0 6px 18px rgba(60,0,8,.3)!important}}
-
-/* Persistent animated notification control */
-.sub{will-change:transform,width,height,border-radius;transition:transform .62s cubic-bezier(.22,.8,.25,1),width .38s ease,height .38s ease,border-radius .38s ease,padding .38s ease,background .25s ease,color .25s ease}
-.sub.is-compact{flex:0 0 46px;overflow:hidden}
-.sub.is-compact svg{flex:none}
-@media(prefers-reduced-motion:reduce){.sub{transition:none!important}}
-
-/* Само буквата „л“ в основното заглавие на билетния радар */
-.title-side-l{display:inline-block;position:relative;color:#fff;-webkit-text-fill-color:#fff;transform:rotate(-90deg);transform-origin:50% 50%;}
 </style>
 <style>
 #pendingInfo{display:none}.awaiting #pendingInfo{display:block}
@@ -330,236 +289,45 @@ table{max-width:100%}
 <script defer src="fan-widgets.js?v=12"></script>
 <style id="radar-page-transitions">
 @view-transition { navigation: auto; }
-::view-transition-group(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
-::view-transition-old(root){animation:radar-out .22s ease both}
-::view-transition-new(root){animation:radar-in .42s cubic-bezier(.22,.7,.25,1) both}
-@keyframes radar-out{to{opacity:.82;transform:translateY(-5px)}}
-@keyframes radar-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}}
-
-/* MOBILE STABILITY PASS */
-@media (max-width: 760px), (pointer: coarse) {
-  html, body { width:100%; max-width:100%; overflow-x:clip; }
-  body { -webkit-text-size-adjust:100%; }
-  *, *::before, *::after { box-sizing:border-box; }
-  img, video, canvas, svg, iframe { max-width:100%; }
-  img { height:auto; }
-  .wrap, main, header, footer, section, article, .band, .card, .panel, .glass {
-    min-width:0; max-width:100%;
-  }
-  .wrap { width:min(100% - 28px, 100%) !important; }
-  h1, h2, h3, h4, p, a, button, label, li, td, th, legend, small, strong, span {
-    overflow-wrap:anywhere; word-break:normal;
-  }
-  h1 { font-size:clamp(30px, 9vw, 46px); line-height:1.04; }
-  h2 { font-size:clamp(25px, 7vw, 36px); line-height:1.1; }
-  p { max-width:100%; }
-  .nav { display:flex; flex-wrap:wrap; gap:6px; max-width:100%; }
-  .nav a { max-width:100%; min-width:0; white-space:normal; padding:8px 11px; font-size:14px; }
-  .nav a span { white-space:normal; }
-  .brand { max-width:100%; flex-wrap:wrap; }
-  .top, .quiz-intro { min-width:0; max-width:100%; }
-  .top > div, .quiz-intro > div { min-width:0; max-width:100%; }
-  .conductor-bg { display:none !important; }
-  .slides i { animation:none !important; transition:none !important; filter:none !important; }
-  .blob, .holo-sheen, .holo-sheen::after { animation:none !important; }
-  .glass, .quiz-board, .chip, .livechip {
-    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
-  }
-  .rv, .tl li, .tl li:before {
-    opacity:1 !important; transform:none !important; filter:none !important;
-    transition:none !important; animation:none !important;
-  }
-  .tl:after { transition:none !important; }
-  .tilt, .tilt > .ticket { transform:none !important; transform-style:flat !important; }
-  .quiz-intro { display:flex; flex-wrap:wrap; gap:12px; }
-  .quiz-date { white-space:normal; max-width:100%; }
-  .quiz-board { grid-template-columns: minmax(0, 1fr) !important; }
-  .quiz-rail { display:none !important; }
-  .quiz-content { min-width:0; padding:clamp(14px,4vw,22px) !important; }
-  .quiz-overline { flex-wrap:wrap; gap:8px; }
-  .answer { min-width:0; max-width:100%; padding:11px 12px; gap:10px; }
-  .answer > * { min-width:0; }
-  .feedback { min-width:0; overflow-wrap:anywhere; padding:16px !important; }
-  .facs, table { max-width:100%; }
-  table { display:block; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-  pre, code { max-width:100%; white-space:pre-wrap; overflow-wrap:anywhere; }
-  .cta, .cta .go, .sub, .livechip { max-width:100%; white-space:normal; }
-  button, .btn, .cta .go { min-height:44px; }
+::view-transition-group(root) { animation-duration: .72s; }
+::view-transition-old(root) {
+  animation: radar-page-out .38s cubic-bezier(.4,0,.2,1) both;
 }
-@media (max-width: 430px) {
-  .wrap { width:calc(100% - 24px) !important; }
-  .brand img { max-width:54px; }
-  .bgflag { width:54px; height:36px; }
-  .nav a { font-size:13px; padding:7px 9px; }
-  .quiz-content { padding:13px !important; }
-  .answer { align-items:flex-start; }
+::view-transition-new(root) {
+  animation: radar-page-in .72s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes radar-page-out {
+  to { opacity: .35; filter: blur(7px); transform: scale(.985); }
+}
+@keyframes radar-page-in {
+  from { opacity: 0; filter: blur(12px); clip-path: inset(0 0 0 100%); transform: scale(1.025); }
+  45% { opacity: 1; }
+  to { opacity: 1; filter: blur(0); clip-path: inset(0); transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
-}
-
-</style>
-<style>
-body{padding-top:68px}
-.site-shell{position:fixed;z-index:1000;inset:0 0 auto;background:rgba(78,5,16,.96);border-bottom:1px solid rgba(255,255,255,.2);box-shadow:0 8px 26px rgba(20,0,4,.24);color:#fff;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.site-shell-inner{width:min(1240px,calc(100% - 32px));min-height:68px;margin:0 auto;display:flex;align-items:center;gap:clamp(14px,3vw,34px)}
-.site-brand{display:flex;align-items:center;gap:9px;flex:none;text-decoration:none}
-.site-brand img{display:block;width:42px;height:42px;border-radius:12px}
-.site-brand-flag{display:flex;flex-direction:column;width:29px;height:20px;overflow:hidden;border-radius:3px;box-shadow:0 1px 5px #0005}
-.site-brand-flag i{display:block;flex:1}.site-brand-flag i:nth-child(1){background:#fff}.site-brand-flag i:nth-child(2){background:#00966e}.site-brand-flag i:nth-child(3){background:#d6262e}
-.site-nav{position:relative;isolation:isolate;display:flex;align-items:center;gap:5px;margin-left:auto}
-.site-nav a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 clamp(10px,1.5vw,19px);border-radius:999px;color:#fff;text-decoration:none;font:700 15px "Sofia Sans",sans-serif;white-space:nowrap;transition:color .2s,background .2s}
-.site-nav a svg{width:18px;height:18px;flex:none}.site-nav a:hover{background:rgba(255,255,255,.13)}
-.site-nav a[aria-current=page]{background:transparent!important;color:#8e0716;box-shadow:none!important}
-.site-nav-indicator{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:999px;background:#fff;box-shadow:0 3px 9px rgba(0,0,0,.16);pointer-events:none;transform-origin:top left;will-change:transform;contain:paint}
-@media(max-width:760px),(pointer:coarse){.site-nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.site-nav-indicator{box-shadow:none}}
-.home-sections{padding-block:clamp(28px,4vw,48px)}
-.home-section-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.home-link-card{display:flex;flex-direction:column;align-items:flex-start;min-height:210px;padding:clamp(18px,2.4vw,26px);border-radius:22px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
-.home-link-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(90,0,15,.2)}
-.home-link-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:16px;border-radius:14px;background:rgba(200,16,46,.12);color:var(--red)}
-.home-link-icon svg{width:23px;height:23px}.home-link-card h3{margin:0 0 8px;font:900 25px/1.05 "Sofia Sans Condensed",sans-serif}
-.home-link-card p{margin:0;color:var(--mut);font-size:15px}.home-link-more{margin-top:auto;padding-top:18px;color:var(--red);font-weight:800}
-body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bezier(.2,.7,.25,1) both}
-@keyframes siteContentIn{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(max-width:700px){body{padding-top:110px}.site-shell-inner{width:100%;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:8px 10px 9px}.site-brand{height:34px;padding-left:4px}.site-brand img{width:32px;height:32px;border-radius:9px}.site-brand-flag{width:23px;height:16px}.site-nav{width:100%;margin:0;gap:3px}.site-nav a{flex:1 1 0;min-width:0;min-height:49px;padding:5px 2px;gap:3px;flex-direction:column;border-radius:13px;font-size:11.5px;line-height:1.05;text-align:center;white-space:normal}.site-nav a svg{width:17px;height:17px}.home-section-grid{grid-template-columns:minmax(0,1fr)}.home-link-card{min-height:0}}
-@media(min-width:701px) and (max-width:900px){.site-nav a{padding-inline:9px;font-size:13px;gap:6px}.site-nav a svg{width:16px;height:16px}}
-@media(prefers-reduced-motion:reduce){body>header.hero,body>header.ph,body>main{animation:none}.home-link-card{transition:none}.site-nav-indicator{display:none}.site-nav a[aria-current=page]{background:#fff!important;box-shadow:0 5px 16px rgba(0,0,0,.2)!important}}
-.brand-block{min-width:0;flex:1 1 520px}.brand-block>p{margin:6px 0 12px}.brand-block #brandActions{display:flex;align-items:center}.acts{flex:0 1 auto}.sub.is-compact{width:46px;min-width:46px;min-height:46px;height:46px;padding:0;justify-content:center;gap:0;border-radius:50%;background:#fff;color:#8e0716;box-shadow:0 8px 25px rgba(0,0,0,.25)}.sub.is-compact span{display:none}.sub.is-compact svg{width:22px;height:22px}.pinned-scenario-band{padding-top:0}.scenario-pinned{display:flex;align-items:center;gap:18px;margin:0;padding:20px 24px;text-decoration:none;color:var(--ink);transition:transform .28s,box-shadow .28s,border-color .28s}.scenario-pinned:hover{transform:translateY(-3px);border-color:rgba(200,16,46,.42);box-shadow:0 22px 50px rgba(90,0,15,.2)}.scenario-pinned-icon{width:52px;height:52px;display:grid;place-items:center;flex:none;border-radius:16px;background:linear-gradient(135deg,#8e0716,#c8102e);color:#fff;font-size:30px}.scenario-pinned-copy{display:grid;gap:3px;min-width:0}.scenario-pinned-copy small{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--red)}.scenario-pinned-copy strong{font:900 27px/1.05 "Sofia Sans Condensed","Arial Narrow",sans-serif}.scenario-pinned-copy>span{font-size:14px;color:var(--mut)}.scenario-pinned-arrow{margin-left:auto;font-size:30px;color:var(--red);transition:transform .25s}.scenario-pinned:hover .scenario-pinned-arrow{transform:translateX(5px)}@media(max-width:640px){.brand-block{flex-basis:100%}.acts{width:100%;justify-content:flex-end}.scenario-pinned{padding:16px;gap:12px}.scenario-pinned-icon{width:44px;height:44px}.scenario-pinned-copy strong{font-size:24px}.scenario-pinned-copy>span{font-size:13px}.scenario-pinned-arrow{font-size:25px}}.brand-block{min-width:0;flex:1 1 520px}.brand-block>p{margin:6px 0 12px}.brand-block #brandActions{display:flex;align-items:center}.acts{flex:0 1 auto}.sub.is-compact{width:46px;min-width:46px;min-height:46px;height:46px;padding:0;justify-content:center;gap:0;border-radius:50%;background:#fff;color:#8e0716;box-shadow:0 8px 25px rgba(0,0,0,.25)}.sub.is-compact span{display:none}.sub.is-compact svg{width:22px;height:22px}@media(max-width:640px){.brand-block{flex-basis:100%}.acts{width:100%;justify-content:flex-start}}</style>
-<style id="season-cards-counter-style">
-.season-counter{color:#fff;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.16),transparent 30%),linear-gradient(125deg,#8e0716,#43030b 72%,#210207);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 44px rgba(80,0,12,.2);overflow:hidden}
-.season-counter h2{color:#fff;margin:0}
-.season-counter .season-kicker{margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.13em;color:#ffd9df}
-.season-counter .season-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.season-counter .season-auto{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(255,255,255,.32);border-radius:99px;background:rgba(255,255,255,.1);font-size:12px;font-weight:700;white-space:nowrap}
-.season-counter .season-auto i{width:8px;height:8px;border-radius:50%;background:#61e0ad;box-shadow:0 0 0 4px rgba(97,224,173,.14)}
-.season-counter .season-number{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
-.season-counter .season-number strong{font:900 clamp(48px,9vw,82px)/.95 "Sofia Sans Condensed","Arial Narrow",sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-.season-counter .season-number span{font-size:15px;color:rgba(255,255,255,.84)}
-.season-counter .season-track{height:13px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
-.season-counter .season-fill{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#00a676,#8ce5b9);transition:width .8s ease}
-.season-counter .season-stats{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px;color:rgba(255,255,255,.86)}
-.season-counter .season-stats strong{color:#fff;font-size:17px}
-.season-counter .season-change{padding:4px 9px;border-radius:99px;background:rgba(0,166,118,.2);color:#a7f3d0;font-weight:800}
-.season-counter .season-foot{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-top:17px;padding-top:13px;border-top:1px solid rgba(255,255,255,.18)}
-.season-counter .season-foot p{margin:0;font-size:12px;color:rgba(255,255,255,.75)}
-.season-counter .season-foot a{font-size:12px;font-weight:700;color:#fff;text-underline-offset:3px}
-@media(max-width:600px){.season-counter .season-number{margin:20px 0 12px}.season-counter .season-number strong{font-size:clamp(48px,15vw,70px)}.season-counter .season-foot{display:grid}}
-.pinned-home-band{padding-block:clamp(16px,2.4vw,30px)}.pinned-home-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.85fr);gap:16px;align-items:stretch}.pinned-home-grid .season-counter,.pinned-home-grid .scenario-pinned{height:100%;margin:0}.pinned-home-grid .scenario-pinned{min-height:100%;padding:clamp(18px,2.3vw,28px);flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}.pinned-home-grid .scenario-pinned-arrow{margin:0 0 0 auto}.pinned-home-grid .scenario-pinned-copy strong{font-size:clamp(25px,3vw,34px)}@media(max-width:760px){.pinned-home-grid{grid-template-columns:1fr}.pinned-home-grid .scenario-pinned{min-height:150px;flex-direction:row;align-items:center}.pinned-home-grid .scenario-pinned-arrow{margin-left:auto}}
-</style>
-<style id="ticket-nav-line-fix">.site-shell{border-bottom:0!important;box-shadow:none!important}</style>
-
-<style id="ticket-page-overscroll-fix">
-/* На страницата с билетите: тъмният цвят се вижда само в зоната на iOS overscroll. */
-html{background:#080808!important;}
-body{background-color:var(--bg)!important;background-attachment:scroll!important;}
-@supports(padding:env(safe-area-inset-top)){
-  html{overscroll-behavior-y:auto;}
-}
-</style>
-
-<style id="radar-boot-v2">
-#radar-boot{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#4a0b19 0,#21060d 48%,#100306 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .24s ease,visibility .24s}
-#radar-boot.is-done{opacity:0;visibility:hidden;pointer-events:none}
-#radar-boot .boot-inner{width:min(310px,calc(100vw - 48px));display:grid;justify-items:center;gap:15px;text-align:center}
-#radar-boot .boot-brand{position:relative;width:104px;height:104px;display:grid;place-items:center}
-#radar-boot .boot-brand img{position:relative;z-index:2;width:65px;height:65px;border-radius:19px;box-shadow:0 7px 25px #0006}
-#radar-boot .boot-halo{position:absolute;inset:3px;border:1px solid #ffffff38;border-radius:29px;transform:rotate(45deg);animation:boot-halo 5s linear infinite}
-#radar-boot .boot-halo:before,#radar-boot .boot-halo:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#ff7188;box-shadow:0 0 12px #ff7188}
-#radar-boot .boot-halo:before{top:9px;left:9px}#radar-boot .boot-halo:after{right:9px;bottom:9px;background:#fff}
-#radar-boot .boot-scene{position:relative;width:172px;height:84px;margin-top:1px}
-#radar-boot .boot-radar{position:absolute;right:9px;bottom:0;width:78px;height:78px;border:1px solid #ff9bab88;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#c8102e30 0 3px,transparent 4px 17px,#ff718833 18px 19px,transparent 20px 34px,#ff718833 35px 36px,transparent 37px),#ffffff08;box-shadow:0 0 22px #c8102e40}
-#radar-boot .boot-radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,#ff526f08 78%,#ff526f66 100%);animation:boot-sweep 1.7s linear infinite}
-#radar-boot .boot-radar:after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 9px #fff}
-#radar-boot .boot-radar i{position:absolute;left:63%;top:27%;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:boot-blip 1.7s ease-in-out infinite}
-#radar-boot .boot-ticket{position:absolute;left:9px;bottom:6px;width:62px;height:38px;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 5px 8px #0007);animation:boot-ticket 1.7s cubic-bezier(.45,0,.2,1) infinite}
-#radar-boot .boot-ticket svg{width:100%;height:100%}
-#radar-boot .boot-title{font:900 27px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.045em}
-#radar-boot .boot-caption{font:600 12px "Sofia Sans",sans-serif;color:#d9b8bf;letter-spacing:.14em;text-transform:uppercase}
-#radar-boot .boot-progress{width:100%;display:grid;gap:8px;margin-top:2px}
-#radar-boot .boot-progress-line{height:4px;width:100%;overflow:hidden;border-radius:9px;background:#ffffff25}
-#radar-boot .boot-progress-line i{display:block;width:5%;height:100%;border-radius:9px;background:linear-gradient(90deg,#c8102e,#ffb1be,#fff);box-shadow:0 0 12px #ff7188;transition:width .12s linear}
-#radar-boot .boot-percent{display:flex;justify-content:space-between;align-items:center;font:700 12px "Sofia Sans",sans-serif;color:#f5dce1;font-variant-numeric:tabular-nums}
-@keyframes boot-sweep{to{transform:rotate(360deg)}}
-@keyframes boot-ticket{0%,100%{transform:translate(0,7px) rotate(-13deg);opacity:.72}48%{transform:translate(66px,-8px) rotate(9deg);opacity:1}72%{transform:translate(71px,-3px) rotate(0);opacity:.9}}
-@keyframes boot-blip{0%,100%{opacity:.35}50%{opacity:1}}
-@keyframes boot-halo{to{transform:rotate(405deg)}}
-@media(prefers-reduced-motion:reduce){#radar-boot .boot-halo,#radar-boot .boot-radar:before,#radar-boot .boot-ticket,#radar-boot .boot-radar i{animation:none!important}}
-</style>
-<link rel="stylesheet" href="radar-interactions.css?v=1">
-
-<style id="radar-home-direction">
-/* Начална страница: черно/бяло + армейско червено, по-ясна типографска йерархия */
-:root{--g:#c8102e;--red:#c8102e;--ink:light-dark(#111,#f7f7f7);--mut:light-dark(#666,#aaa);--bg:light-dark(#fff,#090909);--glass:light-dark(rgba(255,255,255,.94),rgba(17,17,17,.94));--edge:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.16));--line:light-dark(rgba(0,0,0,.14),rgba(255,255,255,.16))}
-.hero{background:#090909;color:#fff;isolation:isolate}
-.hero .blob{display:none}
-.hero:before{inset:0;background:radial-gradient(ellipse at 12% 10%,rgba(200,16,46,.2),transparent 46%),linear-gradient(115deg,#090909 0%,#111 68%,#1b080c 100%);pointer-events:none}
-.hero:after{opacity:.22;background:linear-gradient(90deg,transparent 0 49.9%,rgba(255,255,255,.12) 50%,transparent 50.1%)}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,.65fr);align-items:end;gap:22px 4vw;margin-bottom:0;position:relative;z-index:1}
-.hero .brand-block{max-width:760px}
-.hero .top h1{max-width:9ch;font-size:clamp(54px,8.2vw,104px);line-height:.88;letter-spacing:-.055em;text-transform:uppercase}
-.hero .top p{max-width:38ch;margin-top:18px;color:rgba(255,255,255,.72);font-size:clamp(15px,1.4vw,18px)}
-.hero .acts{justify-self:end;align-self:end;max-width:340px}
-.hero .chip,.hero .livechip{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}
-.hero .sub{border-radius:8px;background:#fff;color:#111;border-color:#fff;box-shadow:none}
-.hero .sub:hover{background:#f1f1f1;color:#111}
-.hero .sub.got{background:#c8102e;color:#fff;border-color:#c8102e}
-.hero .tilt{position:relative;z-index:2;margin-top:-18px;perspective:1200px}
-.hero .ticket{grid-template-columns:minmax(0,1.55fr) minmax(230px,.7fr);border-radius:5px;border:1px solid rgba(255,255,255,.2);background:#101010;color:#fff;box-shadow:0 28px 80px rgba(0,0,0,.42)}
-.hero .ticket .main{border-right:1px dashed rgba(255,255,255,.28)}
-.hero .ticket .main{transform:translate3d(calc(var(--hero-scroll,0)*-16px),0,0)}
-.hero .ticket .stub{transform:translate3d(calc(var(--hero-scroll,0)*16px),0,0)}
-.hero .ticket .stub{background:linear-gradient(145deg,#171717,#0c0c0c);border-left:1px solid rgba(255,255,255,.08)}
-.hero .meta,.hero .cdl,.hero .small{color:#aaa}
-.hero .status{background:rgba(200,16,46,.18);color:#ff8798}
-.hero .status.open,.hero .status.subs{background:rgba(200,16,46,.18);color:#ff8798}
-.hero .cd div{background:#050505;border:1px solid rgba(255,255,255,.16);border-radius:5px;box-shadow:none}
-.hero .buy{background:#c8102e;border-radius:5px;box-shadow:none}
-.hero .meter .bar{background:#333}
-.hero .meter .fill{background:#c8102e}
-.hero .kv dt{color:#aaa}
-.hero .tri{height:3px;background:#c8102e}
-main .band:nth-child(even){background:light-dark(#f4f4f4,#111)}
-.glass{box-shadow:0 12px 32px rgba(0,0,0,.08)}
-@media(max-width:760px),(pointer:coarse){
-  .hero .top{grid-template-columns:minmax(0,1fr);gap:16px}
-  .hero .top h1{max-width:8ch;font-size:clamp(46px,12vw,64px);line-height:.9}
-  .hero .top p{max-width:34ch;margin-top:12px}
-  .hero .acts{justify-self:start;max-width:100%;gap:8px}
-  .hero .tilt{margin-top:16px}
-  .hero .ticket{grid-template-columns:minmax(0,1fr)}
-  .hero .ticket .main{border-right:0;border-bottom:1px dashed rgba(255,255,255,.28)}
-  .hero .ticket .stub{border-left:0}
-  .hero .tilt,.hero .tilt>.ticket{transform:none!important;transform-style:flat!important}
-  .hero .ticket .main,.hero .ticket .stub{transition:transform .18s linear}
-}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .hero .ticket{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
-  .hero .ticket:hover{box-shadow:0 34px 90px rgba(0,0,0,.5)}
-}
-@media(prefers-reduced-motion:reduce){
-  .hero .ticket .main,.hero .ticket .stub{transition:none!important}
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none !important;
+  }
 }
 </style>
 </head>
-<body><div id="radar-boot" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-brand"><span class="boot-halo"></span><img src="icon-192.png" alt=""></div><div class="boot-title">АРМЕЙСКИ РАДАР</div><div class="boot-caption">Сканираме за армейски новини</div><div class="boot-scene"><div class="boot-ticket"><svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><path d="M5 8a5 5 0 0 1 5-5h52a5 5 0 0 1 5 5v6a6 6 0 0 0 0 12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-6a6 6 0 0 0 0-12V8Z" fill="#c8102e" stroke="#ffb5c1" stroke-width="1.5"/><path d="M27 5v34" stroke="#fff9" stroke-width="1.5" stroke-dasharray="3 3"/><path d="m42 15 3 3 6-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-radar"><i></i></div></div><div class="boot-progress"><div class="boot-percent"><span>ЗАРЕЖДАНЕ</span><span id="radar-boot-percent">0%</span></div><div class="boot-progress-line"><i id="radar-boot-fill"></i></div></div></div></div><div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Билетен радар – начална страница"><img src="icon-192.png" alt="Билетен радар"><span class="site-brand-flag" role="img" aria-label="Знамето на България"><i></i><i></i><i></i></span></a><nav class="site-nav" aria-label="Основна навигация"><a href="./" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg><span>Билети</span></a><a href="stadium.html" data-page="stadium"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/></svg><span>Стадионът</span></a><a href="matchday.html" data-page="matchday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>В деня на мача</span></a><a href="games.html" data-page="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5l-1 3a2 2 0 0 1-3.3.8L14 14H10l-2.5 2.8a2 2 0 0 1-3.3-.8l-1-3A4 4 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/></svg><span>Игри</span></a></nav></div></div><script>(()=>{const current=location.pathname.endsWith('/stadium.html')?'stadium':location.pathname.endsWith('/matchday.html')?'matchday':(location.pathname.endsWith('/games.html')||location.pathname.endsWith('/quiz.html'))?'games':'home';const shell=document.querySelector('.site-shell');if(!shell)return;const nav=shell.querySelector('.site-nav');const links=[...nav.querySelectorAll('a')];const index=links.findIndex(a=>(a.dataset.page|| (a.getAttribute('href')==='./'?'home':a.getAttribute('href')==='stadium.html'?'stadium':a.getAttribute('href')==='matchday.html'?'matchday':a.getAttribute('href')==='games.html'?'games':''))===current);links.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const key='armyRadarPersistentNav';document.addEventListener('click',ev=>{const a=ev.target.closest('a[href]');if(!a)return;let target='';try{const p=new URL(a.href,location.href).pathname;target=p.endsWith('/stadium.html')?'stadium':p.endsWith('/matchday.html')?'matchday':(p.endsWith('/games.html')||p.endsWith('/quiz.html'))?'games':(p.endsWith('/')||p.endsWith('/index.html'))?'home':''}catch(e){}if(!target||target===current)return;try{sessionStorage.setItem(key,JSON.stringify({from:index,to:target}))}catch(e){}});let previous=null;try{previous=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key)}catch(e){}if(index<0||!links[index])return;const to=links[index].getBoundingClientRect(),nr=nav.getBoundingClientRect();const marker=document.createElement('span');marker.className='site-nav-indicator';marker.style.left=(to.left-nr.left)+'px';marker.style.top=(to.top-nr.top)+'px';marker.style.width=to.width+'px';marker.style.height=to.height+'px';nav.appendChild(marker);if(!previous||previous.to!==current||!Number.isInteger(previous.from)||previous.from===index||!links[previous.from]||matchMedia('(prefers-reduced-motion: reduce)').matches||!marker.animate)return;const from=links[previous.from].getBoundingClientRect();const sx=from.width/to.width,sy=from.height/to.height;const anim=marker.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+sx+','+sy+')'},{transform:'translate(0,0) scale(1,1)'}],{duration:340,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});anim.onfinish=()=>{marker.style.transform='none';anim.cancel()}})();</script>
+<body>
 <header class="band hero" id="top">
 <div class="conductor-bg" aria-hidden="true"><img src="assets/conductor-v2.png" alt=""></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div>
   <div class="wrap">
-    
+    <div class="brand up"><img src="icon-192.png" alt="" width="64" height="64"><span class="bgflag" role="img" aria-label="Знамето на България"><i></i><i></i><i></i></span></div>
     <div class="top up" style="animation-delay:.1s">
-      <div class="brand-block" id="brandBlock">
-        <h1>Армейски би<span class="title-side-l">л</span>етен радар</h1>
+      <div>
+        <nav class="nav up" aria-label="Страници"><a href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg><span>Билети</span></a><a href="stadium.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/></svg><span>Стадионът</span></a><a href="matchday.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg><span>В деня на мача</span></a><a href="quiz.html"><span>Въпрос на деня</span></a></nav>
+        <h1>Армейски билетен радар</h1>
         <p>Следващият мач на ЦСКА, календар, резултати и информация за билетите. Фенски проект, не е официален сайт на клуба.</p>
-        <div id="brandActions"><button class="sub" id="sub" type="button" aria-label="Активирай локалните известия"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="subt">Активирай известията</span></button></div>
       </div>
-      <div class="acts" id="acts">
+      <div class="acts">
         <span class="livechip" id="livechip"><i></i><span id="livet">На живо</span></span>
         <span class="chip" id="clock">София, --:--</span>
         <button class="sub" id="phone" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Добави на телефона</span></button>
-        
+        <button class="sub" id="sub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="subt">Включи локални известия</span></button><button class="sub" id="testNotify" type="button">Тест на нотификациите</button><span id="notifyResult" role="status" aria-live="polite"></span>
         <button class="sub got" id="bought" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M9 12l2 2 4-4"/></svg><span id="boughtT">Купих си билет</span></button>
       </div>
     </div>
@@ -594,34 +362,10 @@ main .band:nth-child(even){background:light-dark(#f4f4f4,#111)}
 <div class="tri"></div>
 
 <main>
-<section class="band pinned-home-band" aria-label="Важни раздели">
-  <div class="wrap pinned-home-grid">
-    <article class="glass card season-counter" id="seasonCards" aria-live="polite">
-      <div class="season-top">
-        <div><p class="season-kicker">СЕЗОН 2026/27</p><h2>Абонаментни карти</h2></div>
-        <span class="season-auto"><i></i> Автоматично обновяване</span>
-      </div>
-      <div class="season-number"><strong id="seasonCardCount">15 490</strong><span>продадени карти · оценка</span></div>
-      <div class="season-track" role="progressbar" aria-label="Заети места" aria-valuemin="0" aria-valuemax="100" aria-valuenow="94.08" id="seasonCardProgress"><i class="season-fill" id="seasonCardFill" style="width:94.08%"></i></div>
-      <div class="season-stats"><strong id="seasonCardPercent">94,08%</strong><span>от <b id="seasonCardCapacity">16 465</b> места</span><span class="season-change" id="seasonCardChange">+336 днес</span></div>
-      <div class="season-foot">
-        <p id="seasonCardUpdated">Данни към 23.12.2026 г., 20:00</p>
-        <p>Независима оценка по наличността в билетната карта, не официален отчет на клуба.</p>
-      </div>
-    </article>
-    <a class="glass card scenario-pinned" href="scenarios.html">
-      <span class="scenario-pinned-icon" aria-hidden="true">↗</span>
-      <span class="scenario-pinned-copy"><small>ФЕНСКИ АНАЛИЗ · 2026/27</small><strong>Шансове и сценарии</strong><span>Виж възможните пътища на ЦСКА в Европа и битката за титлата в България.</span></span>
-      <span class="scenario-pinned-arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
-</section>
 
-<section class="band"><div class="wrap"><h2>Мобилни джаджи</h2><p><a class="pill" href="widgets.html">Отвори армейските джаджи</a></p><p class="small">Брояч на абонаментните карти, архивна галерия на стадиона и следващ мач. Добави страницата към началния екран на телефона.</p></div></section>
+<section class="band"><div class="wrap"><h2>Мобилни джаджи</h2><p><a class="pill" href="downloads.html">Джаджи за Android и iOS</a></p><p class="small">Добави джаджа от началния екран на телефона. Избери мач, дневен факт или снимка.</p></div></section>
 <section class="band" id="pendingInfo"><div class="wrap"><div class="glass card"><h2>Билети и прогнози</h2><p>Мачът е отложен. Датата и часът предстои да бъдат обявени. Купените билети важат за новата дата. Прогнозата ще бъде обновена при насрочване.</p><p><a class="pill" href="https://fcdunav.bg/machat-dunav-cska-se-otlaga/">Съобщение на Дунав</a> </p></div></div></section>
-
-
-<section class="band home-sections"><div class="wrap"><h2>Разгледай Армейския радар</h2><p class="small" style="margin:-6px 0 18px">Полезна информация за стадиона и подготовката за мача, на едно място.</p><div class="home-section-grid"><a class="glass home-link-card" href="stadium.html"><span class="home-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/></svg></span><h3>Стадионът</h3><p>Разгледай схемата на секторите, входовете, местата за храна и тоалетните. Виж как да стигнеш до стадиона.</p><span class="home-link-more">Разгледай стадиона →</span></a><a class="glass home-link-card" href="matchday.html"><span class="home-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><h3>В деня на мача</h3><p>Кога отварят входовете, какво трябва за децата, фен картите и какво да подготвиш преди тръгване.</p><span class="home-link-more">Подготви се за мача →</span></a><a class="glass home-link-card" href="games.html"><span class="home-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 5.2l-1 3.1a2 2 0 0 1-3.3.8L14 14H10l-2.5 3.1a2 2 0 0 1-3.3-.8l-1-3.1A4 4 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/></svg></span><h3>Игри</h3><p>Познай легендата, състави идеалния отбор на ЦСКА и пробвай късмета си на дузпи.</p><span class="home-link-more">Играй сега →</span></a></div></div></section><section class="band" id="forecastSection">
+<section class="band" id="forecastSection">
   <div class="wrap grid2">
     <div class="glass card rv l">
       <h2>Прогноза</h2>
@@ -726,7 +470,7 @@ main .band:nth-child(even){background:light-dark(#f4f4f4,#111)}
     </div>
   </div>
 </section>
-<section class="band fan-section" id="fan-widget"><div class="wrap"><h2>Армейски изглед</h2><div class="fan-grid"><article class="glass card"><small>Днес от историята</small><p class="fan-fact" id="dailyFact">Зареждане на факта…</p><a id="factSource" hidden target="_blank" rel="noopener">Източник ↗</a></article><article class="glass card"><small>Посещаемост</small><p id="fanOccupancy">Зареждане…</p><div class="fan-track"><i id="fanFill"></i></div></article><article class="glass card fan-gallery"><small>Галерия „Армията“</small><img decoding="async" loading="lazy" id="fanImage" alt="Снимка на стадиона" hidden><div class="fan-controls"><button class="pill" id="fanPrev" aria-label="Предишна снимка">‹</button><span id="fanCaption"></span><button class="pill" id="fanNext" aria-label="Следваща снимка">›</button></div></article></div></div></section>
+<section class="band fan-section" id="fan-widget"><div class="wrap"><h2>Армейски изглед</h2><div class="fan-grid"><article class="glass card"><small>Днес от историята</small><p class="fan-fact" id="dailyFact">Зареждане на факта…</p><a id="factSource" hidden target="_blank" rel="noopener">Източник ↗</a></article><article class="glass card"><small>Посещаемост</small><p id="fanOccupancy">Зареждане…</p><div class="fan-track"><i id="fanFill"></i></div></article><article class="glass card fan-gallery"><small>Галерия „Армията“</small><img id="fanImage" alt="Снимка на стадиона" loading="lazy" decoding="async" hidden><div class="fan-controls"><button class="pill" id="fanPrev" aria-label="Предишна снимка">‹</button><span id="fanCaption"></span><button class="pill" id="fanNext" aria-label="Следваща снимка">›</button></div></article></div></div></section>
 </main>
 <section class="band">
   <div class="wrap">
@@ -744,7 +488,7 @@ main .band:nth-child(even){background:light-dark(#f4f4f4,#111)}
     <p>Източници: публичните данни на tickets.cska.bg, новините на cska.bg и спортните медии.</p>
     <p class="contact">При проблем се свържете с мен:<br><a href="mailto:alexandar.photography.bg@gmail.com">alexandar.photography.bg@gmail.com</a></p>
   </div>
-<nav class="radar-legal-links" aria-label="Правна информация" style="display:flex;flex-wrap:wrap;gap:12px;margin:18px auto 0;width:min(1240px,calc(100% - 32px));font-size:14px"><a href="privacy.html">Поверителност</a><a href="terms.html">Условия и отказ от отговорност</a></nav></footer>
+</footer>
 <div class="sheet" id="sheet" hidden><div class="glass card sheetin" role="dialog" aria-modal="true" aria-labelledby="shT">
   <h2 id="shT" style="font-size:30px">Радарът на телефона</h2>
   <p style="margin:0 0 12px">Така ще имаш иконка на началния екран и ще го отваряш като приложение. Не ти трябва профил.</p>
@@ -980,26 +724,39 @@ function header(){
 }
 header();
 
-let subscribed = false, actx = null;
 const PUSH_API = "https://armeyski-radar-push.tatibatito.workers.dev";
-let pushPublicKey = null, pushConfigError = null;
-const pushConfigReady = (async()=>{try{const response=await fetch(PUSH_API+"/config",{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();if(!data.publicKey)throw new Error("Missing public key");pushPublicKey=data.publicKey;}catch(error){pushConfigError=error;}})();
-subUI();
-function moveSubButton(parent,before=null){
- const button=$("sub"); if(button.parentElement===parent)return;
- const from=button.getBoundingClientRect(); if(before)parent.insertBefore(button,before);else parent.appendChild(button);
- const to=button.getBoundingClientRect(),dx=from.left-to.left,dy=from.top-to.top;
- if(!dx&&!dy)return; button.style.transform="translate("+dx+"px,"+dy+"px)";button.style.transition="none";
- requestAnimationFrame(()=>{button.style.transition="transform .62s cubic-bezier(.22,.8,.25,1),width .38s ease,height .38s ease,border-radius .38s ease,padding .38s ease";button.style.transform="translate(0,0)";
- button.addEventListener("transitionend",function done(e){if(e.propertyName==="transform"){button.style.transition="";button.style.transform="";button.removeEventListener("transitionend",done)}})});
-}
+let subscribed = false, pushSubscription = null, actx = null;
 function subUI(){
- const button=$("sub"),label=$("subt"),acts=$("acts"),brand=$("brandActions");
- button.classList.toggle("on",subscribed);button.classList.toggle("is-compact",subscribed);
- label.textContent=subscribed?"Локални известия ✓":"Активирай известията";
- button.setAttribute("aria-label",subscribed?"Локалните известия са включени. Натисни за изключване.":"Активирай локалните известия");
- button.title=subscribed?"Изключи локалните известия":"Активирай локалните известия";
- if(subscribed&&button.parentElement!==acts){const clock=$("clock");moveSubButton(acts,clock.nextElementSibling)}else if(!subscribed&&button.parentElement!==brand){moveSubButton(brand)}
+  $("sub").classList.toggle("on", subscribed);
+  $("subt").textContent = subscribed ? "Известията са включени ✓" : "Включи известия при затворено приложение";
+}
+function urlBase64ToUint8Array(value){
+  const padding = "=".repeat((4 - value.length % 4) % 4);
+  const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(base64), output = new Uint8Array(raw.length);
+  for (let i=0;i<raw.length;i++) output[i] = raw.charCodeAt(i);
+  return output;
+}
+async function pushConfig(){
+  const response = await fetch(PUSH_API + "/config", {cache:"no-store"});
+  if (!response.ok) throw new Error("Push услугата още не е конфигурирана.");
+  return response.json();
+}
+async function savePushSubscription(subscription){
+  const response = await fetch(PUSH_API + "/subscribe", {
+    method:"POST", headers:{"content-type":"application/json"},
+    body:JSON.stringify(subscription.toJSON())
+  });
+  if (!response.ok) throw new Error("Абонаментът не беше записан на сървъра.");
+}
+async function restorePushSubscription(){
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+    const reg = await navigator.serviceWorker.ready;
+    pushSubscription = await reg.pushManager.getSubscription();
+    subscribed = !!pushSubscription;
+    subUI();
+  } catch(e) { console.warn("Push restore failed", e); }
 }
 function toast(t,b){ $("toastT").textContent = t; $("toastB").textContent = b; $("toast").classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(()=>$("toast").classList.remove("show"), 7000); }
 function ding(){ try { actx = actx || new AudioContext(); [0,.18,.36].forEach((d,i)=>{ const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = [880,1175,1568][i]; g.gain.setValueAtTime(.2, actx.currentTime+d); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+d+.25); o.connect(g).connect(actx.destination); o.start(actx.currentTime+d); o.stop(actx.currentTime+d+.3); }); } catch(e) {} }
@@ -1007,7 +764,7 @@ function notify(r){
   toast(r.title, r.body);
   if (!subscribed) return;
   ding(); blink(r.title); try { navigator.vibrate?.([200,100,200]); } catch(e) {}
-  swNotify(r.title, r.body);
+  if (!pushSubscription) swNotify(r.title, r.body);
 }
 async function swNotify(title, body){
   try {
@@ -1019,75 +776,68 @@ async function swNotify(title, body){
 }
 const sysNotify = swNotify;
 function alarm(times){ let i = 0; const go = () => { ding(); if (++i < times) setTimeout(go, 900); }; go(); }
-function decodeVapidKey(value){
-  const padding="=".repeat((4-value.length%4)%4);
-  const base64=(value+padding).replace(/-/g,"+").replace(/_/g,"/");
-  const raw=atob(base64),output=new Uint8Array(raw.length);
-  for(let i=0;i<raw.length;i++)output[i]=raw.charCodeAt(i);
-  return output;
-}
-async function removePushSubscription(){
-  try{
-    const registration=await navigator.serviceWorker.ready;
-    const subscription=await registration.pushManager.getSubscription();
-    if(subscription){
-      await fetch(PUSH_API+"/unsubscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:subscription.endpoint})}).catch(()=>{});
-      await subscription.unsubscribe();
+$("sub").addEventListener("click", async () => {
+  if (!window.Notification || !("serviceWorker" in navigator) || !("PushManager" in window)) {
+    toast("Известията не се поддържат", "Използвай актуален Chrome, Edge, Firefox или Safari.");
+    return;
+  }
+  if (subscribed && pushSubscription) {
+    try {
+      await fetch(PUSH_API + "/unsubscribe", {
+        method:"POST", headers:{"content-type":"application/json"},
+        body:JSON.stringify({endpoint:pushSubscription.endpoint})
+      });
+      await pushSubscription.unsubscribe();
+      pushSubscription = null; subscribed = false; subUI();
+      toast("Известията са спрени", "Този браузър вече няма да получава push известия.");
+    } catch(e) { toast("Грешка", "Не успях да изключа абонамента. Опитай отново."); }
+    return;
+  }
+  let permission = Notification.permission;
+  if (permission === "default") {
+    try { permission = await Notification.requestPermission(); } catch(e) {}
+  }
+  if (permission !== "granted") {
+    toast("Известията са блокирани", "Разреши известията в настройките на браузъра.");
+    return;
+  }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const cfg = await pushConfig();
+    pushSubscription = await reg.pushManager.getSubscription();
+    if (!pushSubscription) {
+      pushSubscription = await reg.pushManager.subscribe({
+        userVisibleOnly:true,
+        applicationServerKey:urlBase64ToUint8Array(cfg.publicKey)
+      });
     }
-  }catch(error){}
-}
-async function enablePush(){
-  if(!("Notification" in window)||!("serviceWorker" in navigator)||!("PushManager" in window)){
-    toast("Известията не се поддържат","Нужен е актуален браузър с Web Push: Chrome, Edge, Firefox, Opera или Opera GX. Провери и разрешенията за известия в Windows.");
-    return;
+    await savePushSubscription(pushSubscription);
+    subscribed = true; subUI();
+    try { localStorage.setItem("radarSub","1"); } catch(e) {}
+    toast("Push известията са включени", "Ще получаваш известия и когато затвориш сайта, ако устройството и браузърът поддържат Web Push.");
+  } catch(e) {
+    console.error(e);
+    toast("Не успях да включа push известията", e.message || "Провери дали Cloudflare услугата е настроена.");
   }
-  await pushConfigReady;
-  if(!pushPublicKey){
-    toast("Push сървърът не е конфигуриран","Не е наличен VAPID ключ от сървъра. Бутонът няма да показва, че известията са включени, докато това не бъде настроено.");
-    return;
-  }
-  let permission=Notification.permission;
-  if(permission==="default"){try{permission=await Notification.requestPermission();}catch(error){}}
-  if(permission!=="granted"){toast("Няма разрешение за известия","Разреши известията от настройките на браузъра или телефона.");return;}
-  try{
-    const registration=await navigator.serviceWorker.ready;
-    let subscription=await registration.pushManager.getSubscription();
-    if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decodeVapidKey(pushPublicKey)});
-    const response=await fetch(PUSH_API+"/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(subscription)});
-    if(!response.ok)throw new Error("Сървърът отказа абонамента: "+response.status);
-    subscribed=true;
-    try{localStorage.setItem("radarSub","1");}catch(error){}
-    subUI();
-    toast("Push известията са активирани","Това устройство е абонирано за известия и когато сайтът е затворен.");
-    try{await registration.showNotification("Тестово известие · Армейски радар",{body:"Push известията са активирани успешно на това устройство.",icon:"icon-192.png",badge:"icon-192.png",tag:"radar-test-"+Date.now()});}catch(testError){toast("Известията са включени","Абонаментът е активен, но тестовото известие не можа да се покаже.");}
-  }catch(error){
-    subscribed=false;try{localStorage.setItem("radarSub","0");}catch(e){}
-    subUI();toast("Не успях да включа push известията",String(error.message||error));
-  }
-}
-$("sub").addEventListener("click",async()=>{
-  if(subscribed){
-    await removePushSubscription();
-    subscribed=false;subUI();try{localStorage.setItem("radarSub","0");}catch(e){}
-    toast("Известията са спрени","Това устройство вече няма да получава push известия.");
-    return;
-  }
-  await enablePush();
 });
-async function restorePushState(){
-  try{
-    if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)||Notification.permission!=="granted")return;
-    const registration=await navigator.serviceWorker.ready;
-    const subscription=await registration.pushManager.getSubscription();
-    if(!subscription)return;
-    await pushConfigReady;
-    if(!pushPublicKey)return;
-    const response=await fetch(PUSH_API+"/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(subscription)});
-    if(response.ok){subscribed=true;try{localStorage.setItem("radarSub","1");}catch(e){}}
-  }catch(error){}
-  subUI();
+function replaceTestWithQuiz(){
+ const button=$("testNotify");if(!button)return;
+ const link=document.createElement("a");link.className="sub";link.href="quiz.html";link.textContent="Отиди на въпроса на деня";
+ button.replaceWith(link);
 }
-restorePushState();
+try{if(localStorage.getItem("radarTestUsed")==="1")replaceTestWithQuiz();}catch(e){}
+const testButton=$("testNotify");
+if(testButton)testButton.addEventListener("click", async () => {
+  try{localStorage.setItem("radarTestUsed","1");}catch(e){}
+  replaceTestWithQuiz();
+  const result=$("notifyResult");
+  if(!window.Notification){result.textContent="Браузърът не поддържа известия.";return;}
+  let permission=Notification.permission;
+  if(permission==="default"){result.textContent="Разреши известията от прозореца на браузъра.";try{permission=await Notification.requestPermission();}catch(e){}}
+  if(permission!=="granted"){result.textContent="Тестът не е показан. Разреши известията за сайта.";return;}
+  const shown=await swNotify("Тест на нотификациите","Тест на нотификациите");
+  result.textContent=shown?"Тестовото известие е предадено на браузъра.":"Браузърът не успя да покаже теста.";
+});
 // „Купих си билет“: показва се, щом тръгне свободната продажба; спира редовните отчети за този мач
 const mid = () => (live.match && live.match.id) || "x";
 let bought = false; try { bought = localStorage.getItem("radarBought") === mid(); } catch(e) {}
@@ -1108,12 +858,13 @@ $("bought").addEventListener("click", async () => {
   if (bought) toast("🎟️ Честито, имаш билет!", sent ? "Спираме редовните отчети. Ще ти пишем само при ≈5 000, 10 000 и 15 000 продадени и ако билетите свършат." : "Отбелязано. Ако включиш известията, ще получаваш само най-важното.");
   else toast("Редовните отчети са включени", sent ? "Пак ще получаваш отчет на всеки час от 9:00 до 22:00." : "Натисни „Купих си билет“, когато вземеш билет.");
 });
-boughtUI();
+boughtUI(); setInterval(boughtUI, 3000);
 // мигащо заглавие в таба, когато сайтът е във фонов режим
 const baseTitle = document.title; let blinkT = null;
 function blink(msg){ if (!document.hidden) return; clearInterval(blinkT); let on = false; blinkT = setInterval(() => { document.title = (on = !on) ? "🔔 " + msg : baseTitle; }, 1000); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { clearInterval(blinkT); document.title = baseTitle; } });
 subUI();
+restorePushSubscription();
 document.addEventListener("pointerdown", () => { if (subscribed && !actx) { try { actx = new AudioContext(); } catch(e) {} } }, {once:true});
 
 let desk = null, trayPng = null;
@@ -1155,8 +906,8 @@ function flags(){
 }
 
 renderData();
-setInterval(() => { if (!document.hidden) render(); }, 1000);
-setInterval(() => { if (!document.hidden) timeline(); }, 60000);
+setInterval(render, 1000);
+setInterval(timeline, 60000);
 
 $("phone").hidden = false;
 $("phone").addEventListener("click", () => { $("sheet").hidden = false; $("shClose").focus(); });
@@ -1175,7 +926,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 const API = "https://tickets.cska.bg/web/api/event/v1/OccurrenceQuery/GetOccurrencesFiltered", EVENT = M.id;
 async function pollLive(){
   if (!EVENT) return;
-  if (document.hidden) { setTimeout(pollLive, 20000); return; }
   try {
     const r = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({sportSectionIds:["CK-RpmzWzQiU_8"]}), cache:"no-store"});
     if (!r.ok) throw new Error(r.status);
@@ -1189,77 +939,17 @@ async function pollData(){
     const r = await fetch("data.json?t=" + Date.now(), {cache:"no-store"});
     if (!r.ok) return;
     const d = await r.json();
+    window.dispatchEvent(new CustomEvent("radar:data-updated", {detail:d}));
     const keep = {status:live.status, onlyLastSeason:live.onlyLastSeason, occupancy:live.occupancy, checked:live.checked};
     live = Object.assign({}, live, d, keep.checked && new Date(keep.checked) > new Date(d.checked || 0) ? keep : {});
     renderData(); firstLoad = false;
   } catch(e) {}
 }
-pollData(); pollLive(); setInterval(() => { if (!document.hidden) pollData(); }, 60000);
+pollData(); pollLive(); setInterval(pollData, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pollData(); });
 }
 reveal();
 </script>
 
-
-
-<script id="season-cards-counter">
-(() => {
-  const count = document.getElementById("seasonCardCount");
-  if (!count) return;
-  const fmt = n => new Intl.NumberFormat("bg-BG").format(n);
-  let countAnimation = 0;
-  function animateCount(target) {
-    const startValue = Number((count.textContent || "").replace(/[^0-9]/g, "")) || 0;
-    const token = ++countAnimation;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      count.textContent = fmt(target); return;
-    }
-    const start = performance.now(), duration = 1050;
-    const tick = now => {
-      if (token !== countAnimation) return;
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      count.textContent = fmt(Math.round(startValue + (target - startValue) * eased));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-  async function refreshSeasonCards() {
-    try {
-      const response = await fetch("season-cards.json?ts=" + Date.now(), {cache:"no-store"});
-      if (!response.ok) throw new Error("Season-card data unavailable");
-      const data = await response.json();
-      if (!Number.isFinite(data.count) || !Number.isFinite(data.capacity) || data.capacity <= 0) return;
-      const percent = Number.isFinite(data.percentage) ? data.percentage : data.count / data.capacity * 100;
-      animateCount(data.count);
-      document.getElementById("seasonCardCapacity").textContent = fmt(data.capacity);
-      document.getElementById("seasonCardPercent").textContent = percent.toLocaleString("bg-BG",{minimumFractionDigits:2,maximumFractionDigits:2}) + "%";
-      document.getElementById("seasonCardFill").style.width = Math.max(0,Math.min(100,percent)) + "%";
-      document.getElementById("seasonCardProgress").setAttribute("aria-valuenow",String(Math.max(0,Math.min(100,percent))));
-      const change = document.getElementById("seasonCardChange");
-      if (Number.isFinite(data.changeToday) && data.changeToday !== 0) {
-        change.hidden = false;
-        change.textContent = (data.changeToday > 0 ? "+" : "") + fmt(data.changeToday) + " днес";
-      } else {
-        change.hidden = true;
-      }
-      document.getElementById("seasonCardUpdated").textContent = data.sourceUpdated ? "Данни към " + data.sourceUpdated : "Последна проверка: " + new Date(data.fetchedAt).toLocaleString("bg-BG");
-    } catch (error) {
-      // Keep the last published value visible if the independent source is temporarily unavailable.
-    }
-  }
-  refreshSeasonCards();
-  window.setInterval(() => { if (!document.hidden) refreshSeasonCards(); }, 5 * 60 * 1000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshSeasonCards(); });
-})();
-</script>
-
-<script id="radar-boot-control-v2">
-(()=>{const screen=document.getElementById("radar-boot"),number=document.getElementById("radar-boot-percent"),fill=document.getElementById("radar-boot-fill");if(!screen||!number||!fill)return;let progress=4,loaded=document.readyState==="complete",dataReady=!document.body.hasAttribute("data-wait-data"),closed=false,last=0;const paint=()=>{number.textContent=Math.round(progress)+"%";fill.style.width=progress+"%"};const done=()=>{if(closed)return;closed=true;progress=100;paint();screen.classList.add("is-done");setTimeout(()=>screen.remove(),280)};const ready=()=>{loaded=true;if(dataReady)done()};window.addEventListener("load",ready,{once:true});window.addEventListener("radar:data-ready",()=>{dataReady=true;if(loaded)done()},{once:true});const step=t=>{if(closed)return;if(!last)last=t;const dt=Math.min(48,t-last);last=t;if(!(loaded&&dataReady))progress=Math.min(94,progress+dt*(progress<55?.055:.018));paint();requestAnimationFrame(step)};paint();requestAnimationFrame(step);setTimeout(()=>{if(!closed)done()},10000);if(loaded&&dataReady)setTimeout(done,220)})();
-</script><script src="radar-interactions.js?v=1" defer></script>
-
-<script id="radar-home-scroll-motion">
-(()=>{const hero=document.querySelector('#top.hero'),ticket=hero&&hero.querySelector('.ticket');if(!hero||!ticket||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let raf=0;const paint=()=>{raf=0;const r=hero.getBoundingClientRect(),span=Math.max(1,Math.min(r.height,innerHeight)*.9),p=Math.max(0,Math.min(1,(-r.top)/span));hero.style.setProperty('--hero-scroll',p.toFixed(3));};const queue=()=>{if(!raf)raf=requestAnimationFrame(paint)};addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});paint();})();
-</script>
 </body>
 </html>
