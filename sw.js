@@ -1,17 +1,38 @@
 // Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение.
-const CACHE = "radar-v19";
+const CACHE = "radar-v20";
 const NEW = "/armeyski-radar/";
-const SHELL = ["./", "index.html", "stadium.html", "matchday.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "fan-widgets.js", "quiz.html", "quiz-data.js"];
+const SHELL = ["./", "index.html", "stadium.html", "matchday.html", "manifest.webmanifest", "data.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "fan-widgets.js", "quiz.html", "quiz-data.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  if (e.request.mode === "navigate" && !location.pathname.startsWith(NEW)) {  // старият адрес → новия
-    e.respondWith(fetch(e.request).then(r => r.status === 404 ? Response.redirect(NEW, 302) : r).catch(() => Response.redirect(NEW, 302)));
+  const request = e.request;
+  const u = new URL(request.url);
+  if (request.method !== "GET" || u.origin !== location.origin) return;
+  if (request.mode === "navigate" && !location.pathname.startsWith(NEW)) {
+    e.respondWith(fetch(request).then(r => r.status === 404 ? Response.redirect(NEW, 302) : r).catch(() => Response.redirect(NEW, 302)));
     return;
   }
-  e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request, {ignoreSearch: true})));
+  const cacheKey = new Request(u.origin + u.pathname, { method: "GET" });
+  const isData = u.pathname.endsWith("/data.json") || u.pathname.endsWith("/widget-feed.json");
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    if (isData) {
+      try {
+        const response = await fetch(request);
+        if (response.ok) await cache.put(cacheKey, response.clone());
+        return response;
+      } catch (error) {
+        const cached = await cache.match(cacheKey);
+        if (cached) return cached;
+        throw error;
+      }
+    }
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok) await cache.put(cacheKey, response.clone());
+    return response;
+  })());
 });
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {body: e.data && e.data.text()}; }
