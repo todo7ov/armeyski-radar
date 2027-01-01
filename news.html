@@ -19,15 +19,12 @@ main{padding:26px 18px 60px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:
 @media(max-width:680px){body{overflow-x:hidden}.hero{padding:24px 16px 28px}.hero h1{font-size:clamp(32px,9vw,48px);overflow-wrap:anywhere}.hero p{font-size:16px;line-height:1.45}main{padding:20px 14px 44px}.toolbar{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 10px;margin-right:-2px;scrollbar-width:none}.toolbar::-webkit-scrollbar{display:none}.filter{flex:0 0 auto;padding:9px 13px}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.story,.story.feature{grid-column:auto;padding:18px;border-radius:17px;min-height:0}.story h2{font-size:clamp(23px,7vw,29px);line-height:1.05}.story p{font-size:15.5px;line-height:1.5}.story .source{width:100%;font-size:14px;line-height:1.35;white-space:normal}.section-title{font-size:27px;margin-top:22px}}
 </style><link rel="stylesheet" href="site-nav.css?v=6">
 <style>
-/* Stadium photo background shared with the games section. */
-body{position:relative;isolation:isolate;background:#160609}
-body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(18,3,7,.78),rgba(18,3,7,.94)),url("https://commons.wikimedia.org/wiki/Special:FilePath/CSKA_Sofia,_31-10-2026.jpg?width=1600") center 38%/cover no-repeat;transform:translateZ(0)}
-body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(200,16,46,.2),transparent 58%),linear-gradient(110deg,rgba(255,255,255,.018),transparent 40%,rgba(0,150,110,.025))}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,rgba(130,5,23,.78),rgba(48,4,13,.82)),url("https://commons.wikimedia.org/wiki/Special:FilePath/CSKA_Sofia,_31-10-2026.jpg?width=1600") center 34%/cover no-repeat!important;border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 20px 55px rgba(0,0,0,.2)}
-.hero .wrap{position:relative;z-index:1}
-.radar-tricolor{height:5px;display:grid;grid-template-columns:1fr 1fr 1fr;overflow:hidden;border-radius:99px;margin:0 0 20px;box-shadow:0 0 22px rgba(255,255,255,.15)}
-.radar-tricolor i:nth-child(1){background:#fff}.radar-tricolor i:nth-child(2){background:#00966e}.radar-tricolor i:nth-child(3){background:#d62612}
-.story{background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(32,5,12,.8))!important;border:1px solid rgba(255,255,255,.17)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:0 18px 42px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+/* The news page keeps the light CSKA-red palette; its hero photo is supplied by the shared rotator. */
+body{position:relative;isolation:isolate;background:#fff3f4;color:#281014}
+body:before,body:after{display:none!important;content:none!important}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#ef536a,#c8102e 58%,#a90827)!important;color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+.hero .wrap{position:relative;z-index:2}
+.story{background:linear-gradient(145deg,#fff,#fff0f2)!important;color:#281014;border:1px solid rgba(200,16,46,.16)!important}
 </style>
 <link rel="stylesheet" href="site-nav.css?v=6">
 <link rel="stylesheet" href="stadium-gallery.css?v=2">
@@ -68,22 +65,22 @@ body[data-radar-page="news"] .hero,body[data-radar-page="games"] .hero{backgroun
 <body>
 <header class="hero"><div class="radar-tricolor" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap">
 
-<h1>НОВИНИ ОТ ЧЕРВЕНАТА СТРАНА</h1><p>ЦСКА, трансфери, „Българска армия“ и известията от Армейския радар. Всяка публикация води към първоизточника или медията, която я е съобщила.</p>
+<h1>НОВИНИ ОТ ЧЕРВЕНАТА СТРАНА</h1><p>ЦСКА, трансфери, слухове и новини около „Българска армия“. Всяка публикация води към първоизточника или медията, която я е съобщила.</p>
 </div></header>
 <main class="wrap">
 <div class="toolbar" role="group" aria-label="Филтрирай новините">
-<button class="filter active" data-filter="all">Всички</button><button class="filter" data-filter="transfer">Трансфери</button><button class="filter" data-filter="club">ЦСКА</button><button class="filter" data-filter="stadium">Стадион</button><button class="filter" data-filter="push">Известия от радара</button>
+<button class="filter active" data-filter="all">Всички</button><button class="filter" data-filter="transfer">Трансфери</button><button class="filter" data-filter="rumor">Слухове</button><button class="filter" data-filter="club">ЦСКА</button><button class="filter" data-filter="stadium">Стадион</button>
 </div>
 <h2 class="section-title">Последни новини</h2>
 <section class="grid" aria-label="Новини">
-<article class="story feature" data-kind="transfer push">
-<div class="eyebrow"><span class="tag">Трансфер</span><span>1 януари 2027 · Известие от радара</span></div>
+<article class="story feature" data-kind="transfer">
+<div class="eyebrow"><span class="tag">Трансфер</span><span>1 януари 2027</span></div>
 <h2>ЦСКА И ПАРМА СЕ РАЗБРАХА ЗА ЖОЕЛ ЦВАРЦ</h2>
 <p>Фабрицио Романо съобщи за договорка между клубовете за трансфера на нидерландския нападател. Според публикации медицинските прегледи са насрочени за 2 януари. Италианският клуб ще плати 3 млн. евро според Fakti.bg. Сделката е договорена, но към тази публикация медицинските прегледи предстоят.</p>
 <a class="source" href="https://bnrnews.bg/horizont/post/579641/tsska-prodava-zhoel-tsvarts-v-italiya" target="_blank" rel="noopener noreferrer">Източник: БНР · Прочети новината ↗</a>
 </article>
 <article class="story" data-kind="transfer push">
-<div class="eyebrow"><span class="tag">Известие от радара</span><span>1 януари 2027</span></div>
+<div class="eyebrow"><span class="tag">Трансферен слух</span><span>1 януари 2027</span></div>
 <h2>ПАРМА С ИНТЕРЕС КЪМ ЦВАРЦ</h2>
 <p>Първоначалната информация на Фабрицио Романо и Матео Морето беше, че нападателят на ЦСКА е предложен на Парма, която търси нов централен нападател.</p>
 <a class="source" href="https://lupa.bg/news/parma-iska-da-izmakne-cvarc-ot-cska_442260news.html" target="_blank" rel="noopener noreferrer">Източник: Lupa.bg · Прочети новината ↗</a>
@@ -140,7 +137,7 @@ body[data-radar-page="news"] .hero,body[data-radar-page="games"] .hero{backgroun
 </section>
 <h2 class="section-title">Автоматично следени публикации</h2>
 <section class="grid" id="auto-news-grid" aria-label="Автоматично обновявани публикации"><p class="disclaimer" id="auto-news-empty">Зареждам последните публикации…</p></section>
-<p class="disclaimer">Бележка: това е фенски информационен раздел, а не официален канал на ЦСКА. Трансферните новини са обозначени според статуса им в цитираните публикации. Автоматичният поток се обновява периодично от RSS резултати за ЦСКА. Заглавията и слуховете са от външни източници и не представляват официално потвърждение от клуба.</p>
+<p class="disclaimer">Бележка: това е фенски информационен раздел, а не официален канал на ЦСКА. Трансферните новини са обозначени според статуса им в цитираните публикации. Автоматичният поток се обновява периодично от RSS резултати за ЦСКА. Информацията е проверена по публикации към 1 януари 2027 г. и не е изчерпателен списък на всички пазарни спекулации. Слуховете не са официално потвърждение от клуба.</p>
 </main>
 <script>
 document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{
