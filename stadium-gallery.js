@@ -18,7 +18,7 @@
  document.body.dataset.radarPage=page;
  const main=document.querySelector('main');if(main)main.style.setProperty('background','transparent','important');
  // Each section, including tickets, has its own CSKA photo rotation.
- const pools={home:[8,9,10],stadium:[10,1,8],matchday:[7,5],quiz:[0,2],news:[3,4],games:[6,11]};
+ const pools={home:[8,10,7,9],stadium:[10,1,8],matchday:[7,5],quiz:[0,2],news:[3,4],games:[6,11]};
  const pool=pools[page]||[];
  let previous=-1;
  try{const saved=sessionStorage.getItem("radar:last-photo:"+page);previous=saved===null?-1:Number(saved);}catch(_){}
@@ -37,6 +37,29 @@
    img.style.setProperty('--photo-index',i);layer.append(img);
   });
   host.prepend(layer);
+  // Only transition between frames that have actually loaded.
+  const frames = Array.from(layer.children);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current;
+  function show(frame) {
+   frame.style.setProperty('opacity','1','important');
+   if(current) current.style.setProperty('opacity','0','important');
+   current = frame;
+  }
+  for(const frame of frames){
+   frame.style.setProperty('animation','none','important');
+   frame.style.setProperty('opacity','0','important');
+   frame.style.transition='opacity 1.5s ease-in-out';
+   frame.style.willChange='auto';
+   frame.loading='eager';
+   const ready=()=>{if(!current && frame.naturalWidth) show(frame)};
+   if(frame.complete) ready(); else frame.addEventListener('load',ready,{once:true});
+  }
+  setInterval(()=>{
+   if(document.hidden || motion.matches || navigator.connection?.saveData) return;
+   const loaded=frames.filter(frame=>frame.complete && frame.naturalWidth);
+   if(loaded.length>1) show(loaded[(loaded.indexOf(current)+1)%loaded.length]);
+  },7500);
  };
  const hero=document.querySelector('header.hero,header.band.hero,header.ph,.hero');
  if(hero)makeRotator(hero);
