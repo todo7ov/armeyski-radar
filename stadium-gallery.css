@@ -79,3 +79,29 @@ body[data-radar-page="news"],body[data-radar-page="games"]{background:#e9a1ad!im
 body[data-radar-page="news"] main,body[data-radar-page="games"] main{background:linear-gradient(180deg,#efb2bc 0%,#e99eaa 100%)!important;color:#281014!important}
 body[data-radar-page="games"] .game,body[data-radar-page="games"] .pinned-game{background:linear-gradient(145deg,#ffe6e9,#f8cbd2)!important;color:#281014!important;border-color:rgba(160,0,30,.28)!important}
 body[data-radar-page="news"] .story,body[data-radar-page="news"] .story.feature{background:linear-gradient(145deg,#ffe6e9,#f8cbd2)!important;color:#281014!important;border-color:rgba(160,0,30,.28)!important}
+
+/* Mobile visual finish: layered surfaces instead of flat, empty colour panels.
+   Keep the News cards unchanged because their current treatment is intentional. */
+@media(max-width:760px),(pointer:coarse){
+ body:not([data-radar-page="news"]) main .glass:not(.ticket),
+ body:not([data-radar-page="news"]) main .card,
+ body:not([data-radar-page="news"]) main .panel,
+ body[data-radar-page="games"] .game,
+ body[data-radar-page="games"] .pinned-game,
+ body[data-radar-page="quiz"] .quiz-board,
+ body[data-radar-page="quiz"] .quiz-streak{
+  background-image:radial-gradient(ellipse at 100% 0,rgba(200,16,46,.105),transparent 42%),linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,0) 58%)!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  border-color:rgba(200,16,46,.18);
+ }
+ body:not([data-radar-page="news"]) main .card,
+ body:not([data-radar-page="news"]) main .panel,
+ body[data-radar-page="games"] .game,
+ body[data-radar-page="games"] .pinned-game{
+  box-shadow:0 12px 30px rgba(65,0,15,.10),inset 0 1px 0 rgba(255,255,255,.55)!important;
+ }
+ body[data-radar-page="home"] #top .ticket{
+  background-image:radial-gradient(ellipse at 100% 0,rgba(200,16,46,.09),transparent 48%),linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,235,239,.9))!important;
+ }
+}
