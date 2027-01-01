@@ -68,9 +68,7 @@ body[data-radar-page="news"] .story,body[data-radar-page="news"] .story.feature{
  body[data-radar-page="games"] .pinned-game{
   box-shadow:0 12px 30px rgba(65,0,15,.10),inset 0 1px 0 rgba(255,255,255,.55)!important;
  }
- body[data-radar-page="home"] #top .ticket{
-  background-image:radial-gradient(ellipse at 100% 0,rgba(200,16,46,.09),transparent 48%),linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,235,239,.9))!important;
- }
+ 
 }
 
 /* Keep the ticket page's decorative hero blobs out of normal document flow. */
@@ -116,3 +114,10 @@ body[data-radar-page] main{background:transparent!important}
 body[data-radar-page] main .radar-story-reveal.is-visible:is(.story,.game,.card,.panel,.stat,.fan-card,.quiz-board,.season,.scenario-pinned){background-image:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.055) 50%,transparent 62%),linear-gradient(145deg,rgba(30,31,38,.96),rgba(15,16,21,.96))!important;background-size:250% 100%,100% 100%!important;animation:radarRevealShimmer 1.05s cubic-bezier(.2,.7,.25,1) both}
 @keyframes radarRevealShimmer{from{background-position:-140% 0,0 0}to{background-position:140% 0,0 0}}
 @media(prefers-reduced-motion:reduce){body[data-radar-page] main .radar-story-reveal.is-visible:is(.story,.game,.card,.panel,.stat,.fan-card,.quiz-board,.season,.scenario-pinned){animation:none!important}}
+
+/* The ticket inherits the same dark surface from index.html at every width. */
+body[data-radar-page="home"] { color-scheme: dark; }
+#top .ticket .buy { background: linear-gradient(#c8102e,#990b22); color: white; }
+body[data-radar-page="home"] .goals li.us b,
+body[data-radar-page="home"] .res.l { color: #ff91a4; }
+body[data-radar-page="home"] .res.w { color: #63e4bc; }
