@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@900&display=swap');
 body[data-radar-page="news"] .story{background:linear-gradient(145deg,#fff,#fff0f2)!important;color:#281014!important;border-color:rgba(200,16,46,.16)!important}
 body[data-radar-page="news"] .story p,body[data-radar-page="news"] .disclaimer{color:#765d61!important}
 
@@ -129,7 +130,7 @@ body[data-radar-page] #top>.radar-photo-rotator{display:block!important;height:c
 body[data-radar-page] #top>.radar-photo-rotator:after{background:linear-gradient(180deg,#08090d44,#08090d55 32%,#08090dbb 70%,#08090d),linear-gradient(115deg,#aa002e55,transparent 58%)!important}
 body[data-radar-page] #top .wrap>.top{display:grid!important;place-items:center;justify-content:center;min-height:var(--sky);margin:0;padding:16px 0 0;text-align:center}
 #top .wrap>.top :is(p,.acts){display:none!important}
-#top .top h1{margin:0;font:900 clamp(32px,10.3vw,90px)/1.12 'Sofia Sans Condensed',sans-serif;letter-spacing:-.025em;text-transform:uppercase;transform:skewX(-6deg);padding:0 .12em .08em;background:linear-gradient(175deg,#e1e9fa 5%,#fff 30%,#ffdfe6 44%,#a7b3c9 52%,#efffff 70%,#d1d9e8 90%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 4px #000b)}
+body[data-radar-page] :is(#top .top,.hero) h1{margin:0;font:900 clamp(32px,10.3vw,90px)/1.12 'Sofia Sans Condensed',sans-serif;letter-spacing:-.025em;text-transform:uppercase;transform:skewX(-6deg);padding:0 .12em .08em;background:linear-gradient(175deg,#e1e9fa 5%,#fff 30%,#ffdfe6 44%,#a7b3c9 52%,#efffff 70%,#d1d9e8 90%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 4px #000b)}
 #top .top>div:first-child:after{content:'';display:block;margin:9px auto 0;width:58%;height:2px;background:linear-gradient(90deg,transparent,#e41a3c 35%,#ffd8db,#e41a3c 65%,transparent)}
 body[data-radar-page] #top .wrap>.tilt{padding-inline:clamp(10px,3vw,32px)!important}
 body[data-radar-page] #top .ticket{border-radius:22px;background:radial-gradient(ellipse at 0 0,#66152b55,transparent 65%),linear-gradient(145deg,#19161dea,#0e0e14 80%)!important;border-color:#ffffff30!important}
@@ -137,6 +138,29 @@ body[data-radar-page] :is(main>.band,footer.band){background:transparent!importa
 body[data-radar-page="home"]>main{position:relative;isolation:isolate}
 body[data-radar-page="home"]>main:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(ellipse 75% 410px at 0 38%,#b6082c26,transparent),radial-gradient(ellipse 85% 440px at 100% 65%,#78173230,transparent),repeating-radial-gradient(circle at 112% 50%,transparent 0 42px,#ffffff05 43px,transparent 44px 68px)!important;background-size:100% 1350px;background-repeat:repeat-y;mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 16px),transparent)}
 body[data-radar-page="home"]>.tri{height:2px;opacity:.5;mask-image:linear-gradient(90deg,transparent,#000 46%,transparent)}
-body[data-radar-page]:not([data-radar-page="home"]) :is(header.hero,header.ph){background:transparent!important}
-body[data-radar-page] :is(header.hero,header.ph)>.radar-photo-rotator{mask-image:linear-gradient(#000 35%,transparent 100%)}
-@media(forced-colors:active){#top .top h1{color:CanvasText;filter:none}}
+
+
+@media(forced-colors:active){body[data-radar-page] :is(#top .top,.hero) h1{color:CanvasText;filter:none}}
+/* Fade the photo, keeping headings and controls at full opacity. */
+body[data-radar-page]:not([data-radar-page="home"]) :is(#top.hero,.hero){
+ background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;
+ min-height:clamp(170px,23vw,300px)!important;padding-block:clamp(28px,5vw,56px)!important;
+}
+body[data-radar-page] #top.hero.ph::before,body[data-radar-page] #top.hero.ph::after{display:none!important}
+body[data-radar-page]:not([data-radar-page="home"]) :is(#top.hero,.hero,.band.photo)>.radar-photo-rotator{
+ height:100%!important;display:block!important;
+ -webkit-mask-image:linear-gradient(#000 24%,#000e 44%,#0008 67%,#0002 88%,transparent 100%);
+ mask-image:linear-gradient(#000 24%,#000e 44%,#0008 67%,#0002 88%,transparent 100%);
+}
+body[data-radar-page]:not([data-radar-page="home"]) :is(#top.hero,.hero,.band.photo)>.radar-photo-rotator:after{
+ background:linear-gradient(180deg,#07090d55,#07090d88 48%,#07090dc9),linear-gradient(115deg,#70032244,transparent 65%)!important;
+}
+body[data-radar-page] #top.hero.ph+.tri{height:2px;opacity:.38;mask-image:linear-gradient(90deg,transparent,#000,transparent)}
+body[data-radar-page] #top.hero.ph .stat b{color:#ffacba!important}
+body[data-radar-page]:not([data-radar-page="home"]) :is(#top.hero,.hero) h1{
+ font:900 clamp(32px,10.3vw,76px)/1.12 'Sofia Sans Condensed',sans-serif!important;
+ text-wrap:balance;text-align:center;max-width:100%;margin-inline:auto;letter-spacing:-.025em;
+}
+body[data-radar-page] #top.hero.ph .wrap>.top{min-height:110px!important;align-content:center;padding-top:0!important}
+body[data-radar-page="games"] main .hero,body[data-radar-page="news"] header.hero{text-align:center}
+body[data-radar-page] .hero p{margin-inline:auto;color:#f5eef2!important;text-shadow:0 1px 5px #000}
