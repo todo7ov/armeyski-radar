@@ -126,7 +126,7 @@ body[data-radar-page="home"] .res.w { color: #63e4bc; }
 body[data-radar-page="home"]{--sky:clamp(158px,32vw,310px);background:#08090d!important}
 body[data-radar-page] #top.hero.band{background:#08090d!important;padding-bottom:14px!important}
 body[data-radar-page] #top>.blob{display:none!important}
-body[data-radar-page] #top>.radar-photo-rotator{display:block!important;height:calc(var(--sky) + 115px)!important;mask-image:linear-gradient(transparent,#000 22%,#000 55%,transparent 100%)}
+body[data-radar-page] #top>.radar-photo-rotator{display:block!important;height:calc(var(--sky) + 115px)!important;--photo-bottom:#000 55%,transparent 100%}
 body[data-radar-page] #top>.radar-photo-rotator:after{background:linear-gradient(180deg,#08090d44,#08090d55 32%,#08090dbb 70%,#08090d),linear-gradient(115deg,#aa002e55,transparent 58%)!important}
 body[data-radar-page] #top .wrap>.top{display:grid!important;place-items:center;justify-content:center;min-height:var(--sky);margin:0;padding:16px 0 0;text-align:center}
 #top .wrap>.top :is(p,.acts){display:none!important}
@@ -149,8 +149,16 @@ body[data-radar-page]:not([data-radar-page="home"]) :is(#top.hero,.hero){
 body[data-radar-page] #top.hero.ph::before,body[data-radar-page] #top.hero.ph::after{display:none!important}
 body[data-radar-page]:not([data-radar-page="home"]) :is(#top.hero,.hero,.band.photo)>.radar-photo-rotator{
  height:100%!important;display:block!important;
+}
+body[data-radar-page] .band.photo>.radar-photo-rotator{
  -webkit-mask-image:linear-gradient(#000 24%,#000e 44%,#0008 67%,#0002 88%,transparent 100%);
  mask-image:linear-gradient(#000 24%,#000e 44%,#0008 67%,#0002 88%,transparent 100%);
+}
+/* Blend header photos into the navigation at every screen size. */
+body[data-radar-page] .hero>.radar-photo-rotator{
+ --fade:linear-gradient(transparent 0%,#0004 min(5%,22px),#000c min(14%,60px),#000 min(24%,104px),var(--photo-bottom,#000e 44%,#0008 67%,#0002 88%,transparent 100%));
+ -webkit-mask-image:var(--fade);
+ mask-image:var(--fade);
 }
 body[data-radar-page]:not([data-radar-page="home"]) :is(#top.hero,.hero,.band.photo)>.radar-photo-rotator:after{
  background:linear-gradient(180deg,#07090d55,#07090d88 48%,#07090dc9),linear-gradient(115deg,#70032244,transparent 65%)!important;
