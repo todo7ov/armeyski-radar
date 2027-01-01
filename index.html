@@ -899,18 +899,6 @@ function appStatus(){
   desk.app?.dock?.setBadge(est ? nf(est) : "").catch(()=>{});
 }
 
-function flags(){
-  const s = $("flags"), W = s.clientWidth, H = s.clientHeight;
-  if (!W) return;
-  let sd = 7; const rnd = () => (sd = sd*16807 % 2147483647) / 2147483647;
-  const n = Math.max(4, Math.round(W/150)); let g = "";
-  for (let i=0;i<n;i++){
-    const fw = Math.min(110, W/n*.78) * (.85 + rnd()*.2), fh = fw*.6, x = (i+.5)*W/n - fw/2, y = 8 + rnd()*(H - fh - 16)*.6, k = fh/3;
-    const band = j => `M${x},${y+j*k} q${fw/4},${-8} ${fw/2},0 t${fw/2},0 v${(3-j)*k} q${-fw/4},${-8} ${-fw/2},0 t${-fw/2},0 z`;
-    g += `<rect x="${x-3}" y="${y-6}" width="3" height="${H-y+6}" fill="#fff" opacity=".7"/><g class="flag" style="animation-delay:${(-rnd()*3).toFixed(2)}s"><path d="${band(0)}" fill="#fff"/><path d="${band(1)}" fill="#00966e"/><path d="${band(2)}" fill="#d62612"/></g>`;
-  }
-  s.innerHTML = g;
-}
 {
   const tw = $("tilt"), sh = $("sheen");
   if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
