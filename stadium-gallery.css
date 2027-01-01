@@ -45,7 +45,7 @@ body[data-radar-page="news"] .story p,body[data-radar-page="news"] .disclaimer{c
 @keyframes radarPhotoCycle{
  0%,.5%{opacity:0;filter:blur(12px);transform:scale(1.025)}
  1.8%,7%{opacity:1;filter:blur(0);transform:scale(1)}
- 8.3%,100%{opacity:0;filter:blur(12px);transform:scale(1.025)}
+ 8.8%,100%{opacity:0;filter:blur(12px);transform:scale(1.025)}
 }
 .radar-story-reveal{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px);transition:opacity .62s cubic-bezier(.2,.7,.25,1),transform .62s cubic-bezier(.2,.7,.25,1),filter .62s ease;transition-delay:calc(var(--story-order)*35ms)}
 .radar-story-reveal.is-visible{opacity:1;transform:none;filter:none}
