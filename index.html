@@ -313,19 +313,31 @@ main,section,header,footer{overflow-x:clip}
 <link rel="stylesheet" href="site-nav.css?v=6">
 <link rel="stylesheet" href="stadium-gallery.css?v=2">
 <style id="radar-compact-ticket-hero">
-/* Mobile ticket page: remove the oversized intro region entirely. */
-#top.hero.band{display:block!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;overflow:visible!important}
+/* Keep the current ticket design, but remove every unused intro spacer. */
+#top.hero.band{position:relative;display:block!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;background:linear-gradient(125deg,#a50920,#c8102e 48%,#780817)!important}
 #top .brand,#top .top{display:none!important}
-#top .wrap{width:100%!important;max-width:1240px!important;margin:0 auto!important;padding:0!important}
-#top .tilt{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;margin:0!important;padding:0!important}
-#top .ticket{margin:0!important}
-#top .ticket .main,#top .ticket .stub{z-index:3;padding:clamp(14px,2.2vw,26px)}
+#top .wrap{position:relative!important;z-index:2!important;width:100%!important;max-width:1240px!important;margin:0 auto!important;padding:0!important}
+#top .tilt{display:block!important;position:relative!important;z-index:3!important;min-height:0!important;height:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;margin:0!important;padding:0!important}
+#top .ticket{display:grid!important;min-height:0!important;height:auto!important;margin:0!important;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,235,239,.88))!important;border:1px solid rgba(255,255,255,.58)!important;box-shadow:0 18px 48px rgba(45,0,10,.24),inset 0 1px 0 #fff!important}
+#top .ticket .main,#top .ticket .stub{position:relative;z-index:3;padding:clamp(14px,2.2vw,26px)}
 #top .conductor-bg{pointer-events:none}
+#top .radar-photo-rotator{z-index:0!important}
+#top .radar-photo-rotator:after{background:linear-gradient(110deg,rgba(115,0,20,.62),rgba(170,8,35,.48)),linear-gradient(0deg,rgba(20,0,5,.3),transparent 72%)}
+#top .blob{z-index:1}
 @media(max-width:700px){
  body{padding-top:68px!important}
  #top.hero.band{padding:0!important;margin:0!important}
- #top .ticket{border-radius:0 0 18px 18px!important}
- #top .ticket .main,#top .ticket .stub{padding:14px!important}
+ #top .ticket{grid-template-columns:minmax(0,1fr)!important;border-radius:0 0 18px 18px!important}
+ #top .ticket .main{border-right:0!important;border-bottom:2px dashed rgba(142,7,22,.2)!important;padding:14px!important}
+ #top .ticket .stub{padding:14px!important;gap:12px!important}
+ #top .match{font-size:clamp(23px,6.4vw,30px)!important;gap:8px!important}
+ #top .meta{font-size:14px!important;line-height:1.4}
+ #top .status{font-size:14px!important;margin:12px 0 7px!important}
+ #top .cd{display:flex;flex-wrap:wrap;gap:7px!important}
+ #top .cd div{flex:1 1 58px;min-width:0!important}
+ #top .meter .lab{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px}
+ #top .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
+ #top .buy{min-height:50px;font-size:18px}
 }
 </style>
 </head>
