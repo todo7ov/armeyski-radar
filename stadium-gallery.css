@@ -104,3 +104,8 @@ body[data-radar-page] .radar-story-reveal.is-visible{animation:radarRevealSweep 
 @keyframes radarRevealSweep{0%{background-position:-140% 0}100%{background-position:140% 0}}
 @media(max-width:600px){body[data-radar-page] main{padding-top:6px!important}body[data-radar-page] .radar-photo-rotator img{object-position:center 42%}}
 @media(prefers-reduced-motion:reduce){body[data-radar-page] .radar-story-reveal.is-visible{animation:none!important}}
+
+/* Background photo layers must never participate in page flow or create a blank top block. */
+body[data-radar-page] .radar-photo-rotator{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important}
+body[data-radar-page] .radar-photo-rotator img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+body[data-radar-page] header.hero,body[data-radar-page] header.ph,body[data-radar-page] .hero{position:relative!important;isolation:isolate!important}
