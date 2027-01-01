@@ -1,5 +1,5 @@
 // Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение.
-const CACHE = "radar-v48";
+const CACHE = "radar-v49";
 const NEW = "/armeyski-radar/";
 const SHELL = ["./", "index.html", "stadium.html", "matchday.html", "manifest.webmanifest", "data.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "fan-widgets.js", "quiz.html", "quiz-data.js", "quiz-series-2027.js", "news.html", "games.html", "site-nav.css", "site-nav.js", "radar-interactions.js", "stadium-gallery.css", "stadium-gallery.js", "news-feed.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -23,6 +23,18 @@ self.addEventListener("fetch", e => {
         return response;
       } catch (error) {
         const cached = await cache.match(cacheKey);
+        if (cached) return cached;
+        throw error;
+      }
+    }
+    const refreshable = /\.(?:css|js|html)$/.test(u.pathname) || u.pathname.endsWith("/");
+    if (refreshable) {
+      try {
+        const response = await fetch(request);
+        if (response.ok) await cache.put(cacheKey, response.clone());
+        return response;
+      } catch (error) {
+        const cached = await cache.match(request, { ignoreSearch: true });
         if (cached) return cached;
         throw error;
       }
