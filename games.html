@@ -116,7 +116,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #e8a82e;outline-offs
 </style>
 <link rel="stylesheet" href="radar-interactions.css?v=1">
 <script>try{if(sessionStorage.getItem("radar:skipBoot")==="1"){document.documentElement.classList.add("radar-skip-boot");sessionStorage.removeItem("radar:skipBoot")}}catch(_){}</script>
-<link rel="stylesheet" href="site-nav.css?v=5">
+<link rel="stylesheet" href="site-nav.css?v=6">
 <style>
 html.radar-skip-boot #radar-boot{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 :root{color-scheme:dark;--ink:#fff1f2;--mut:#d6bfc2;--bg:#160609;--glass:rgba(46,12,18,.78);--line:rgba(255,255,255,.13)}
@@ -127,6 +127,21 @@ body{background:radial-gradient(ellipse at 50% -15%,rgba(200,16,46,.28),transpar
 .hero.is-visible,.game.is-visible{animation-play-state:running!important}
 @media(max-width:700px){.hero{padding:24px 20px}.games-grid{gap:13px}.game{padding:18px;border-radius:20px}.game-intro{min-height:0}}
 </style>
+<style>
+/* Stadium atmosphere and the same Bulgarian tricolour accent as the ticket page. */
+body{position:relative;isolation:isolate;background:#160609}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(18,3,7,.82),rgba(18,3,7,.94)),url("https://commons.wikimedia.org/wiki/Special:FilePath/CSKA_Sofia,_31-10-2026.jpg?width=1600") center 35%/cover no-repeat;transform:translateZ(0)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(200,16,46,.2),transparent 58%),linear-gradient(110deg,rgba(255,255,255,.018),transparent 40%,rgba(0,150,110,.025))}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.2);background:linear-gradient(125deg,rgba(130,5,23,.82),rgba(48,4,13,.74))!important;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 24px 60px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.18)}
+.radar-tricolor{height:5px;display:grid;grid-template-columns:1fr 1fr 1fr;overflow:hidden;border-radius:99px;margin:0 0 20px;box-shadow:0 0 22px rgba(255,255,255,.15)}
+.radar-tricolor i:nth-child(1){background:#fff}.radar-tricolor i:nth-child(2){background:#00966e}.radar-tricolor i:nth-child(3){background:#d62612}
+.game,.pinned-game{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(32,5,12,.76))!important;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:0 18px 42px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.1)}
+.pinned-game{border-color:rgba(255,255,255,.32);background:linear-gradient(120deg,rgba(200,16,46,.34),rgba(38,5,13,.82))!important}
+.game-tag{background:rgba(200,16,46,.25);color:#ffdce1;border:1px solid rgba(255,255,255,.14)}
+.clue-box,.option,.formation{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.15)}
+@media(max-width:700px){main{padding-top:22px}.hero{border-radius:22px;padding:24px 20px}.games-grid{gap:14px}.game{border-radius:20px}}
+</style>
+<link rel="stylesheet" href="site-nav.css?v=6">
 </head>
 <body><div id="radar-boot" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-brand"><span class="boot-halo"></span><img src="icon-192.png" alt=""></div><div class="boot-title">АРМЕЙСКИ РАДАР</div><div class="boot-caption">Сканираме за армейски новини</div><div class="boot-scene"><div class="boot-ticket"><svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><path d="M5 8a5 5 0 0 1 5-5h52a5 5 0 0 1 5 5v6a6 6 0 0 0 0 12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-6a6 6 0 0 0 0-12V8Z" fill="#c8102e" stroke="#ffb5c1" stroke-width="1.5"/><path d="M27 5v34" stroke="#fff9" stroke-width="1.5" stroke-dasharray="3 3"/><path d="m42 15 3 3 6-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-radar"><i></i></div></div><div class="boot-progress"><div class="boot-percent"><span>ЗАРЕЖДАНЕ</span><span id="radar-boot-percent">0%</span></div><div class="boot-progress-line"><i id="radar-boot-fill"></i></div></div></div></div>
 <div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Начална страница"><img src="icon-192.png" alt="Армейски радар"></a><nav class="site-nav" aria-label="Основна навигация">
@@ -137,7 +152,7 @@ body{background:radial-gradient(ellipse at 50% -15%,rgba(200,16,46,.28),transpar
 </nav></div></div>
 <script>(()=>{const current=location.pathname.endsWith('/stadium.html')?'stadium':location.pathname.endsWith('/matchday.html')?'matchday':(location.pathname.endsWith('/games.html')||location.pathname.endsWith('/quiz.html'))?'games':'home';const shell=document.querySelector('.site-shell');if(!shell)return;const nav=shell.querySelector('.site-nav');const links=[...nav.querySelectorAll('a')];const index=links.findIndex(a=>(a.dataset.page|| (a.getAttribute('href')==='./'?'home':a.getAttribute('href')==='stadium.html'?'stadium':a.getAttribute('href')==='matchday.html'?'matchday':a.getAttribute('href')==='games.html'?'games':''))===current);links.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const key='armyRadarPersistentNav';document.addEventListener('click',ev=>{const a=ev.target.closest('a[href]');if(!a)return;let target='';try{const p=new URL(a.href,location.href).pathname;target=p.endsWith('/stadium.html')?'stadium':p.endsWith('/matchday.html')?'matchday':(p.endsWith('/games.html')||p.endsWith('/quiz.html'))?'games':(p.endsWith('/')||p.endsWith('/index.html'))?'home':''}catch(e){}if(!target||target===current)return;try{sessionStorage.setItem(key,JSON.stringify({from:index,to:target}))}catch(e){}});let previous=null;try{previous=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key)}catch(e){}if(index<0||!links[index])return;const to=links[index].getBoundingClientRect(),nr=nav.getBoundingClientRect();const marker=document.createElement('span');marker.className='site-nav-indicator';marker.style.left=(to.left-nr.left)+'px';marker.style.top=(to.top-nr.top)+'px';marker.style.width=to.width+'px';marker.style.height=to.height+'px';nav.appendChild(marker);if(!previous||previous.to!==current||!Number.isInteger(previous.from)||previous.from===index||!links[previous.from]||matchMedia('(prefers-reduced-motion: reduce)').matches||!marker.animate)return;const from=links[previous.from].getBoundingClientRect();const anim=marker.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px)',width:from.width+'px',height:from.height+'px'},{transform:'translate(0,0)',width:to.width+'px',height:to.height+'px'}],{duration:570,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});anim.onfinish=()=>{marker.style.transform='none';marker.style.width=to.width+'px';marker.style.height=to.height+'px';anim.cancel()}})();</script>
 <main>
-<section class="hero"><div class="kicker">Армейски радар · Фенски игри</div><h1>Игри на Армейския радар.</h1><p>Провери знанията си, състави своя идеален отбор и виж колко дузпи можеш да вкараш. Игрите са направени за телефон и се запазват на това устройство.</p></section>
+<section class="hero"><div class="radar-tricolor" aria-hidden="true"><i></i><i></i><i></i></div><div class="kicker">Армейски радар · Фенски игри</div><h1>Игри на Армейския радар.</h1><p>Провери знанията си, състави своя идеален отбор и виж колко дузпи можеш да вкараш. Игрите са направени за телефон и се запазват на това устройство.</p></section>
 <div class="games-grid">
 <section class="game pinned-game" id="daily-quiz"><span class="game-tag">ПЪРВА ИГРА · ВСЕКИ ДЕН</span><h2>Въпроси на деня</h2><p class="game-intro">10 въпроса за историята на ЦСКА. Използвай трите жокера и провери знанията си.</p><a class="btn" href="quiz.html">Започни дневния куиз</a></section>
 <section class="game" id="guess"><span class="game-tag">Игра 01 · Познания</span><h2>Познай легендата</h2><p class="game-intro">Разкривай подсказките една по една. Познаеш ли по-рано, печелиш повече точки.</p>
@@ -1740,5 +1755,5 @@ function restartPenalty(){playSound("click");goals=0;shot=0;penaltyStopped=false
 <script>
 (()=>{const items=document.querySelectorAll(".hero,.game");if(!items.length)return;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce){items.forEach(el=>el.classList.add("is-visible"));return}if(!("IntersectionObserver"in window)){items.forEach(el=>el.classList.add("is-visible"));return}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");io.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});items.forEach(el=>io.observe(el))})();
 </script>
-<script src="site-nav.js?v=5" defer></script>
+<script src="site-nav.js?v=6" defer></script>
 </body></html>
