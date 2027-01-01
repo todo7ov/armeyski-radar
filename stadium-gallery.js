@@ -16,33 +16,31 @@
  const path=location.pathname.toLowerCase();
  const page=path.endsWith('/quiz.html')?'quiz':path.endsWith('/news.html')?'news':path.endsWith('/games.html')?'games':path.endsWith('/stadium.html')?'stadium':path.endsWith('/matchday.html')?'matchday':'home';
  document.body.dataset.radarPage=page;
- // Each section has its own starting-photo pool so adjacent sections do not open on the same image.
- const pools={home:[8,9],stadium:[10,1],matchday:[7,5],quiz:[0,2],news:[3,4],games:[6,11]};
- const pool=pools[page]||[8,9];
+ // Each section has a dedicated photo set. The ticket home deliberately has no background photo.
+ const pools={home:[],stadium:[10,1,3],matchday:[7,5,4],quiz:[0,2,6],news:[3,4,9],games:[6,11,8]};
+ const pool=pools[page]||[];
  let previous=-1;
  try{const saved=sessionStorage.getItem("radar:last-photo:"+page);previous=saved===null?-1:Number(saved);}catch(_){}
  const choices=pool.filter(n=>n!==previous);
  const first=choices[Math.floor(Math.random()*choices.length)]??pool[0];
- try{sessionStorage.setItem("radar:last-photo:"+page,String(first));}catch(_){}
- const sequence=[first,...Array.from({length:photos.length},(_,n)=>n).filter(n=>n!==first).sort(()=>Math.random()-.5)];
+ if(pool.length){try{sessionStorage.setItem("radar:last-photo:"+page,String(first));}catch(_){}}
+ const sequence=pool.length?[first,...pool.filter(n=>n!==first)]:[];
  const makeRotator=host=>{
-  if(!host||host.querySelector(':scope > .radar-photo-rotator'))return;
+  if(!host||host.querySelector(':scope > .radar-photo-rotator')||!sequence.length)return;
   const old=host.querySelector(':scope > .slides');if(old)old.remove();
   const layer=document.createElement('div');layer.className='radar-photo-rotator';layer.setAttribute('aria-hidden','true');
   sequence.forEach((index,i)=>{
    const img=document.createElement('img');img.src=photos[index];img.alt='';img.decoding='async';
-   if(i===0){img.fetchPriority="high";img.loading="eager";}else if(i<4){img.fetchPriority="auto";img.loading="eager";}else{img.loading="lazy";}
+   if(i===0){img.fetchPriority="high";img.loading="eager";}else if(i===1){img.fetchPriority="high";img.loading="eager";}else{img.loading="lazy";}
    img.style.setProperty('--photo-index',i);layer.append(img);
   });
   host.prepend(layer);
  };
  const hero=document.querySelector('header.hero,header.band.hero,header.ph,.hero');
- if(hero&&page!=="home")makeRotator(hero);
- document.querySelectorAll('.slides').forEach(slides=>makeRotator(slides.parentElement));
- // Keep the conductor attached to the match ticket instead of floating in the hero.
- const conductor=document.querySelector('.conductor-bg');
- const ticket=document.querySelector('.ticket');
- if(conductor&&ticket&&page==='home')ticket.prepend(conductor);
+ if(page!=="home"&&hero)makeRotator(hero);
+ if(page!=="home")document.querySelectorAll('.slides').forEach(slides=>makeRotator(slides.parentElement));
+ // Never let an old cached rotator reappear on the ticket homepage.
+ if(page==="home")document.querySelectorAll('.radar-photo-rotator').forEach(el=>el.remove());
  // Reuse the News blur reveal on cards and sections throughout the site.
  const targets=[...document.querySelectorAll('main .rv,main .story,main .game,main .stat,main .card,main .panel,main .photo,main .fan-card')];
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
