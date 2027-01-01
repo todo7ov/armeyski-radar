@@ -16,13 +16,15 @@
  const path=location.pathname.toLowerCase();
  const page=path.endsWith('/quiz.html')?'quiz':path.endsWith('/news.html')?'news':path.endsWith('/games.html')?'games':path.endsWith('/stadium.html')?'stadium':path.endsWith('/matchday.html')?'matchday':'home';
  document.body.dataset.radarPage=page;
- // Start each visit with a different photograph from the previous page view.
+ // Each section has its own starting-photo pool so adjacent sections do not open on the same image.
+ const pools={home:[8,9],stadium:[10,1],matchday:[7,5],quiz:[0,2],news:[3,4],games:[6,11]};
+ const pool=pools[page]||[8,9];
  let previous=-1;
- try{const saved=sessionStorage.getItem('radar:last-photo');previous=saved===null?-1:Number(saved);}catch(_){}
- let first=Math.floor(Math.random()*photos.length);
- for(let i=0;i<photos.length&&first===previous;i++)first=(first+1)%photos.length;
- try{sessionStorage.setItem('radar:last-photo',String(first));}catch(_){}
- const sequence=[first,...Array.from({length:photos.length},(_,i)=>i).filter(i=>i!==first).sort(()=>Math.random()-.5)];
+ try{const saved=sessionStorage.getItem("radar:last-photo:"+page);previous=saved===null?-1:Number(saved);}catch(_){}
+ const choices=pool.filter(n=>n!==previous);
+ const first=choices[Math.floor(Math.random()*choices.length)]??pool[0];
+ try{sessionStorage.setItem("radar:last-photo:"+page,String(first));}catch(_){}
+ const sequence=[first,...Array.from({length:photos.length},(_,n)=>n).filter(n=>n!==first).sort(()=>Math.random()-.5)];
  const makeRotator=host=>{
   if(!host||host.querySelector(':scope > .radar-photo-rotator'))return;
   const old=host.querySelector(':scope > .slides');if(old)old.remove();
