@@ -1,7 +1,7 @@
 (function(){
  const el=id=>document.getElementById(id);
  if(!el("fan-widget"))return;
- let day=Math.floor(Date.now()/86400000),feed=null,gallery=[],index=0;
+ let day=Math.floor(Date.now()/86400000),feed=null,gallery=[],index=0,latestData=null;
  function photo(){if(!gallery.length)return;const p=gallery[index];el("fanImage").src=p.path;el("fanImage").alt=p.title;el("fanImage").hidden=false;el("fanCaption").textContent=p.title;}
  function daily(){
   if(!feed)return;
@@ -25,10 +25,10 @@ async function loadFeed(){
   try{
     const r=await fetch("widget-feed.json");if(!r.ok)throw Error();
     const fresh=await r.json();if(!fresh.facts.length||!fresh.gallery.length)throw Error();
-    feed=fresh;daily();
+    feed=fresh;daily();updateOccupancy(latestData);
   }catch(e){el("dailyFact").textContent="Данните временно не се зареждат.";}
 }
-window.addEventListener("radar:data-updated",e=>updateOccupancy(e.detail));
+window.addEventListener("radar:data-updated",e=>{latestData=e.detail;updateOccupancy(latestData);});
 loadFeed();
  setInterval(()=>{const now=Math.floor(Date.now()/86400000);if(now!==day){day=now;daily();}},60000);
 })();
