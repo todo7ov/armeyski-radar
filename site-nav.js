@@ -4,10 +4,11 @@
   {href:"stadium.html",id:"stadium",label:"Стадионът",icon:'<ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/>'},
   {href:"matchday.html",id:"matchday",label:"В деня на мача",icon:'<circle cx="12" cy="12" r="9"/><path d="m14.8 9.2-2 5.6-5.6 2 2-5.6 5.6-2Z"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/>'},
   {href:"quiz.html",id:"quiz",label:"Въпрос на деня",icon:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1.1-1.9 1.4-1.9 3"/><path d="M12 17.5h.01"/>'},
-  {href:"news.html",id:"news",label:"Новини",icon:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4M16 15h.01"/>'}
+  {href:"news.html",id:"news",label:"Новини",icon:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4M16 15h.01"/>'},
+  {href:"games.html",id:"games",label:"Игри",icon:'<path d="M7 8h10a4 4 0 0 1 3.8 5l-1 3a2 2 0 0 1-3.3.8L14 14H10l-2.5 2.8a2 2 0 0 1-3.3-.8l-1-3A4 4 0 0 1 7 8Z"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/>'}
  ];
  const path=location.pathname.toLowerCase();
- const current=path.endsWith("/stadium.html")?"stadium":path.endsWith("/matchday.html")?"matchday":path.endsWith("/quiz.html")?"quiz":path.endsWith("/news.html")?"news":"home";
+ const current=path.endsWith("/stadium.html")?"stadium":path.endsWith("/matchday.html")?"matchday":path.endsWith("/quiz.html")?"quiz":path.endsWith("/news.html")?"news":path.endsWith("/games.html")?"games":"home";
  document.querySelectorAll("nav.nav, nav.site-nav, header .site-nav, .site-shell").forEach(el=>el.remove());
  const oldNewsChip=document.querySelector('a.chip[href="news.html"]');if(oldNewsChip)oldNewsChip.remove();
  const shell=document.createElement("div");shell.className="radar-site-shell";
