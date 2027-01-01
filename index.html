@@ -313,16 +313,20 @@ main,section,header,footer{overflow-x:clip}
 <link rel="stylesheet" href="site-nav.css?v=6">
 <link rel="stylesheet" href="stadium-gallery.css?v=2">
 <style id="radar-compact-ticket-hero">
-#top.hero.band{padding-top:0!important;padding-bottom:4px!important;margin-top:0!important}#top .brand{display:none!important}#top .top{margin-top:0!important;margin-bottom:2px!important}
-#top .brand{margin-bottom:2px}
-#top .brand img{width:46px;height:46px;border-radius:13px}
-#top .top{align-items:center;gap:6px 18px;margin-bottom:4px!important}
-#top .top p{margin-top:3px}
-#top .acts{max-width:56%;gap:6px;align-content:center}
-#top .sub{min-height:39px;padding:0 12px;font-size:15px}
-#top .ticket{position:relative;isolation:isolate}
-#top .ticket .main,#top .ticket .stub{z-index:3;padding:clamp(16px,2.2vw,26px)}
-@media(max-width:700px){#top.hero.band{padding-top:0!important;padding-bottom:3px!important}#top .top{align-items:flex-start;gap:3px;margin:0 0 2px!important}#top .acts{width:100%;max-width:100%;justify-content:flex-start}}
+/* Mobile ticket page: remove the oversized intro region entirely. */
+#top.hero.band{display:block!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;overflow:visible!important}
+#top .brand,#top .top{display:none!important}
+#top .wrap{width:100%!important;max-width:1240px!important;margin:0 auto!important;padding:0!important}
+#top .tilt{display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;margin:0!important;padding:0!important}
+#top .ticket{margin:0!important}
+#top .ticket .main,#top .ticket .stub{z-index:3;padding:clamp(14px,2.2vw,26px)}
+#top .conductor-bg{pointer-events:none}
+@media(max-width:700px){
+ body{padding-top:68px!important}
+ #top.hero.band{padding:0!important;margin:0!important}
+ #top .ticket{border-radius:0 0 18px 18px!important}
+ #top .ticket .main,#top .ticket .stub{padding:14px!important}
+}
 </style>
 </head>
 <body>
