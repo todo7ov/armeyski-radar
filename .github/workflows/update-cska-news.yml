@@ -4,7 +4,7 @@ on:
     paths:
       - ".github/workflows/update-cska-news.yml"
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,7 +35,9 @@ jobs:
           queries = [
               "ЦСКА София трансфери",
               "ЦСКА София футбол новини",
-              "стадион Българска армия ЦСКА"
+              "ЦСКА София слухове",
+              "стадион Българска армия ЦСКА",
+              "Българска армия стадион ЦСКА"
           ]
           allowed_sources = ("бгнес", "sportal", "арена спорт", "football24", "btv", "бта", "bta", "dir.bg", "бнт", "topsport", "gong", "стандарт", "sportlive", "90min", "90 минути", "lupa", "fakti", "novsport", "bnr", "dsport", "бпфл", "bpfl")
           cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=45)
