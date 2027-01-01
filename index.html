@@ -313,14 +313,14 @@ main,section,header,footer{overflow-x:clip}
 <link rel="stylesheet" href="site-nav.css?v=7">
 <link rel="stylesheet" href="stadium-gallery.css?v=2">
 <style id="radar-compact-ticket-hero">
-/* Keep the current ticket design, but remove every unused intro spacer. */
+/* Ticket page only: match ticket first, no conductor image or empty intro space. */
 #top.hero.band{position:relative;display:block!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;background:linear-gradient(125deg,#a50920,#c8102e 48%,#780817)!important}
 #top .brand,#top .top{display:none!important}
 #top .wrap{position:relative!important;z-index:2!important;width:100%!important;max-width:1240px!important;margin:0 auto!important;padding:0!important}
 #top .tilt{display:block!important;position:relative!important;z-index:3!important;min-height:0!important;height:auto!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;margin:0!important;padding:0!important}
 #top .ticket{display:grid!important;min-height:0!important;height:auto!important;margin:0!important;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,235,239,.88))!important;border:1px solid rgba(255,255,255,.58)!important;box-shadow:0 18px 48px rgba(45,0,10,.24),inset 0 1px 0 #fff!important}
 #top .ticket .main,#top .ticket .stub{position:relative;z-index:3;padding:clamp(14px,2.2vw,26px)}
-#top .conductor-bg{pointer-events:none}
+#top .conductor-bg{display:none!important}
 #top .radar-photo-rotator{z-index:0!important}
 #top .radar-photo-rotator:after{background:linear-gradient(110deg,rgba(115,0,20,.62),rgba(170,8,35,.48)),linear-gradient(0deg,rgba(20,0,5,.3),transparent 72%)}
 #top .blob{z-index:1}
@@ -339,11 +339,17 @@ main,section,header,footer{overflow-x:clip}
  #top .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
  #top .buy{min-height:50px;font-size:18px}
 }
+
+.home-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.home-section-heading h2{margin:0}
+.home-news-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 12px;border:1px solid rgba(200,16,46,.24);border-radius:999px;background:linear-gradient(145deg,#fff,#ffe9ed);color:#9e0924;text-decoration:none;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 5px 16px rgba(100,0,20,.08),inset 0 1px 0 #fff;transition:transform .2s ease,box-shadow .2s ease}
+.home-news-link svg{width:17px;height:17px;flex:none}
+.home-news-link:active{transform:scale(.97)}
+@media(max-width:420px){.home-section-heading{gap:8px}.home-news-link{min-height:38px;padding:7px 10px;font-size:13px}}
 </style>
 </head>
 <body>
 <header class="band hero" id="top">
-<div class="conductor-bg" aria-hidden="true"><img src="assets/conductor-v2.png" alt=""></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div>
   <div class="wrap">
     <div class="brand up"><img src="icon-192.png" alt="" width="64" height="64"><span class="bgflag" role="img" aria-label="Знамето на България"><i></i><i></i><i></i></span></div>
@@ -485,7 +491,7 @@ main,section,header,footer{overflow-x:clip}
 <section class="band">
   <div class="wrap grid2">
     <div class="rv l">
-      <h2>Последни новини</h2>
+      <div class="home-section-heading"><h2>Последни новини</h2><a class="home-news-link" href="news.html" aria-label="Отвори всички новини"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg><span>Всички новини</span></a></div>
       <ul class="news" id="news"></ul>
     </div>
     <div class="rv r">
