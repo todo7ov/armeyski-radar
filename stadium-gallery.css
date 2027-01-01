@@ -109,3 +109,10 @@ body[data-radar-page] .radar-story-reveal.is-visible{animation:radarRevealSweep 
 body[data-radar-page] .radar-photo-rotator{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important}
 body[data-radar-page] .radar-photo-rotator img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
 body[data-radar-page] header.hero,body[data-radar-page] header.ph,body[data-radar-page] .hero{position:relative!important;isolation:isolate!important}
+
+/* Keep every section on one dark canvas, including page-specific gradients. */
+body[data-radar-page] main{background:transparent!important}
+/* A short glass sheen hands off newly revealed cards without a loading flash. */
+body[data-radar-page] main .radar-story-reveal.is-visible:is(.story,.game,.card,.panel,.stat,.fan-card,.quiz-board,.season,.scenario-pinned){background-image:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.055) 50%,transparent 62%),linear-gradient(145deg,rgba(30,31,38,.96),rgba(15,16,21,.96))!important;background-size:250% 100%,100% 100%!important;animation:radarRevealShimmer 1.05s cubic-bezier(.2,.7,.25,1) both}
+@keyframes radarRevealShimmer{from{background-position:-140% 0,0 0}to{background-position:140% 0,0 0}}
+@media(prefers-reduced-motion:reduce){body[data-radar-page] main .radar-story-reveal.is-visible:is(.story,.game,.card,.panel,.stat,.fan-card,.quiz-board,.season,.scenario-pinned){animation:none!important}}
