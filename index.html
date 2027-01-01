@@ -285,7 +285,7 @@ main,section,header,footer{overflow-x:clip}
 .awaiting #forecastSection,.awaiting #sectors,.awaiting .meter,.awaiting #salesSection,.awaiting #livechip,.awaiting #bought,.awaiting .stub .small:last-child{display:none}
 .awaiting .stub .buy{background:linear-gradient(180deg,#e01a3a,#a50a20)}
 </style>
-<link rel="stylesheet" href="conductor.css?v=14">
+<link rel="stylesheet" href="conductor.css?v=15">
 <script defer src="fan-widgets.js?v=12"></script>
 <style id="radar-page-transitions">
 @view-transition { navigation: auto; }
@@ -311,7 +311,15 @@ main,section,header,footer{overflow-x:clip}
 }
 </style>
 <link rel="stylesheet" href="site-nav.css?v=5">
-<link rel="stylesheet" href="stadium-gallery.css?v=1">
+<link rel="stylesheet" href="stadium-gallery.css?v=2">
+<style id="radar-compact-ticket-hero">
+#top.hero.band{padding-top:clamp(12px,1.8vw,22px)!important;padding-bottom:clamp(18px,2.5vw,32px)!important}
+#top .brand{margin-bottom:9px}
+#top .brand img{width:50px;height:50px;border-radius:14px}
+#top .top{margin-bottom:15px}
+#top .ticket{position:relative;isolation:isolate}
+#top .ticket .main,#top .ticket .stub{z-index:3}
+</style>
 </head>
 <body>
 <header class="band hero" id="top">
@@ -954,6 +962,6 @@ reveal();
 </script>
 
 <script src="site-nav.js?v=5"></script>
-<script src="stadium-gallery.js?v=1" defer></script>
+<script src="stadium-gallery.js?v=2" defer></script>
 </body>
 </html>
