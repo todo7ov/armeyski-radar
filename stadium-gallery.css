@@ -1,6 +1,6 @@
 /* Stadium photo rotation and shared CSKA red visual language. */
 .radar-photo-rotator{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;isolation:isolate}
-.radar-photo-rotator img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;animation:radarPhotoCycle 72s linear infinite;animation-delay:calc(var(--photo-index)*-6s);filter:saturate(1.04) contrast(1.02)}
+.radar-photo-rotator img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;animation:radarPhotoCycle 72s linear infinite;animation-delay:calc(var(--photo-index)*6s);filter:saturate(1.04) contrast(1.02)}
 .radar-photo-rotator:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(115,0,20,.62),rgba(170,8,35,.48)),linear-gradient(0deg,rgba(20,0,5,.3),transparent 72%);z-index:1}
 @keyframes radarPhotoCycle{0%,7.8%{opacity:1}9%,100%{opacity:0}}
 header.hero,header.ph,.hero{position:relative;isolation:isolate}
@@ -22,3 +22,7 @@ body[data-radar-page="news"] .story.feature{background:linear-gradient(145deg,rg
 .radar-story-reveal.is-visible{opacity:1;transform:none;filter:none}
 .radar-story-reveal:hover{transform:translateY(-4px);transition-delay:0ms}
 @media(prefers-reduced-motion:reduce){.radar-photo-rotator img{animation:none!important;opacity:0}.radar-photo-rotator img:first-child{opacity:1}.radar-story-reveal{opacity:1;transform:none;filter:none;transition:none}}
+
+body[data-radar-page="games"] .hero{background:linear-gradient(125deg,#ef536a,#c8102e 58%,#a90827)!important;color:#fff}
+body[data-radar-page="games"] .hero .radar-photo-rotator:after{background:linear-gradient(110deg,rgba(200,16,46,.78),rgba(231,47,77,.55)),linear-gradient(0deg,rgba(95,0,18,.28),transparent 75%)}
+body[data-radar-page="games"] .pinned-game{border-color:rgba(200,16,46,.45);box-shadow:0 16px 40px rgba(200,16,46,.13)}
