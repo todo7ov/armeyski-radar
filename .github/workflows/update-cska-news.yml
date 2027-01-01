@@ -69,7 +69,7 @@ jobs:
                       if not title or not link.startswith("http"):
                           continue
                       low = (title + " " + desc).lower()
-                      if any(word in low for word in ("трансфер", "привлича", "напуска", "продава", "продаде", "подсил", "лапоухов", "цварц", "zwarts", "парма", "селекц", "оферта", "интерес към")):
+                      if any(word in low for word in ("трансфер", "привлича", "напуска", "подсил", "лапоухов", "цварц", "zwarts", "парма", "селекц", "оферта", "интерес към")):
                           kind = "transfer"
                       elif any(word in low for word in ("стадион", "армия", "музей", "трибуна")):
                           kind = "stadium"
