@@ -297,10 +297,15 @@ export default {
         title: "Ново известие от Армейския радар",
         body: "Отвори радара и провери последната актуална информация за ЦСКА.",
         url: "https://todo7ov.github.io/armeyski-radar/"
+      }),
+      runCampaign(env, "campaign:new-year-2027-v1", {
+        title: "Честита Нова година, армейци!",
+        body: "Нека 2027 г. бъде червена и успешна! Започни годината с дневния куиз за ЦСКА и продължи своя streak!",
+        url: "https://todo7ov.github.io/armeyski-radar/quiz.html"
       })
     ]).then(results => results.forEach((result, index) => {
       if (result.status === "rejected") console.error(
-        ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed", "Radar update campaign failed"][index],
+        ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed", "Daily quiz campaign v3 failed", "Radar update campaign failed", "New Year campaign failed"][index],
         String(result.reason)
       );
     })));
