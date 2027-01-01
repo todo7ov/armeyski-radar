@@ -1,0 +1,92 @@
+name: Update CSKA news feed
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out published site
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: Collect CSKA headlines from Google News RSS
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python - <<'PY'
+          import datetime, email.utils, html, json, os, re, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          site = Path("site")
+          target = site / "news-feed.json"
+          try:
+              existing = json.loads(target.read_text(encoding="utf-8"))
+          except Exception:
+              existing = {"items": []}
+          old_items = existing.get("items", []) if isinstance(existing, dict) else []
+          queries = [
+              "ЦСКА София трансфери",
+              "ЦСКА София футбол новини",
+              "стадион Българска армия ЦСКА"
+          ]
+          collected = {}
+          for query in queries:
+              params = urllib.parse.urlencode({"q": query, "hl": "bg", "gl": "BG", "ceid": "BG:bg"})
+              url = "https://news.google.com/rss/search?" + params
+              request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 CSKA-Radar-NewsBot/1.0"})
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      root = ET.fromstring(response.read())
+                  for item in root.findall(".//item"):
+                      title = html.unescape((item.findtext("title") or "").strip())
+                      link = (item.findtext("link") or "").strip()
+                      desc = html.unescape(re.sub(r"<[^>]+>", " ", item.findtext("description") or ""))
+                      desc = re.sub(r"\\s+", " ", desc).strip()
+                      source_node = item.find("source")
+                      source = (source_node.text or "Медия").strip() if source_node is not None else "Медия"
+                      pub = item.findtext("pubDate") or ""
+                      try:
+                          dt = email.utils.parsedate_to_datetime(pub)
+                          date_iso = dt.astimezone(datetime.timezone.utc).isoformat()
+                          date_label = dt.astimezone(datetime.timezone(datetime.timedelta(hours=2))).strftime("%d.%m.%Y %H:%M")
+                      except Exception:
+                          date_iso, date_label = "", ""
+                      if not title or not link.startswith("http"):
+                          continue
+                      low = (title + " " + desc).lower()
+                      if any(word in low for word in ("трансфер", "привлича", "напуска", "продава", "подсил", "лапоухов", "цварц", "селекц")):
+                          kind = "transfer"
+                      elif any(word in low for word in ("стадион", "армия", "музей", "трибуна")):
+                          kind = "stadium"
+                      else:
+                          kind = "club"
+                      key = link or title
+                      collected[key] = {"title": title, "link": link, "date": date_label, "published": date_iso, "source": source, "description": desc[:420], "kind": kind}
+              except Exception as exc:
+                  print("RSS source failed:", query, str(exc))
+          merged = {}
+          for item in old_items + list(collected.values()):
+              if isinstance(item, dict) and item.get("title") and item.get("link"):
+                  merged[item["link"]] = item
+          items = sorted(merged.values(), key=lambda x: x.get("published", ""), reverse=True)[:24]
+          payload = {"updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "items": items}
+          target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          print("Stored", len(items), "news items; fetched", len(collected), "new feed entries.")
+          PY
+      - name: Publish changed feed
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news-feed.json
+          if git diff --cached --quiet; then
+            echo "News feed is unchanged."
+            exit 0
+          fi
+          git commit -m "Update automatic CSKA news feed"
+          git push origin HEAD:gh-pages
