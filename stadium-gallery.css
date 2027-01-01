@@ -71,3 +71,11 @@ body[data-radar-page="news"] .filter.active{background:#c8102e!important;color:#
 body[data-radar-page="news"] .radar-story-reveal{opacity:0;transform:translateY(24px) scale(.985);filter:blur(10px);transition:opacity .78s cubic-bezier(.2,.7,.25,1),transform .78s cubic-bezier(.2,.7,.25,1),filter .78s ease;transition-delay:calc(var(--story-order)*35ms)}
 body[data-radar-page="news"] .radar-story-reveal.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 @media(prefers-reduced-motion:reduce){body[data-radar-page="news"] .radar-story-reveal{opacity:1;transform:none;filter:none;transition:none}}
+
+
+/* Red canvas for the final two sections: remove the white-dominant page background. */
+html:has(body[data-radar-page="news"]),html:has(body[data-radar-page="games"]){background:#c8102e!important;color-scheme:light!important}
+body[data-radar-page="news"],body[data-radar-page="games"]{background:#e9a1ad!important;background-color:#e9a1ad!important;color:#281014!important}
+body[data-radar-page="news"] main,body[data-radar-page="games"] main{background:linear-gradient(180deg,#efb2bc 0%,#e99eaa 100%)!important;color:#281014!important}
+body[data-radar-page="games"] .game,body[data-radar-page="games"] .pinned-game{background:linear-gradient(145deg,#ffe6e9,#f8cbd2)!important;color:#281014!important;border-color:rgba(160,0,30,.28)!important}
+body[data-radar-page="news"] .story,body[data-radar-page="news"] .story.feature{background:linear-gradient(145deg,#ffe6e9,#f8cbd2)!important;color:#281014!important;border-color:rgba(160,0,30,.28)!important}
