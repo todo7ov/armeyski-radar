@@ -23,3 +23,5 @@
  });
  inner.append(brand,nav);shell.append(inner);document.body.prepend(shell);
 })();
+// Mark internal section changes so destination pages skip the cold-start screen.
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;try{const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)sessionStorage.setItem("radar:skipBoot","1")}catch(_){}},true);
