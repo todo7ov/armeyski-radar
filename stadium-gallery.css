@@ -75,3 +75,32 @@ body[data-radar-page="news"] .story,body[data-radar-page="news"] .story.feature{
 
 /* Keep the ticket page's decorative hero blobs out of normal document flow. */
 #top > .blob { position: absolute; z-index: 0; }
+
+
+/* Army dark stadium system: shared across every section, with a mobile-first glass finish. */
+:root{color-scheme:dark;--radar-bg:#07090d;--radar-surface:rgba(20,22,28,.9);--radar-edge:rgba(255,255,255,.11);--radar-text:#f5f4f4;--radar-muted:#b8b4b8}
+body[data-radar-page]{background:radial-gradient(ellipse at 50% -18%,rgba(200,16,46,.2),transparent 42%),#07090d!important;color:var(--radar-text)!important}
+body[data-radar-page] main{color:var(--radar-text)!important;margin-top:0!important;padding-top:clamp(8px,2vw,18px)!important}
+body[data-radar-page] header.hero,body[data-radar-page] header.ph,body[data-radar-page] .hero{margin-top:0!important;overflow:hidden;background:#101116!important}
+body[data-radar-page] .radar-photo-rotator{z-index:0!important}
+body[data-radar-page] .radar-photo-rotator:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,9,.58),rgba(5,6,9,.36) 42%,rgba(7,9,13,.92)),linear-gradient(90deg,rgba(7,9,13,.28),transparent 70%);pointer-events:none}
+body[data-radar-page] header.hero>:not(.radar-photo-rotator),body[data-radar-page] header.ph>:not(.radar-photo-rotator),body[data-radar-page] .hero>:not(.radar-photo-rotator){position:relative;z-index:2}
+body[data-radar-page] main .story,body[data-radar-page] main .story.feature,body[data-radar-page] main .game,body[data-radar-page] main .pinned-game,body[data-radar-page] main .card,body[data-radar-page] main .panel,body[data-radar-page] main .glass,body[data-radar-page] main .stat,body[data-radar-page] main .quiz-board,body[data-radar-page] main .quiz-streak,body[data-radar-page] main .fan-card,body[data-radar-page] main .season,body[data-radar-page] main .scenario-pinned{background:linear-gradient(145deg,rgba(30,31,38,.96),rgba(15,16,21,.96))!important;color:#f5f4f4!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 16px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)!important}
+body[data-radar-page] main :is(.story,.game,.pinned-game,.card,.panel,.glass,.stat,.quiz-board,.quiz-streak,.fan-card,.season,.scenario-pinned) :is(p,small,.muted,.source,.disclaimer){color:#c6c1c5!important}
+body[data-radar-page] main :is(.section-title,.story h2,.game h2,.card h2,.panel h2){color:#fff!important}
+body[data-radar-page] main .filter,body[data-radar-page] main .tag{background:rgba(200,16,46,.16)!important;color:#ffdce2!important;border-color:rgba(255,255,255,.13)!important}
+body[data-radar-page] main .filter.active{background:#c8102e!important;color:white!important}
+body[data-radar-page="news"]{background:radial-gradient(ellipse at 50% -18%,rgba(200,16,46,.2),transparent 42%),#07090d!important;color:#f5f4f4!important}
+body[data-radar-page="news"] .story,body[data-radar-page="news"] .story.feature{background:linear-gradient(145deg,rgba(30,31,38,.96),rgba(15,16,21,.96))!important;color:#f5f4f4!important;border-color:rgba(255,255,255,.1)!important;box-shadow:0 16px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)!important}
+body[data-radar-page="news"] .story h2,body[data-radar-page="news"] .section-title{color:#fff!important}
+body[data-radar-page="news"] .story p,body[data-radar-page="news"] .eyebrow,body[data-radar-page="news"] .disclaimer{color:#c6c1c5!important}
+body[data-radar-page="news"] .tag{background:rgba(200,16,46,.16)!important;color:#ffdce2!important}
+body[data-radar-page="news"] .filter{background:rgba(30,31,38,.96)!important;color:#f5f4f4!important;border-color:rgba(255,255,255,.13)!important}
+body[data-radar-page="news"] .filter.active{background:#c8102e!important;color:white!important}
+/* Soft press squash on touch, with magnetic pull kept for precise desktop pointers. */
+@media(prefers-reduced-motion:no-preference){body[data-radar-page] main :is(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta){transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,background-color .24s ease}body[data-radar-page] main :is(button,.btn,.buy,.sub,.pill,.action,[role=button],a.cta):active{transform:scale(.965)!important}}
+/* Reveal sweep pairs with the fade, rise and unblur on every page. */
+body[data-radar-page] .radar-story-reveal.is-visible{animation:radarRevealSweep .72s cubic-bezier(.2,.7,.25,1) both}
+@keyframes radarRevealSweep{0%{background-position:-140% 0}100%{background-position:140% 0}}
+@media(max-width:600px){body[data-radar-page] main{padding-top:6px!important}body[data-radar-page] .radar-photo-rotator img{object-position:center 42%}}
+@media(prefers-reduced-motion:reduce){body[data-radar-page] .radar-story-reveal.is-visible{animation:none!important}}
