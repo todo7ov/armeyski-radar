@@ -702,7 +702,7 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
 </section>
 <p class="note">Резултатът се запазва на това устройство за деня.</p></div></section></main>
 <footer class="band"><div class="wrap"><p>Неофициална фенска страница. Не е свързана с ПФК ЦСКА София.</p></div><nav class="radar-legal-links" aria-label="Правна информация" style="display:flex;flex-wrap:wrap;gap:12px;margin:18px auto 0;width:min(1240px,calc(100% - 32px));font-size:14px"><a href="privacy.html">Поверителност</a><a href="terms.html">Условия и отказ от отговорност</a></nav></footer>
-<script src="quiz-data.js"></script><script>
+<script src="quiz-data.js"></script><script src="quiz-series-2027.js"></script><script>
 (function(){
  const $=id=>document.getElementById(id);
  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Sofia",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
@@ -711,14 +711,24 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
  const day=Math.floor(Date.UTC(+date.year,+date.month-1,+date.day)/86400000);
  $("date").textContent=new Intl.DateTimeFormat("bg-BG",{timeZone:"Europe/Sofia",dateStyle:"long"}).format(new Date());
  const pool=window.ARMY_QUIZ||[];
- if(pool.length<10){$("question").textContent="Куизът временно не е наличен.";return;}
+ const series=window.ARMY_QUIZ_SERIES||[];
  let seed=(day+20261223)>>>0;
  function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
  function shuffled(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
- // Дневният куиз съдържа 4 лесни, 3 средни и 3 трудни въпроса.
- const easy=pool.slice(0,9),medium=pool.slice(9,18),hard=pool.slice(18);
- const chosen=[...shuffled(easy).slice(0,4),...shuffled(medium).slice(0,3),...shuffled(hard).slice(0,3)];
- const questions=chosen.map(item=>{const opts=shuffled(item.options.map((text,index)=>({text,index})));return {...item,opts,correct:opts.findIndex(x=>x.index===0)};});
+ const seriesStart=Math.floor(Date.UTC(2027,0,2)/86400000);
+ const seriesOffset=day-seriesStart;
+ let chosen=[],seriesBlock=0;
+ if(seriesOffset>=0&&seriesOffset<10){
+  seriesBlock=seriesOffset+1;
+  chosen=series.filter(item=>item.block===seriesBlock);
+  if(chosen.length!==10){$("question").textContent="Дневният блок временно не е наличен.";return;}
+  $("date").textContent+=" · Блок "+seriesBlock+" от 10";
+ }else{
+  if(pool.length<10){$("question").textContent="Куизът временно не е наличен.";return;}
+  const easy=pool.slice(0,9),medium=pool.slice(9,18),hard=pool.slice(18);
+  chosen=[...shuffled(easy).slice(0,4),...shuffled(medium).slice(0,3),...shuffled(hard).slice(0,3)];
+ }
+ const questions=chosen.map(item=>{const opts=shuffled(item.options.map((text,index)=>({text,index})));const answer=Number.isInteger(item.answer)?item.answer:0;return {...item,opts,correct:opts.findIndex(x=>x.index===answer)};});
  let state={index:0,answers:[],used:{fifty:false,hint:false,skip:false},removed:{},hints:{}};
  try{
   const saved=JSON.parse(localStorage.getItem("armyQuiz10:"+dayKey)||"null");
