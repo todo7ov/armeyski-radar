@@ -18,7 +18,7 @@
  document.body.dataset.radarPage=page;
  // Start each visit with a different photograph from the previous page view.
  let previous=-1;
- try{previous=Number(sessionStorage.getItem('radar:last-photo'));}catch(_){}
+ try{const saved=sessionStorage.getItem('radar:last-photo');previous=saved===null?-1:Number(saved);}catch(_){}
  let first=Math.floor(Math.random()*photos.length);
  for(let i=0;i<photos.length&&first===previous;i++)first=(first+1)%photos.length;
  try{sessionStorage.setItem('radar:last-photo',String(first));}catch(_){}
