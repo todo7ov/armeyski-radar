@@ -1,44 +1,6 @@
-/* Stadium photo rotation and shared CSKA red visual language. */
-.radar-photo-rotator{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;isolation:isolate}
-.radar-photo-rotator img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:0;animation:radarPhotoCycle 72s linear infinite both;animation-delay:calc(var(--photo-index)*6s);filter:saturate(1.04) contrast(1.02)}
-.radar-photo-rotator:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(115,0,20,.62),rgba(170,8,35,.48)),linear-gradient(0deg,rgba(20,0,5,.3),transparent 72%);z-index:1}
-@keyframes radarPhotoCycle{0%,7.8%{opacity:1}9%,100%{opacity:0}}
-header.hero,header.ph,.hero{position:relative;isolation:isolate}
-header.hero>:not(.radar-photo-rotator),header.ph>:not(.radar-photo-rotator),.hero>:not(.radar-photo-rotator){position:relative;z-index:2}
-.slides{display:none!important}
-body[data-radar-page="quiz"] .hero .radar-photo-rotator:after{background:linear-gradient(110deg,rgba(94,0,14,.5),rgba(180,12,42,.35)),linear-gradient(0deg,rgba(30,0,8,.35),transparent 75%)}
-body[data-radar-page="news"]{background:#fff3f4!important;color:#281014}
-body[data-radar-page="news"]:before,body[data-radar-page="news"]:after{display:none!important}
-body[data-radar-page="news"] .hero{background:linear-gradient(125deg,#ef536a,#c8102e 58%,#a90827)!important;color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
-body[data-radar-page="news"] .hero .radar-photo-rotator:after{background:linear-gradient(110deg,rgba(200,16,46,.76),rgba(231,47,77,.55))}
-body[data-radar-page="news"] main{color:#281014}
-body[data-radar-page="news"] .story{background:rgba(255,255,255,.82)!important;border:1px solid rgba(200,16,46,.14)!important;color:#281014;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:0 12px 34px rgba(120,0,24,.09),inset 0 1px 0 #fff}
-body[data-radar-page="news"] .story p,body[data-radar-page="news"] .disclaimer{color:#765d61}
-body[data-radar-page="news"] .story h2,body[data-radar-page="news"] .section-title{color:#8e0716}
-body[data-radar-page="news"] .filter{background:rgba(255,255,255,.8);border-color:rgba(200,16,46,.18);color:#8e0716}
-body[data-radar-page="news"] .filter.active{background:#c8102e;color:#fff;border-color:#c8102e}
-body[data-radar-page="news"] .story.feature{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,232,236,.92))!important;border-color:rgba(200,16,46,.35)!important}
-.radar-story-reveal{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px);transition:opacity .62s cubic-bezier(.2,.7,.25,1),transform .62s cubic-bezier(.2,.7,.25,1),filter .62s ease;transition-delay:calc(var(--story-order)*45ms)}
-.radar-story-reveal.is-visible{opacity:1;transform:none;filter:none}
-.radar-story-reveal:hover{transform:translateY(-4px);transition-delay:0ms}
-@media(prefers-reduced-motion:reduce){.radar-photo-rotator img{animation:none!important;opacity:0}.radar-photo-rotator img:first-child{opacity:1}.radar-story-reveal{opacity:1;transform:none;filter:none;transition:none}}
-
-body[data-radar-page="games"] .hero{background:linear-gradient(125deg,#ef536a,#c8102e 58%,#a90827)!important;color:#fff}
-body[data-radar-page="games"] .hero .radar-photo-rotator:after{background:linear-gradient(110deg,rgba(200,16,46,.78),rgba(231,47,77,.55)),linear-gradient(0deg,rgba(95,0,18,.28),transparent 75%)}
-body[data-radar-page="games"] .pinned-game{border-color:rgba(200,16,46,.45);box-shadow:0 16px 40px rgba(200,16,46,.13)}
-
-/* Force the light CSKA-red palette on News and Games, regardless of saved theme. */
-html:has(body[data-radar-page="news"]),html:has(body[data-radar-page="games"]){color-scheme:light!important;background:#fff3f4!important}
-body[data-radar-page="news"],body[data-radar-page="games"]{background:#fff3f4!important;background-color:#fff3f4!important;color:#281014!important}
-body[data-radar-page="news"] main,body[data-radar-page="games"] main{color:#281014!important}
-body[data-radar-page="games"] .game,body[data-radar-page="games"] .pinned-game{background:linear-gradient(145deg,#fff,#ffe9ed)!important;border:1px solid rgba(200,16,46,.18)!important;color:#281014!important;box-shadow:0 14px 36px rgba(120,0,24,.09),inset 0 1px 0 #fff!important}
-body[data-radar-page="games"] .pinned-game{border:2px solid rgba(200,16,46,.42)!important}
-body[data-radar-page="games"] .game-intro,body[data-radar-page="games"] .slot label,body[data-radar-page="games"] .lineup-count,body[data-radar-page="games"] .status,body[data-radar-page="games"] .directions{color:#765d61!important}
-body[data-radar-page="games"] .clue-box,body[data-radar-page="games"] .scorebox{background:#fff0f2!important;color:#281014!important;border-color:rgba(200,16,46,.14)!important}
-body[data-radar-page="games"] .option,body[data-radar-page="games"] select{background:#fff!important;color:#281014!important;border-color:rgba(200,16,46,.2)!important}
-body[data-radar-page="games"] .hero,body[data-radar-page="news"] .hero{background:linear-gradient(125deg,#ef536a,#c8102e 58%,#a90827)!important;color:#fff!important}
 body[data-radar-page="news"] .story{background:linear-gradient(145deg,#fff,#fff0f2)!important;color:#281014!important;border-color:rgba(200,16,46,.16)!important}
 body[data-radar-page="news"] .story p,body[data-radar-page="news"] .disclaimer{color:#765d61!important}
+
 
 /* Cross-fade photos with a soft focus transition. Each page visit gets its own random starting image. */
 .radar-photo-rotator img{animation:radarPhotoCycle 72s linear infinite both;animation-delay:calc(var(--photo-index)*6s);will-change:opacity,filter,transform}
@@ -51,6 +13,8 @@ body[data-radar-page="news"] .story p,body[data-radar-page="news"] .disclaimer{c
 .radar-story-reveal.is-visible{opacity:1;transform:none;filter:none}
 .radar-story-reveal:hover{transform:translateY(-3px);transition-delay:0ms}
 @media(prefers-reduced-motion:reduce){.radar-photo-rotator img{animation:none!important;opacity:0;filter:none;transform:none}.radar-photo-rotator img:first-child{opacity:1}.radar-story-reveal{opacity:1;transform:none;filter:none;transition:none}}
+
+
 
 
 /* News: readable light-red cards and a clear fade/defog reveal. */
@@ -73,12 +37,15 @@ body[data-radar-page="news"] .radar-story-reveal.is-visible{opacity:1;transform:
 @media(prefers-reduced-motion:reduce){body[data-radar-page="news"] .radar-story-reveal{opacity:1;transform:none;filter:none;transition:none}}
 
 
+
+
 /* Red canvas for the final two sections: remove the white-dominant page background. */
 html:has(body[data-radar-page="news"]),html:has(body[data-radar-page="games"]){background:#c8102e!important;color-scheme:light!important}
 body[data-radar-page="news"],body[data-radar-page="games"]{background:#e9a1ad!important;background-color:#e9a1ad!important;color:#281014!important}
 body[data-radar-page="news"] main,body[data-radar-page="games"] main{background:linear-gradient(180deg,#efb2bc 0%,#e99eaa 100%)!important;color:#281014!important}
 body[data-radar-page="games"] .game,body[data-radar-page="games"] .pinned-game{background:linear-gradient(145deg,#ffe6e9,#f8cbd2)!important;color:#281014!important;border-color:rgba(160,0,30,.28)!important}
 body[data-radar-page="news"] .story,body[data-radar-page="news"] .story.feature{background:linear-gradient(145deg,#ffe6e9,#f8cbd2)!important;color:#281014!important;border-color:rgba(160,0,30,.28)!important}
+
 
 /* Mobile visual finish: layered surfaces instead of flat, empty colour panels.
    Keep the News cards unchanged because their current treatment is intentional. */
@@ -105,3 +72,6 @@ body[data-radar-page="news"] .story,body[data-radar-page="news"] .story.feature{
   background-image:radial-gradient(ellipse at 100% 0,rgba(200,16,46,.09),transparent 48%),linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,235,239,.9))!important;
  }
 }
+
+/* Keep the ticket page's decorative hero blobs out of normal document flow. */
+#top > .blob { position: absolute; z-index: 0; }
