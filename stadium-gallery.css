@@ -39,3 +39,15 @@ body[data-radar-page="games"] .option,body[data-radar-page="games"] select{backg
 body[data-radar-page="games"] .hero,body[data-radar-page="news"] .hero{background:linear-gradient(125deg,#ef536a,#c8102e 58%,#a90827)!important;color:#fff!important}
 body[data-radar-page="news"] .story{background:linear-gradient(145deg,#fff,#fff0f2)!important;color:#281014!important;border-color:rgba(200,16,46,.16)!important}
 body[data-radar-page="news"] .story p,body[data-radar-page="news"] .disclaimer{color:#765d61!important}
+
+/* Cross-fade photos with a soft focus transition. Each page visit gets its own random starting image. */
+.radar-photo-rotator img{animation:radarPhotoCycle 72s linear infinite both;animation-delay:calc(var(--photo-index)*6s);will-change:opacity,filter,transform}
+@keyframes radarPhotoCycle{
+ 0%,.5%{opacity:0;filter:blur(12px);transform:scale(1.025)}
+ 1.8%,7%{opacity:1;filter:blur(0);transform:scale(1)}
+ 8.3%,100%{opacity:0;filter:blur(12px);transform:scale(1.025)}
+}
+.radar-story-reveal{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px);transition:opacity .62s cubic-bezier(.2,.7,.25,1),transform .62s cubic-bezier(.2,.7,.25,1),filter .62s ease;transition-delay:calc(var(--story-order)*35ms)}
+.radar-story-reveal.is-visible{opacity:1;transform:none;filter:none}
+.radar-story-reveal:hover{transform:translateY(-3px);transition-delay:0ms}
+@media(prefers-reduced-motion:reduce){.radar-photo-rotator img{animation:none!important;opacity:0;filter:none;transform:none}.radar-photo-rotator img:first-child{opacity:1}.radar-story-reveal{opacity:1;transform:none;filter:none;transition:none}}
