@@ -415,11 +415,37 @@ main,section,header,footer{overflow-x:clip}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .tools button,#armyOpen{font:700 16px "Sofia Sans",sans-serif;border:1px solid #ffffff36;color:white;background:#202025;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
 #armyOpen,.tools button[aria-pressed=true]{background:#ae1230}
-#armyOpen{margin-bottom:18px}
-#arena{background:#12161b;border-radius:18px;overflow:hidden;padding:10px;margin-bottom:22px;color:white}
-#arena canvas{display:block;width:100%;height:clamp(320px,55vh,620px);border-radius:12px;touch-action:none}
-#arena small{display:block;color:#ddd;padding:6px}
-#arena a{color:white;text-decoration:underline}
+#armyOpen{margin-bottom:18px;scroll-margin-top:94px}
+#arena{background:#121419;border:1px solid #ffffff25;border-radius:20px;overflow:hidden;padding:clamp(7px,1vw,12px);margin-bottom:24px;color:white;scroll-margin-top:90px;outline-offset:3px}
+#arena [hidden],#arena[hidden]{display:none!important}
+#arena button,#arena select{color:#fafafa;background:#23262e;font:700 16px "Sofia Sans",sans-serif;border:1px solid #ffffff18;min-height:44px;border-radius:11px;cursor:pointer;min-width:0;padding:4px 8px;line-height:1.15}
+#arena button[aria-pressed=true]{background:#b61232;border-color:#ef5269}
+#arena :focus-visible{outline:2px solid white;outline-offset:-3px}
+#arena .standTabs,#seatOptions,.orbitKeys,#seatOptions label{display:flex;align-items:stretch;gap:6px}
+#arena .standTabs button{flex:1}
+#arena .standTabs button:last-child{flex:1.55}
+#seatOptions{margin-top:8px}
+#seatOptions label{flex:1;align-items:center;font-size:14px;color:#ddd;min-width:0;justify-content:center}
+#seatOptions select{flex:auto}
+.viewport3d{position:relative;margin:9px 0;background:#1f2429;border-radius:13px;overflow:hidden}
+#arena canvas{display:block;width:100%;height:clamp(270px,56svh,655px);cursor:grab;touch-action:none}
+#arena canvas:active{cursor:grabbing}
+#where3d,.orbitKeys{position:absolute;left:10px;display:flex;align-items:center}
+#where3d{background:#091118dc;top:10px;border-radius:8px;padding:5px 10px;font:700 14px "Sofia Sans",sans-serif;pointer-events:none}
+.orbitKeys{bottom:9px;right:10px;pointer-events:none}
+#arena .orbitKeys button{background:#0b0f16cc;width:44px;font:600 19px system-ui;pointer-events:auto}
+.orbitKeys button:nth-child(3){margin-left:auto}
+#arena small{display:block;font:400 14px/1.45 "Sofia Sans",sans-serif;color:#c0c6d2;padding:10px 4px 3px}
+#arena a{color:white;text-decoration:underline;white-space:nowrap}
+#panel,#mapc{scroll-margin-top:94px}
+@media(max-width:700px){
+ #arena{margin-inline:-8px}
+ #arena canvas{height:clamp(245px,78vw,46svh)}
+ #arena .standTabs button{padding:3px;font-size:14px}
+ #arena .standTabs:first-child button{font-size:17px}
+ #seatOptions label{flex-direction:column;align-items:stretch;gap:2px}
+ #arena .standTabs{gap:4px}
+}
 </style></head>
 <body>
 <style>
@@ -454,15 +480,44 @@ body[data-radar-page]:not([data-radar-page="home"]) #top.hero.ph > .radar-photo-
 <section class="band" id="map">
   <div class="wrap">
     <button id="armyOpen" aria-expanded="false" aria-controls="arena">Виж Армията · 3D</button>
-    <div hidden id="arena"><canvas aria-label="Интерактивен модел на Българска армия"></canvas>
-    <div class="tools"><button>Отвън</button><button>Отгоре</button><button>Терен</button><button>Без козирка</button><button aria-label="Завърти наляво">←</button><button aria-label="Завърти надясно">→</button><button aria-label="Приближи">+</button><button aria-label="Отдалечи">−</button></div>
-    <small id="arenaHint">Плъзни за завъртане. Авторска визуализация с приблизителни размери · <a href="https://armiyata360.com/aktualen/">Армията 360° ↗</a></small></div>
-    <script defer src="arena.js"></script>
+    <div id="arena" hidden role="region" aria-label="Гледка от трибуните" tabindex="-1">
+      <div id="arenaControls">
+        <div class="standTabs" role="group" aria-label="Избери трибуна">
+          <button data-view="A" aria-label="Сектор А">А</button>
+          <button data-view="B" aria-label="Сектор Б">Б</button>
+          <button data-view="V" aria-label="Сектор В">В</button>
+          <button data-view="G" aria-label="Сектор Г">Г</button>
+          <button data-view="AW">Гости</button>
+        </div>
+        <div id="seatOptions" hidden>
+          <label>Блок<select id="standBlock"></select></label>
+          <label>Гледка<select id="standLevel"><option value="0">Ниско</option><option value="1" selected>В средата</option><option value="2">Високо</option></select></label>
+        </div>
+        <div class="viewport3d">
+          <canvas tabindex="0" aria-label="Панорама на стадиона. Завърти със стрелките, приближи с плюс или отдалечи с минус."></canvas>
+          <span id="where3d" role="status">Зареждане…</span>
+          <div class="orbitKeys">
+            <button data-action="left" aria-label="Завърти наляво">←</button>
+            <button data-action="right" aria-label="Завърти надясно">→</button>
+            <button data-action="out" aria-label="Отдалечи">−</button>
+            <button data-action="in" aria-label="Приближи">+</button>
+          </div>
+        </div>
+        <div class="standTabs" role="group" aria-label="Общи изгледи">
+          <button data-view="outside">Отвън</button>
+          <button data-view="top">Отгоре</button>
+          <button data-view="field">Терен</button>
+          <button data-action="roof" aria-pressed="false">Скрий покрива</button>
+        </div>
+      </div>
+      <small id="arenaHint">Избери сектор, блок и височина. Плъзни за оглед или приближи с два пръста. Гледките са ориентировъчни. <a href="https://balgarskaarmiya.com/site-and-seat-maps" target="_blank" rel="noopener">Официална схема ↗</a> · <a href="https://armiyata360.com/aktualen/" target="_blank" rel="noopener">Армията 360° ↗</a></small>
+    </div>
+    <script defer src="arena.js?v=stands1"></script>
     <h2 class="rv">Схема на стадиона</h2>
     <p class="small rv" style="margin:-6px 0 18px">Север е горе. Теренът е по дължина от Г към Б, там са вратите. Натисни трибуна, вход или знак, за да видиш подробности.</p>
     <div class="mapw">
       <div class="glass map rv l" id="mapc">
-<div class="tools" id="planTools"><button data-sector="A">А</button><button data-sector="B">Б</button><button data-sector="V">В</button><button data-sector="G">Г</button><button id="zoomPlan">Увеличи</button></div>
+<div class="tools" id="planTools"><button data-sector="A">А</button><button data-sector="B">Б</button><button data-sector="V">В</button><button data-sector="G">Г</button><button data-sector="AW">Гости</button><button id="zoomPlan">Увеличи</button></div>
 <div class="plan-view"><svg viewBox="0 0 720 880" role="group" aria-label="Подробна схема на стадион Българска армия">
 <defs>
 <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8f4e"/><stop offset=".5" stop-color="#28a65d"/><stop offset="1" stop-color="#1f8f4e"/></linearGradient>
@@ -679,7 +734,7 @@ function show(kind, id, keep){
   if (!keep) pi = 0; cur = [kind, id];
   document.querySelectorAll(".st,.en").forEach(g => g.classList.toggle("sel", (kind === "s" ? g.dataset.s : g.dataset.e) === id));
   mapc.classList.toggle("has", kind === "s");
-  panel.innerHTML = `<div class="fade">${photo(x)}<span class="k">${x.k}</span><h3>${x.n}</h3>${x.d ? `<p style="margin:0">${x.d}</p>` : ""}<ul>${x.li.map(t => `<li>${t}</li>`).join("")}</ul>${chips}</div>`;
+  panel.innerHTML = `<div class="fade">${photo(x)}<span class="k">${x.k}</span><h3>${x.n}</h3>${kind==="s"?`<button class="pill" data-visit="${id}">Виж оттук в 3D ↗</button>`:""}${x.d ? `<p style="margin:0">${x.d}</p>` : ""}<ul>${x.li.map(t => `<li>${t}</li>`).join("")}</ul>${chips}</div>`;
   panel.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", kind === "s" && b.dataset.p === id));
 }
 panel.addEventListener("click", e => {
