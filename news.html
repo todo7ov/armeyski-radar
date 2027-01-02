@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8e0716">
 <title>Новини | Армейски радар</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="fonts/sofia.css">
 <style>
 :root{color-scheme:light dark;--red:#c8102e;--bg:light-dark(#fff5f5,#120405);--ink:light-dark(#1d0b0d,#fbefef);--mut:light-dark(#755d60,#d4b8ba);--glass:light-dark(rgba(255,255,255,.82),rgba(40,10,14,.72));--line:light-dark(rgba(120,20,30,.14),rgba(255,255,255,.13))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -27,7 +27,7 @@ body:before,body:after{display:none!important;content:none!important}
 .story{background:linear-gradient(145deg,#fff,#fff0f2)!important;color:#281014;border:1px solid rgba(200,16,46,.16)!important}
 </style>
 <link rel="stylesheet" href="site-nav.css?v=6">
-<link rel="stylesheet" href="stadium-gallery.css?v=10">
+<link rel="stylesheet" href="stadium-gallery.css?v=rights1">
 
 <style id="radar-fixed-light-theme">
 /* These two sections intentionally use the light CSKA-red palette. */
@@ -209,8 +209,8 @@ async function loadAutoNews(){
    const eyebrow=document.createElement('div');eyebrow.className='eyebrow';
    const tag=document.createElement('span');tag.className='tag';tag.textContent=item.kind==='transfer'?'Трансфери':item.kind==='stadium'?'Стадион':'ЦСКА';
    const date=document.createElement('span');date.textContent=(item.date||'')+(item.source?' · '+item.source:'');eyebrow.append(tag,date);
-   const title=document.createElement('h2');title.textContent=item.title;
-   const p=document.createElement('p');p.textContent=item.description||'Отвори източника за повече информация.';
+   const title=document.createElement('h2');title.textContent=item.title.split(/\s+/).slice(0,6).join(" ").replace(/…+$/,"")+"…";
+   const p=document.createElement('p');p.textContent='Отвори източника за повече информация.';
    const a=document.createElement('a');a.className='source';a.href=item.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Източник: '+(item.source||'Публикация')+' · Прочети ↗';
    card.append(eyebrow,title,p,a);grid.append(card);
    requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('is-visible')));
@@ -222,6 +222,6 @@ async function loadAutoNews(){
 loadAutoNews();setInterval(loadAutoNews,30*60*1000);
 
 </script>
-<script src="site-nav.js?v=6"></script>
-<script src="stadium-gallery.js?v=2" defer></script>
+<script src="site-nav.js?v=rights1"></script>
+<script src="stadium-gallery.js?v=rights1" defer></script>
 </body></html>

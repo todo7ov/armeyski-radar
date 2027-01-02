@@ -1,17 +1,17 @@
 (()=>{
  const photos=[
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Stadium_Narodna_armia_Sofia.gif?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Balgarska-Armija-Stadion.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Balgarska_Armiya_CSKA.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Balgarska_armiya_stadium,_sector_A.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Bulgarian_Army_Stadium_Gate.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Balgarska_Armija_2017.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Balgarska_Armija_2017-1.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/CSKA-Fans-Balgarska-Armia-Stadium.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/CSKA_Sofia,_31-10-2026.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/New_Bulgarian_Army_Stadium_31-10-2026.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/StadionBalgarskaArmia.jpg?width=1600",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Substitutes'_bench,_%22Bulgarian_Army%22_Stadium,_Sofia,_Bulgaria.jpg?width=1600"
+  "commons/10.jpg",
+  "commons/1.jpg",
+  "commons/4.jpg",
+  "commons/5.jpg",
+  "commons/6.jpg",
+  "commons/3.jpg",
+  "commons/2.jpg",
+  "commons/7.jpg",
+  "commons/8.jpg",
+  "commons/9.jpg",
+  "commons/11.jpg",
+  "commons/15.jpg"
  ];
  const path=location.pathname.toLowerCase();
  const page=path.endsWith('/quiz.html')?'quiz':path.endsWith('/news.html')?'news':path.endsWith('/games.html')?'games':path.endsWith('/stadium.html')?'stadium':path.endsWith('/matchday.html')?'matchday':'home';
@@ -40,11 +40,18 @@
   // Only transition between frames that have actually loaded.
   const frames = Array.from(layer.children);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const credit=document.createElement("a");
+  credit.style.cssText="position:absolute!important;inset:auto 12px 8px auto!important;z-index:5!important;background:#080808cc;color:white;font:12px/1.35 system-ui;padding:5px 8px;border-radius:8px;pointer-events:auto";
+  host.append(credit);
+  const authors=["dimnikolov","Wiöldcard","Wiöldcard","dimnikolov","Nicksss93","Olos88","Nicksss93","Biso","Biso","Nicksss93","Nicksss93","Nicksss93","Nicksss93","Inot","Biso"];
   let current;
   function show(frame) {
    frame.style.setProperty('opacity','1','important');
    if(current) current.style.setProperty('opacity','0','important');
    current = frame;
+   const id=Number(frame.getAttribute("src").match(/\d+/)[0]);
+   credit.href="terms.html#photo-"+id;
+   credit.textContent="Снимка · "+authors[id-1]+" ↗";
   }
   for(const frame of frames){
    frame.style.setProperty('animation','none','important');

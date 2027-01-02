@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@900&display=swap');
+@import url('fonts/sofia.css');
 body[data-radar-page="news"] .story{background:linear-gradient(145deg,#fff,#fff0f2)!important;color:#281014!important;border-color:rgba(200,16,46,.16)!important}
 body[data-radar-page="news"] .story p,body[data-radar-page="news"] .disclaimer{color:#765d61!important}
 

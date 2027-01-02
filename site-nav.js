@@ -34,17 +34,22 @@
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||a.target==="_blank"||e.defaultPrevented)return;try{const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)sessionStorage.setItem("radar:skipBoot","1")}catch(_){}},true);
 // Sync only completion dates for this browser's existing push subscription.
 (() => {
+  const info=document.createElement("div");
+  info.style.cssText="position:relative;text-align:center;padding:20px 14px calc(35px + env(safe-area-inset-bottom));background:#100d10;color:#eee;font:14px/1.8 system-ui;overflow-wrap:anywhere";
+  info.innerHTML='Независим фенски проект без връзка с ПФК ЦСКА София<br><a style="color:inherit" href="privacy.html">Поверителност</a> · <a style="color:inherit" href="terms.html">Условия и снимки</a> · <a style="color:inherit" href="mailto:alexandar.photography.bg@gmail.com">Контакт</a>';
+  document.body.append(info);
   if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
   const sofia = new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Sofia",dateStyle:"short"});
   async function syncQuiz(event) {
     try {
+      const choice=localStorage.getItem("radar:quiz-choice"); if(!choice)return;
       const today = sofia.format(new Date());
       const history = JSON.parse(localStorage.getItem("armyQuizHistory:v1") || "[]");
       const day = event?.detail === today ? today : history.map(item => item.date).sort().pop();
       if (!day || day > today || Date.parse(day) < Date.parse(today)-86400000) return;
       const reg = await navigator.serviceWorker.getRegistration();
       const sub = await reg?.pushManager.getSubscription();
-      if (!sub || localStorage.getItem("radar:quiz-synced") === day + sub.endpoint.slice(-24)) return;
+      if (!sub || sub.endpoint.slice(-24)!==choice || localStorage.getItem("radar:quiz-synced") === day + sub.endpoint.slice(-24)) return;
       const {endpoint,keys} = sub.toJSON();
       const res = await fetch("https://armeyski-radar-push.tatibatito.workers.dev/quiz-complete", {
         method:"POST", headers:{"Content-Type":"application/json"}, keepalive:true,
@@ -54,6 +59,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a|
     } catch { /* Retry from the saved history when the app returns online. */ }
   }
   window.addEventListener("radar:quiz-finished",syncQuiz);
+  window.addEventListener("radar:quiz-choice",syncQuiz);
   window.addEventListener("online",syncQuiz);
   window.addEventListener("pageshow",syncQuiz);
 })();
