@@ -176,7 +176,7 @@ body[data-radar-page="games"] .option.wrong{color:#a50920!important}
 body[data-radar-page="news"] .story .source{color:#c8102e!important}
 body[data-radar-page="news"] .hero,body[data-radar-page="games"] .hero{background:linear-gradient(125deg,#ef536a,#c8102e 58%,#a90827)!important;color:#fff!important}
 </style>
-</head>
+<style>#daily-quiz,#lineup{scroll-margin-top:110px}#lineup select{font-size:16px;background:#23191c!important;color:white!important;color-scheme:dark}#quizFrame[hidden]{display:none!important}</style></head>
 <body><div id="radar-boot" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-brand"><span class="boot-halo"></span><img src="icon-192.png" alt=""></div><div class="boot-title">АРМЕЙСКИ РАДАР</div><div class="boot-caption">Сканираме за армейски новини</div><div class="boot-scene"><div class="boot-ticket"><svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><path d="M5 8a5 5 0 0 1 5-5h52a5 5 0 0 1 5 5v6a6 6 0 0 0 0 12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-6a6 6 0 0 0 0-12V8Z" fill="#c8102e" stroke="#ffb5c1" stroke-width="1.5"/><path d="M27 5v34" stroke="#fff9" stroke-width="1.5" stroke-dasharray="3 3"/><path d="m42 15 3 3 6-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-radar"><i></i></div></div><div class="boot-progress"><div class="boot-percent"><span>ЗАРЕЖДАНЕ</span><span id="radar-boot-percent">0%</span></div><div class="boot-progress-line"><i id="radar-boot-fill"></i></div></div></div></div>
 <div class="site-shell"><div class="site-shell-inner"><a class="site-brand" href="./" aria-label="Начална страница"><img src="icon-192.png" alt="Армейски радар"></a><nav class="site-nav" aria-label="Основна навигация">
 <a href="./" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg><span>Билети</span></a>
@@ -186,17 +186,18 @@ body[data-radar-page="news"] .hero,body[data-radar-page="games"] .hero{backgroun
 </nav></div></div>
 <script>(()=>{const current=location.pathname.endsWith('/stadium.html')?'stadium':location.pathname.endsWith('/matchday.html')?'matchday':(location.pathname.endsWith('/games.html')||location.pathname.endsWith('/quiz.html'))?'games':'home';const shell=document.querySelector('.site-shell');if(!shell)return;const nav=shell.querySelector('.site-nav');const links=[...nav.querySelectorAll('a')];const index=links.findIndex(a=>(a.dataset.page|| (a.getAttribute('href')==='./'?'home':a.getAttribute('href')==='stadium.html'?'stadium':a.getAttribute('href')==='matchday.html'?'matchday':a.getAttribute('href')==='games.html'?'games':''))===current);links.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const key='armyRadarPersistentNav';document.addEventListener('click',ev=>{const a=ev.target.closest('a[href]');if(!a)return;let target='';try{const p=new URL(a.href,location.href).pathname;target=p.endsWith('/stadium.html')?'stadium':p.endsWith('/matchday.html')?'matchday':(p.endsWith('/games.html')||p.endsWith('/quiz.html'))?'games':(p.endsWith('/')||p.endsWith('/index.html'))?'home':''}catch(e){}if(!target||target===current)return;try{sessionStorage.setItem(key,JSON.stringify({from:index,to:target}))}catch(e){}});let previous=null;try{previous=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key)}catch(e){}if(index<0||!links[index])return;const to=links[index].getBoundingClientRect(),nr=nav.getBoundingClientRect();const marker=document.createElement('span');marker.className='site-nav-indicator';marker.style.left=(to.left-nr.left)+'px';marker.style.top=(to.top-nr.top)+'px';marker.style.width=to.width+'px';marker.style.height=to.height+'px';nav.appendChild(marker);if(!previous||previous.to!==current||!Number.isInteger(previous.from)||previous.from===index||!links[previous.from]||matchMedia('(prefers-reduced-motion: reduce)').matches||!marker.animate)return;const from=links[previous.from].getBoundingClientRect();const anim=marker.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px)',width:from.width+'px',height:from.height+'px'},{transform:'translate(0,0)',width:to.width+'px',height:to.height+'px'}],{duration:570,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});anim.onfinish=()=>{marker.style.transform='none';marker.style.width=to.width+'px';marker.style.height=to.height+'px';anim.cancel()}})();</script>
 <main>
-<section class="hero"><div class="radar-tricolor" aria-hidden="true"><i></i><i></i><i></i></div><div class="kicker">Армейски радар · Фенски игри</div><h1>Игри на Армейския радар.</h1><p>Провери знанията си, състави своя идеален отбор и виж колко дузпи можеш да вкараш. Игрите са направени за телефон и се запазват на това устройство.</p></section>
+<section class="hero"><div class="radar-tricolor" aria-hidden="true"><i></i><i></i><i></i></div><div class="kicker">Армейски радар · Фенски игри</div><h1>Игри и дневен куиз</h1><p>Провери знанията си, състави своя идеален отбор и виж колко дузпи можеш да вкараш. Игрите са направени за телефон и се запазват на това устройство.</p></section>
 <div class="games-grid">
-<section class="game pinned-game" id="daily-quiz"><span class="game-tag">ПЪРВА ИГРА · ВСЕКИ ДЕН</span><h2>Въпроси на деня</h2><p class="game-intro">10 въпроса за историята на ЦСКА. Използвай трите жокера и провери знанията си.</p><a class="btn" href="quiz.html">Започни дневния куиз</a></section>
+<section class="game pinned-game" id="daily-quiz"><span class="game-tag">ПЪРВА ИГРА · ВСЕКИ ДЕН</span><h2>Въпроси на деня</h2><p class="game-intro">10 въпроса за историята на ЦСКА. Използвай трите жокера и провери знанията си.</p><button class="btn" id="toggleQuiz" aria-expanded="false" aria-controls="quizFrame">Започни дневния куиз</button>
+<iframe hidden id="quizFrame" title="Въпроси на деня" style="border:0;width:100%;margin-top:16px"></iframe></section>
 <section class="game" id="guess"><span class="game-tag">Игра 01 · Познания</span><h2>Познай легендата</h2><p class="game-intro">Разкривай подсказките една по една. Познаеш ли по-рано, печелиш повече точки.</p>
 <div class="lineup-head"><b id="guessRound">Рунд 1 от 5</b><span class="formation" id="guessPoints">0 т.</span></div>
 <div class="clue-box"><div class="clue-label" id="clueLabel">Подсказка 1 · 3 точки</div><div class="clue-text" id="clueText"></div></div>
 <div class="options" id="guessOptions"></div><div class="status" id="guessStatus" aria-live="polite"></div>
 <div class="lineup-actions"><button class="btn secondary" id="nextClue" type="button">Следваща подсказка</button><button class="btn" id="nextRound" type="button" hidden>Следващ рунд</button><button class="btn secondary" id="restartGuess" type="button">Нова игра</button></div>
 </section>
-<section class="game" id="lineup"><span class="game-tag">Игра 02 · Състав</span><h2>Състави идеалния отбор</h2><p class="game-intro">Избери своите 11 легенди в схема 4–3–3. Всеки футболист може да бъде избран само веднъж.</p>
-<div class="lineup-head"><b>Твоят отбор</b><span class="formation">4–3–3</span></div><div class="slots" id="lineupSlots"></div><p class="lineup-count" id="lineupCount" aria-live="polite">Избрани: 0 от 11</p>
+<section class="game" id="lineup"><span class="game-tag">Игра 02 · Състав</span><h2>Състави идеалния отбор</h2><p class="game-intro">Избери формация и комбинирай играчи от <a style="color:inherit" href="https://www.fccska.com/настоящ-състав" target="_blank" rel="noopener">първия отбор</a> с легенди на ЦСКА. Всеки футболист може да бъде избран само веднъж.</p>
+<div class="lineup-head"><label for="scheme"><b>Формация</b></label><select id="scheme" style="width:145px;font-size:17px"><option>4-3-3</option><option>4-4-2</option><option>4-2-3-1</option><option>3-5-2</option><option>3-4-3</option><option>5-3-2</option></select></div><div class="slots" id="lineupSlots"></div><p class="lineup-count" id="lineupCount" aria-live="polite">Избрани: 0 от 11</p>
 <div class="lineup-actions"><button class="btn green" id="saveLineup" type="button">Запази отбора</button><button class="btn secondary" id="clearLineup" type="button">Изчисти</button></div><div class="status" id="lineupStatus" aria-live="polite"></div>
 </section>
 <section class="game" id="penalties"><span class="game-tag">Игра 03 · Реакция</span><h2>Дузпи</h2><p class="game-intro">Вкарай колкото можеш! Бий без лимит, а серията приключва само когато вратарят спаси. Най-дългата ти поредица от голове остава като личен рекорд на телефона.</p>
@@ -1695,18 +1696,80 @@ $("nextClue").addEventListener("click",()=>{if(clue<2){playSound("click");clue++
 $("nextRound").addEventListener("click",()=>{if(round<4){playSound("click");round++;loadGuess()}else{playSound("end");$("guessStatus").textContent="Край на играта! Резултат: "+points+" от 15 точки.";$("nextRound").hidden=true;$("nextClue").hidden=true;}});
 $("restartGuess").addEventListener("click",()=>{playSound("click");startGuess()});startGuess();
 
+const quizFrame=$("quizFrame"), toggleQuiz=$("toggleQuiz");
+quizFrame.onload=()=>{
+ const main=quizFrame.contentDocument.querySelector("main");
+ if(main)new ResizeObserver(()=>{quizFrame.height=Math.ceil(main.getBoundingClientRect().height)+4}).observe(main);
+};
+function openQuiz(open){
+ quizFrame.hidden=!open;
+ toggleQuiz.setAttribute("aria-expanded",String(open));
+ toggleQuiz.textContent=open?"Скрий куиза":"Отвори дневния куиз";
+ if(open&&!quizFrame.hasAttribute("src"))quizFrame.src="quiz.html";
+}
+toggleQuiz.onclick=()=>openQuiz(quizFrame.hidden);
+if(location.hash==="#daily-quiz")openQuiz(true);
+
+const currentTeam={
+ "Вратар":["Фьодор Лапоухов","Димитър Евтимов","Даниел Николов"],
+ "Защитник":["Пастор","Тамиму Уору","Бари Котър","Диниш Алмейда","Жан-Филип Гбамен","Теодор Иванов","Факундо Родригес","Алекс Тунчев","Анжело Мартино","Андрей Йорданов"],
+ "Полузащитник":["Бруну Журдау","Джеймс Ето'о","Макс Ебонг","Стефано Сенси","Петко Панайотов","Айзък Соле","Георги Чорбаджийски"],
+ "Нападател":["Мохамед Брахими","Васил Каймаканов","Лео Перейра","Кътълин Иту","Леандро Годой","Жоел Зварц","Йоанис Питас"]
+};
 const roster={
 "Вратар":["Георги Велинов","Стоян Йорданов"],
 "Защитник":["Трифон Иванов","Георги Димитров – Джеки","Цоньо Василев","Валентин Илиев","Иван Зафиров"],
 "Полузащитник":["Димитър Якимов","Аспарух Никодимов","Радослав Здравков"],
 "Нападател":["Христо Стоичков","Емил Костадинов","Петър Жеков","Любослав Пенев","Спас Джевизов"]
 };
-const positions=[["Вратар","Вратар"],["Ляв защитник","Защитник"],["Централен защитник 1","Защитник"],["Централен защитник 2","Защитник"],["Десен защитник","Защитник"],["Полузащитник 1","Полузащитник"],["Полузащитник 2","Полузащитник"],["Полузащитник 3","Полузащитник"],["Ляв нападател","Нападател"],["Централен нападател","Нападател"],["Десен нападател","Нападател"]];
-const saved=JSON.parse(localStorage.getItem("armyRadarDreamTeam")||"null");
-function buildLineup(){const root=$("lineupSlots");root.innerHTML="";positions.forEach(([label,group],i)=>{const wrap=document.createElement("div");wrap.className="slot";const l=document.createElement("label");l.textContent=label;l.htmlFor="player"+i;const sel=document.createElement("select");sel.id="player"+i;sel.dataset.group=group;sel.innerHTML='<option value="">Избери футболист</option>'+roster[group].map(n=>'<option value="'+n.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+n+'</option>').join("");if(saved&&saved[i])sel.value=saved[i];sel.addEventListener("change",()=>{playSound("click");updateLineup()});wrap.append(l,sel);root.appendChild(wrap)});updateLineup()}
+const scheme=$("scheme"), slots=$("lineupSlots");
+const schemes={
+ "4-3-3":[4,3,3],"4-4-2":[4,4,2],"4-2-3-1":[4,2,3,1],
+ "3-5-2":[3,5,2],"3-4-3":[3,4,3],"5-3-2":[5,3,2]
+};
+function positionsFor(key){
+ const [def,mid,att]=schemes[key];
+ const row=(count,name,group=name)=>Array.from({length:count},(_,i)=>[name+(count>1?" "+(i+1):""),group]);
+ const backs=def===3?row(3,"Централен защитник","Защитник"):[["Ляв бек","Защитник"],...row(def-2,"Централен защитник","Защитник"),["Десен бек","Защитник"]];
+ const front=key==="4-2-3-1"?[["Ляво крило","Нападател"],["Атакуващ халф","Полузащитник"],["Дясно крило","Нападател"],["Нападател","Нападател"]]:
+ att===3?[["Ляво крило","Нападател"],["Централен нападател","Нападател"],["Дясно крило","Нападател"]]:row(att,"Нападател");
+ return [["Вратар","Вратар"],...backs,...row(mid,key==="4-2-3-1"?"Опорен халф":"Халф","Полузащитник"),...front];
+}
+for(const key of Object.keys(schemes))console.assert(positionsFor(key).length===11,key);
+let saved;
+try{saved=JSON.parse(localStorage.getItem("armyRadarDreamTeam"))}catch{}
+if(Object.hasOwn(schemes,saved?.scheme))scheme.value=saved.scheme;
+function buildLineup(values){
+ slots.replaceChildren();
+ positionsFor(scheme.value).forEach(([label,group],i)=>{
+  const wrap=document.createElement("div"),l=document.createElement("label"),sel=document.createElement("select");
+  wrap.className="slot";l.textContent=label;l.htmlFor=sel.id="player"+i;
+  sel.add(new Option("Избери футболист",""));
+  for(const [title,team] of [["ЦСКА · Първи отбор",currentTeam],["Легенди",roster]]){
+   const list=document.createElement("optgroup");list.label=title;
+   for(const name of team[group])list.append(new Option(name,name));
+   sel.append(list);
+  }
+  sel.value=values[i]||"";
+  if(sel.selectedIndex<0)sel.selectedIndex=0;
+  sel.onchange=()=>{playSound("click");updateLineup();$("lineupStatus").textContent=""};
+  wrap.append(l,sel);slots.append(wrap);
+ });
+ updateLineup();
+}
+scheme.onchange=()=>{
+ const chosen=Array.from(slots.querySelectorAll("select"),s=>s.value).filter(Boolean);
+ const remaining=new Set(chosen);
+ const values=positionsFor(scheme.value).map(([,group])=>{
+  const player=chosen.find(n=>remaining.has(n)&&(currentTeam[group].includes(n)||roster[group].includes(n)));
+  remaining.delete(player);return player;
+ });
+ buildLineup(values);
+ $("lineupStatus").textContent=remaining.size?"Извън схемата: "+[...remaining].join(", "):"";
+};
 function updateLineup(){const sels=[...$("lineupSlots").querySelectorAll("select")],vals=sels.map(s=>s.value).filter(Boolean);sels.forEach(s=>[...s.options].forEach(o=>{if(o.value)o.disabled=vals.includes(o.value)&&s.value!==o.value}));$("lineupCount").textContent="Избрани: "+vals.length+" от 11";$("saveLineup").disabled=vals.length!==11||new Set(vals).size!==11;}
-$("saveLineup").addEventListener("click",()=>{const vals=[...$("lineupSlots").querySelectorAll("select")].map(s=>s.value);if(vals.some(x=>!x)||new Set(vals).size!==11)return;localStorage.setItem("armyRadarDreamTeam",JSON.stringify(vals));playSound("save");$("lineupStatus").textContent="Отборът е запазен на това устройство.";$("lineupStatus").style.color="var(--green)"});
-$("clearLineup").addEventListener("click",()=>{playSound("click");localStorage.removeItem("armyRadarDreamTeam");$("lineupSlots").querySelectorAll("select").forEach(s=>s.value="");updateLineup();$("lineupStatus").textContent="Изборът е изчистен.";$("lineupStatus").style.color="var(--mut)"});buildLineup();
+$("saveLineup").addEventListener("click",()=>{const vals=[...$("lineupSlots").querySelectorAll("select")].map(s=>s.value);if(vals.some(x=>!x)||new Set(vals).size!==11)return;localStorage.setItem("armyRadarDreamTeam",JSON.stringify({scheme:scheme.value,players:vals}));playSound("save");$("lineupStatus").textContent="Отборът е запазен на това устройство.";$("lineupStatus").style.color="var(--green)"});
+$("clearLineup").addEventListener("click",()=>{playSound("click");localStorage.removeItem("armyRadarDreamTeam");$("lineupSlots").querySelectorAll("select").forEach(s=>s.value="");updateLineup();$("lineupStatus").textContent="Изборът е изчистен.";$("lineupStatus").style.color="var(--mut)"});buildLineup(Array.isArray(saved)?saved:saved?.players||[]);
 
 let goals=0,shot=0,penaltyStopped=false,shotBusy=false;const bestKey="armyRadarPenaltyBest";$("best").textContent=localStorage.getItem(bestKey)||"0";
 function setKickButtons(disabled){$("kickOptions").querySelectorAll("button").forEach(b=>b.disabled=disabled);}
@@ -1789,6 +1852,6 @@ function restartPenalty(){playSound("click");goals=0;shot=0;penaltyStopped=false
 <script>
 (()=>{const items=document.querySelectorAll(".hero,.game");if(!items.length)return;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce){items.forEach(el=>el.classList.add("is-visible"));return}if(!("IntersectionObserver"in window)){items.forEach(el=>el.classList.add("is-visible"));return}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");io.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});items.forEach(el=>io.observe(el))})();
 </script>
-<script src="site-nav.js?v=rights1" defer></script>
+<script src="site-nav.js?v=games2" defer></script>
 <script src="stadium-gallery.js?v=rights1" defer></script>
 </body></html>

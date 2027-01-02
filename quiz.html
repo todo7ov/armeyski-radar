@@ -1,4 +1,10 @@
-<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8e0716"><title>Въпроси на деня · Армейски радар</title>
+<!doctype html><html lang="bg"><head><script>
+if(window===top) location.replace("games.html#daily-quiz");
+</script><style>
+html body{padding:0!important;margin:0!important;min-height:0!important;background:transparent!important}
+body>:not(main){display:none!important}
+body main,body .quiz-band,body .quiz-wrap{margin:0 auto!important;width:100%!important;padding:0!important;min-height:0!important}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8e0716"><title>Въпроси на деня · Армейски радар</title>
 <style>
 /* VOICE occasion: matchday fan radar, loud but polished
    IDEA a glowing stadium ticket under floodlights, seen through frosted glass
@@ -884,6 +890,6 @@ body>header.hero,body>header.ph,body>main{animation:siteContentIn .42s cubic-bez
 <script id="radar-boot-control-v2">
 (()=>{const screen=document.getElementById("radar-boot");if(!screen)return;if(document.documentElement.classList.contains("radar-skip-boot")){screen.remove();return}const number=document.getElementById("radar-boot-percent"),fill=document.getElementById("radar-boot-fill");if(!number||!fill){screen.remove();return}let progress=4,loaded=document.readyState==="complete",dataReady=!document.body.hasAttribute("data-wait-data"),closed=false,last=0,raf=0;const paint=()=>{number.textContent=Math.round(progress)+"%";fill.style.width=progress+"%"};const done=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);progress=100;paint();screen.classList.add("is-done");setTimeout(()=>screen.remove(),280)};const ready=()=>{loaded=true;if(dataReady)done()};window.addEventListener("load",ready,{once:true});window.addEventListener("radar:data-ready",()=>{dataReady=true;if(loaded)done()},{once:true});const step=t=>{if(closed)return;if(!last)last=t;const dt=Math.min(48,t-last);last=t;if(!(loaded&&dataReady))progress=Math.min(94,progress+dt*(progress<55?.055:.018));paint();raf=requestAnimationFrame(step)};paint();raf=requestAnimationFrame(step);setTimeout(()=>{if(!closed)done()},10000);if(loaded&&dataReady)setTimeout(done,220)})();
 </script><script src="radar-interactions.js?v=1" defer></script>
-<script src="site-nav.js?v=rights1"></script>
+<script src="site-nav.js?v=games2"></script>
 <script src="stadium-gallery.js?v=rights1" defer></script>
 </body></html>
