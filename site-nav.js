@@ -32,3 +32,28 @@
 })();
 // Mark internal section changes so destination pages skip the cold-start screen.
 document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||a.target==="_blank"||e.defaultPrevented)return;try{const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)sessionStorage.setItem("radar:skipBoot","1")}catch(_){}},true);
+// Sync only completion dates for this browser's existing push subscription.
+(() => {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+  const sofia = new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Sofia",dateStyle:"short"});
+  async function syncQuiz(event) {
+    try {
+      const today = sofia.format(new Date());
+      const history = JSON.parse(localStorage.getItem("armyQuizHistory:v1") || "[]");
+      const day = event?.detail === today ? today : history.map(item => item.date).sort().pop();
+      if (!day || day > today || Date.parse(day) < Date.parse(today)-86400000) return;
+      const reg = await navigator.serviceWorker.getRegistration();
+      const sub = await reg?.pushManager.getSubscription();
+      if (!sub || localStorage.getItem("radar:quiz-synced") === day + sub.endpoint.slice(-24)) return;
+      const {endpoint,keys} = sub.toJSON();
+      const res = await fetch("https://armeyski-radar-push.tatibatito.workers.dev/quiz-complete", {
+        method:"POST", headers:{"Content-Type":"application/json"}, keepalive:true,
+        body:JSON.stringify({endpoint,auth:keys.auth,day})
+      });
+      if (res.ok) localStorage.setItem("radar:quiz-synced",day + endpoint.slice(-24));
+    } catch { /* Retry from the saved history when the app returns online. */ }
+  }
+  window.addEventListener("radar:quiz-finished",syncQuiz);
+  window.addEventListener("online",syncQuiz);
+  window.addEventListener("pageshow",syncQuiz);
+})();
