@@ -115,9 +115,10 @@ async function sendToAll(env, message, campaignKey, slot) {
       }
       const raw = await env.SUBSCRIPTIONS.get(key.name);
       if (!raw) continue;
-      if (slot && !JSON.parse(raw).quizOptIn) { skipped++; continue; }
+      const prefs = JSON.parse(raw);
+      if (slot && prefs.quizOptIn === null && !prefs.includesQuiz) { skipped++; continue; }
       let payload = message;
-      if (slot) {
+      if (slot && prefs.quizOptIn) {
         const id = key.name.slice(4);
         if (await env.SUBSCRIPTIONS.get("quiz:" + slot.date + ":" + id)) {
           skipped++;
@@ -217,7 +218,7 @@ export default {
         const old = await env.SUBSCRIPTIONS.get("sub:" + id, "json");
         if (old && old.keys.auth !== auth) return json({error:"Subscription mismatch"},403);
         const quizOptIn = subscription.quizOptIn === true ? new Date().toISOString() : null;
-        await env.SUBSCRIPTIONS.put("sub:" + id, JSON.stringify({endpoint,keys:{auth,p256dh},quizOptIn,updatedAt:new Date().toISOString()}));
+        await env.SUBSCRIPTIONS.put("sub:" + id, JSON.stringify({endpoint,keys:{auth,p256dh},quizOptIn,includesQuiz:true,updatedAt:new Date().toISOString()}));
         if (!quizOptIn) await clearQuiz(env,id);
         return json({ ok: true });
       } catch (error) {
