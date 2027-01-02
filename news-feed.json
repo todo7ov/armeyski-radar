@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T03:42:41.950915+00:00",
+  "updatedAt": "2027-01-02T04:29:25.988585+00:00",
   "items": [
     {
       "title": "ЦСКА отстъпи на Трабзонспор след обрат в първия мач от европейските турнири на новия стадион „Българска армия“ - БТА",
@@ -62,6 +62,15 @@
       "published": "2026-12-31T16:53:24+00:00",
       "source": "bTV Спорт",
       "description": "Шеф в ЦСКА с обръщение: Пътят беше дълъг, но си заслужаваше bTV Спорт",
+      "kind": "club"
+    },
+    {
+      "title": "ЦСКА изпрати годината с обещание към феновете! - Арена Спорт",
+      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNNTlTbzRQT21TUnNjSWVUckZYcThvVnphN0kwdl96SVhlczB2a1NBQUNDMW5xUjRPcHdXV3FSeXhZQk9GdHUzMDJ3WEVucmVOTG9UMXNVdTljdERfS2FqUVgycE9uem9wRnlXVW16V1VJdHhLMF9KRl9XVUw1c3JVTnpIZGJyX05XS19xV0VVVFRBajZnSDlkY1FMMU9GVEFzRVB5cFV0RE8tQlYtNU1SUVpUcGYtR3JVZXhHckczMUJnYVZNS0RnbThNb2tDNnBYS1NfU1M0OVBCUnZuR1AyUko0OW9zREo2WHc?oc=5",
+      "date": "31.12.2026 18:28",
+      "published": "2026-12-31T16:28:16+00:00",
+      "source": "Арена Спорт",
+      "description": "ЦСКА изпрати годината с обещание към феновете! Арена Спорт",
       "kind": "club"
     },
     {
@@ -207,15 +216,6 @@
       "source": "Sportlive.bg",
       "description": "Зимен трансферен прозорец 2027 в Първа лига - Локо София махна опитен играч! Sportlive.bg",
       "kind": "transfer"
-    },
-    {
-      "title": "ЦСКА пуска в продажба от утре билетите за мача със Славия за откриването на \"Българска армия\" - БТА",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYmkxejU5a2pBci1lcUQyel9ZMHA0Y2h2WFBmUmlub0ZnVm5WbzdiZXB2cVVmSm13cnR5NmlKSlpiTUVlXzBKMTVkQ3pyeEFtSW5NQ2tMc1ZVZzF1TThNRFZncnlTYlc1b0tSNHd5dUlZVmcxbFMzY05yOEZIR3owaS02QWJGM3FuaFZ2NnIwa2hjWDhwTUF5LWJIVHBXZVNoaVVudUNiT0Z0bHRYckluX0tSLUFVdw?oc=5",
-      "date": "23.12.2026 06:02",
-      "published": "2026-12-23T04:02:37+00:00",
-      "source": "БТА",
-      "description": "ЦСКА пуска в продажба от утре билетите за мача със Славия за откриването на \"Българска армия\" БТА",
-      "kind": "stadium"
     }
   ]
 }
