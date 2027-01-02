@@ -324,10 +324,12 @@ main,section,header,footer{overflow-x:clip}
         <p>Следващият мач на ЦСКА, календар, резултати и информация за билетите. Фенски проект, не е официален сайт на клуба.</p>
       </div>
       <div class="acts">
-        <span class="livechip" id="livechip"><i></i><span id="livet">На живо</span></span>
+        <span class="livechip" id="livechip"><i></i><span id="livet">Справка</span></span>
         <span class="chip" id="clock">София, --:--</span>
         <button class="sub" id="phone" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Добави на телефона</span></button>
-        <button class="sub" id="sub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="subt">Включи локални известия</span></button><button class="sub" id="testNotify" type="button">Тест на нотификациите</button><span id="notifyResult" role="status" aria-live="polite"></span>
+        <div style="width:100%;font-size:15px;line-height:1.55;color:white;background:#171318;padding:12px;border-radius:14px">По избор получаваш известия за билети и клубни новини. Cloudflare пази адреса и ключовете на абонамента до отписване. <a style="color:inherit;text-decoration:underline" href="privacy.html">Поверителност</a>
+<label style="display:block;margin-top:8px"><input type="checkbox" id="quizOpt"> Искам и напомняния за куиза в 10, 12, 14, 17 и 19 ч. Разрешавам датата на завършване да се пази до 48 часа за спиране на напомнянията и проверка на серията.</label></div>
+        <button class="sub" id="sub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="subt">Включи известия</span></button><button class="sub" id="testNotify" type="button">Тест на нотификациите</button><span id="notifyResult" role="status" aria-live="polite"></span>
         <button class="sub got" id="bought" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M9 12l2 2 4-4"/></svg><span id="boughtT">Купих си билет</span></button>
       </div>
     </div>
@@ -540,7 +542,7 @@ const plan = (SUBS ? "абонати от " + fmtW(SUBS) : "") + (SUBS && FREE ?
 const futFree = FREE && FREE > new Date();
 const P = {
   pending:{c:"subs",t:"Предварителна дата",to:null,l:""},
-  soon:{c:"",t:"Очаквайте скоро",d:plan ? "Според последната проверка на tickets.cska.bg билетите още не са пуснати. Обявено: " + plan + "." : "Клубът още не е пуснал билетите. Радарът проверява tickets.cska.bg на всеки 20 секунди и ще те извести веднага.",to:futFree ? FREE : KICK,l:futFree ? "До обявения час за свободна продажба" : "До началото на мача"},
+  soon:{c:"",t:"Очаквайте скоро",d:plan ? "Според последната проверка на tickets.cska.bg билетите още не са пуснати. Обявено: " + plan + "." : "Клубът още не е пуснал билетите. Провери актуалната наличност при организатора.",to:futFree ? FREE : KICK,l:futFree ? "До обявения час за свободна продажба" : "До началото на мача"},
   subs:{c:"subs",t:"Само за абонати",d:"Според последната проверка на tickets.cska.bg купуват само абонатите." + (FREE ? " Свободната продажба е обявена за " + fmtW(FREE) + "." : ""),to:futFree ? FREE : KICK,l:futFree ? "До обявения час за свободна продажба" : "До началото на мача"},
   open:{c:"open",t:"В свободна продажба",d:"Потвърдено от tickets.cska.bg: всеки с активна фен карта може да купи. Влизай!",to:KICK,l:"До началото на мача"},
   out:{c:"out",t:"Изчерпани или спрени",d:"Системата вече не показва билета като наличен. Следи за освободени места.",to:KICK,l:"До началото на мача"},
@@ -575,7 +577,7 @@ function render(){
   }
   const now = new Date(), p = P[phase(now)];
   const chk = live.checked || live.updated;
-  if (chk) { const m = Math.max(0, Math.round((now - new Date(chk))/60000)); $("livet").textContent = now >= END ? "Наблюдението приключи" : (m < 1 ? "На живо · проверено току-що" : "На живо · проверено преди " + m + " мин"); }
+  if (chk) { const m = Math.max(0, Math.round((now - new Date(chk))/60000)); $("livet").textContent = now >= END ? "Наблюдението приключи" : (m < 1 ? "Справка · проверено току-що" : "Справка · проверено преди " + m + " мин"); }
   $("status").className = "status " + p.c;
   $("stxt").textContent = p.t; $("sdesc").textContent = p.d; $("cdl").textContent = p.l;
   $("clock").textContent = "София, " + fmtT(now);
@@ -640,7 +642,7 @@ function renderData(){
   $("kSold").textContent = live.sold || "Няма публикувана бройка";
   const chk = live.checked || live.updated;
   if (!M.id) $("kUpd").textContent = "Купените билети важат за новата дата. За възстановяване виж съобщението на Дунав.";
-  if (M.id && chk) $("kUpd").textContent = "Проверено: " + fmtD(new Date(chk)) + " ч. Приложението проверява tickets.cska.bg на всеки 20 секунди, а нашият наблюдател " + (inFast(new Date()) ? "на всеки 3 секунди." : "на всеки 20 секунди.");
+  if (M.id) $("kUpd").textContent = "Редакционна справка" + (chk ? " от " + fmtD(new Date(chk)) : "") + ". За актуална информация виж tickets.cska.bg.";
   const est = Number(live.estSold)||0, lo = Number(live.estLow)||est, hi = Number(live.estHigh)||est;
   $("estTxt").textContent = est ? "≈ " + nf(est) : "още няма";
   $("bigEst").textContent = est ? "≈ " + nf(est) : "0";
@@ -728,7 +730,7 @@ const PUSH_API = "https://armeyski-radar-push.tatibatito.workers.dev";
 let subscribed = false, pushSubscription = null, actx = null;
 function subUI(){
   $("sub").classList.toggle("on", subscribed);
-  $("subt").textContent = subscribed ? "Известията са включени ✓" : "Включи известия при затворено приложение";
+  $("subt").textContent = subscribed ? "Спри известията" : "Включи известия при затворено приложение";
 }
 function urlBase64ToUint8Array(value){
   const padding = "=".repeat((4 - value.length % 4) % 4);
@@ -745,16 +747,33 @@ async function pushConfig(){
 async function savePushSubscription(subscription){
   const response = await fetch(PUSH_API + "/subscribe", {
     method:"POST", headers:{"content-type":"application/json"},
-    body:JSON.stringify(subscription.toJSON())
+    body:JSON.stringify({...subscription.toJSON(),quizOptIn:$("quizOpt").checked})
   });
   if (!response.ok) throw new Error("Абонаментът не беше записан на сървъра.");
 }
+function rememberQuizChoice(){
+  try {
+    localStorage.removeItem("radar:quiz-synced");
+    if (subscribed && $("quizOpt").checked) {
+      localStorage.setItem("radar:quiz-choice",pushSubscription.endpoint.slice(-24));
+      window.dispatchEvent(new Event("radar:quiz-choice"));
+    } else localStorage.removeItem("radar:quiz-choice");
+  } catch {}
+}
+$("quizOpt").onchange = async function(){
+  if(!subscribed) return;
+  this.disabled = $("sub").disabled = true;
+  try { await savePushSubscription(pushSubscription); rememberQuizChoice(); }
+  catch { this.checked = !this.checked; toast("Промяната не е записана","Опитай отново."); }
+  finally { this.disabled = $("sub").disabled = false; }
+};
 async function restorePushSubscription(){
   try {
     if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
     const reg = await navigator.serviceWorker.ready;
     pushSubscription = await reg.pushManager.getSubscription();
     subscribed = !!pushSubscription;
+    $("quizOpt").checked = subscribed && localStorage.getItem("radar:quiz-choice") === pushSubscription.endpoint.slice(-24);
     subUI();
   } catch(e) { console.warn("Push restore failed", e); }
 }
@@ -783,11 +802,13 @@ $("sub").addEventListener("click", async () => {
   }
   if (subscribed && pushSubscription) {
     try {
-      await fetch(PUSH_API + "/unsubscribe", {
+      const stopped = await fetch(PUSH_API + "/unsubscribe", {
         method:"POST", headers:{"content-type":"application/json"},
         body:JSON.stringify({endpoint:pushSubscription.endpoint})
       });
+      if (!stopped.ok) throw Error();
       await pushSubscription.unsubscribe();
+      $("quizOpt").checked=false; rememberQuizChoice();
       pushSubscription = null; subscribed = false; subUI();
       toast("Известията са спрени", "Този браузър вече няма да получава push известия.");
     } catch(e) { toast("Грешка", "Не успях да изключа абонамента. Опитай отново."); }
@@ -812,7 +833,7 @@ $("sub").addEventListener("click", async () => {
       });
     }
     await savePushSubscription(pushSubscription);
-    subscribed = true; subUI();
+    subscribed = true; subUI(); rememberQuizChoice();
     try { localStorage.setItem("radarSub","1"); } catch(e) {}
     toast("Push известията са включени", "Ще получаваш известия и когато затвориш сайта, ако устройството и браузърът поддържат Web Push.");
   } catch(e) {
@@ -923,17 +944,6 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") $("sheet").h
   addEventListener("appinstalled", () => { $("phone").hidden = true; toast("Готово", "Радарът е на началния екран. Отвори го оттам и натисни „Абонирай се“."); });
 })();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
-const API = "https://tickets.cska.bg/web/api/event/v1/OccurrenceQuery/GetOccurrencesFiltered", EVENT = M.id;
-async function pollLive(){
-  if (!EVENT) return;
-  try {
-    const r = await fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({sportSectionIds:["CK-RpmzWzQiU_8"]}), cache:"no-store"});
-    if (!r.ok) throw new Error(r.status);
-    const ev = ((await r.json()).eventDTOs || []).find(e => e.id === EVENT);
-    if (ev) { live = Object.assign({}, live, {status:ev.status, onlyLastSeason:ev.onlyWithLastSeasonTicket, occupancy:ev.stadiumOccupancy, checked:new Date().toISOString()}); renderData(); firstLoad = false; }
-  } catch(e) {}
-  setTimeout(pollLive, 20000);
-}
 async function pollData(){
   try {
     const r = await fetch("data.json?t=" + Date.now(), {cache:"no-store"});
@@ -945,7 +955,7 @@ async function pollData(){
     renderData(); firstLoad = false;
   } catch(e) {}
 }
-pollData(); pollLive(); setInterval(pollData, 60000);
+pollData();  setInterval(pollData, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pollData(); });
 }
 reveal();

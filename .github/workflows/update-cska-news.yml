@@ -84,6 +84,10 @@ jobs:
           merged = {}
           for item in old_items + list(collected.values()):
               if isinstance(item, dict) and item.get("title") and item.get("link") and any(token in str(item.get("source", "")).lower() for token in allowed_sources):
+                  if not item["link"].startswith("https://"):
+                      continue
+                  item.pop("description", None)
+                  item["title"] = " ".join(item["title"].split(" - ")[0].split()[:6]).rstrip("…") + "…"
                   merged[item["link"]] = item
           items = sorted(merged.values(), key=lambda x: x.get("published", ""), reverse=True)[:24]
           payload = {"updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "items": items}

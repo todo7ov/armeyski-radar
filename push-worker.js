@@ -3,7 +3,6 @@ import * as WebPush from "@portable/web-push";
 const SITE_ORIGIN = "https://todo7ov.github.io";
 const DATA_URL = "https://todo7ov.github.io/armeyski-radar/data.json";
 const SEASON_CARDS_URL = "https://todo7ov.github.io/armeyski-radar/season-cards.json";
-const TICKETS_API = "https://tickets.cska.bg/web/api/event/v1/OccurrenceQuery/GetOccurrencesFiltered";
 const STATE_KEY = "ticket-status-v1";
 const SEASON_STATE_KEY = "season-card-threshold-v1";
 
@@ -74,6 +73,11 @@ function quizClock(time) {
   return {date, yesterday, hour: Number(hour), minute: Number(minute)};
 }
 
+async function clearQuiz(env,id) {
+  const {date,yesterday} = quizClock(Date.now());
+  await Promise.all([date,yesterday].map(day => env.SUBSCRIPTIONS.delete("quiz:"+day+":"+id)));
+}
+
 async function recordQuiz(request, env) {
   const {endpoint, auth, day} = await request.json().catch(() => null) || {};
   const {date, yesterday} = quizClock(Date.now());
@@ -82,7 +86,7 @@ async function recordQuiz(request, env) {
   }
   const id = await hashEndpoint(endpoint);
   const sub = await env.SUBSCRIPTIONS.get("sub:" + id, "json");
-  if (!sub || sub.keys?.auth !== auth) return json({error: "Unknown subscription"}, 403);
+  if (!sub?.quizOptIn || sub.keys?.auth !== auth) return json({error: "Unknown subscription"}, 403);
   await env.SUBSCRIPTIONS.put("quiz:" + day + ":" + id, "done", {expirationTtl: 172800});
   return json({ok: true});
 }
@@ -114,6 +118,9 @@ async function sendToAll(env, message, campaignKey, slot) {
         skipped++;
         continue;
       }
+      const raw = await env.SUBSCRIPTIONS.get(key.name);
+      if (!raw) continue;
+      if (slot && !JSON.parse(raw).quizOptIn) { skipped++; continue; }
       let payload = message;
       if (slot) {
         const id = key.name.slice(4);
@@ -127,8 +134,6 @@ async function sendToAll(env, message, campaignKey, slot) {
             : { ...message, title: "🔥 Серията ти е в риск!", body: "Завърши куиза до полунощ, за да не изгубиш серията си." };
         }
       }
-      const raw = await env.SUBSCRIPTIONS.get(key.name);
-      if (!raw) continue;
       try {
         const subscription = JSON.parse(raw);
         const result = await WebPush.send({
@@ -141,20 +146,20 @@ async function sendToAll(env, message, campaignKey, slot) {
         if (result.kind === "gone") {
           await env.SUBSCRIPTIONS.delete(key.name);
           removed++;
-          if (deliveryKey && !slot) await env.SUBSCRIPTIONS.put(deliveryKey, "gone");
+          if (deliveryKey && !slot) await env.SUBSCRIPTIONS.put(deliveryKey, "gone", {expirationTtl:172800});
         } else {
           sent++;
-          if (deliveryKey) await env.SUBSCRIPTIONS.put(deliveryKey, new Date().toISOString(), slot ? {expirationTtl: 86400} : {});
+          if (deliveryKey) await env.SUBSCRIPTIONS.put(deliveryKey, new Date().toISOString(), {expirationTtl: slot ? 86400 : 172800});
         }
       } catch (error) {
         const status = Number(error?.status || error?.response?.status || 0);
         if (status === 404 || status === 410 || error?.name === "InvalidInputError") {
           await env.SUBSCRIPTIONS.delete(key.name);
           removed++;
-          if (deliveryKey && !slot) await env.SUBSCRIPTIONS.put(deliveryKey, "gone");
+          if (deliveryKey && !slot) await env.SUBSCRIPTIONS.put(deliveryKey, "gone", {expirationTtl:172800});
         } else {
           failed++;
-          console.error("Push send failed", status, String(error));
+          console.error("Push send failed", status);
         }
       }
     }
@@ -232,22 +237,9 @@ async function checkTickets(env) {
     return;
   }
 
-  const response = await fetch(TICKETS_API, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ sportSectionIds: ["CK-RpmzWzQiU_8"] })
-  });
-  if (!response.ok) throw new Error("Ticket API returned " + response.status);
-  const result = await response.json();
-  const event = (result.eventDTOs || []).find(item => item.id === eventId);
-  if (!event) throw new Error("Event not found in ticket API: " + eventId);
-
-  const state = {
-    eventId,
-    status: event.status,
-    onlyLastSeason: event.onlyWithLastSeasonTicket,
-    checkedAt: new Date().toISOString()
-  };
+  // Only editorial updates, never query the ticket platform.
+  if (!data.checked || !Number.isInteger(data.status)) return;
+  const state = {eventId,status:data.status,onlyLastSeason:data.onlyLastSeason,checkedAt:data.checked};
   const previous = await env.SUBSCRIPTIONS.get(STATE_KEY, "json");
   await env.SUBSCRIPTIONS.put(STATE_KEY, JSON.stringify(state));
 
@@ -262,16 +254,16 @@ async function checkTickets(env) {
   let body = "Провери актуалния статус в Армейския билетен радар.";
   if (state.status === 3 && state.onlyLastSeason === false) {
     title = "Билетите са в свободна продажба!";
-    body = "Потвърдено от tickets.cska.bg. Вече можеш да провериш наличностите.";
+    body = "Фенска информация. Вече можеш да провериш наличностите.";
   } else if (state.status === 3 && state.onlyLastSeason === true) {
     title = "Продажбата за абонати започна";
-    body = "Потвърдено от tickets.cska.bg. Провери условията за достъп.";
+    body = "Фенска информация. Провери условията за достъп.";
   } else if (state.status === 7) {
     title = "Статусът на билетите се промени";
-    body = "tickets.cska.bg отново показва „Очаквайте скоро“. Следи радара за нова информация.";
+    body = "Радарът показва „Очаквайте скоро“. Следи радара за нова информация.";
   } else {
     title = "Промяна в статуса на билетите";
-    body = "Системата на tickets.cska.bg отчита нов статус. Отвори радара за подробности.";
+    body = "Радарът отчита нов статус. Отвори радара за подробности.";
   }
   await sendToAll(env, { title, body, url: "https://todo7ov.github.io/armeyski-radar/" });
 }
@@ -307,7 +299,12 @@ export default {
           return json({ error: "Invalid push subscription" }, 400);
         }
         const id = await hashEndpoint(subscription.endpoint);
-        await env.SUBSCRIPTIONS.put("sub:" + id, JSON.stringify(subscription));
+        const {endpoint, keys:{auth,p256dh}} = subscription;
+        const old = await env.SUBSCRIPTIONS.get("sub:" + id, "json");
+        if (old && old.keys.auth !== auth) return json({error:"Subscription mismatch"},403);
+        const quizOptIn = subscription.quizOptIn === true ? new Date().toISOString() : null;
+        await env.SUBSCRIPTIONS.put("sub:" + id, JSON.stringify({endpoint,keys:{auth,p256dh},quizOptIn,updatedAt:new Date().toISOString()}));
+        if (!quizOptIn) await clearQuiz(env,id);
         return json({ ok: true });
       } catch (error) {
         return json({ error: String(error) }, 400);
@@ -320,6 +317,7 @@ export default {
         if (!body?.endpoint?.startsWith("https://")) return json({ error: "Invalid endpoint" }, 400);
         const id = await hashEndpoint(body.endpoint);
         await env.SUBSCRIPTIONS.delete("sub:" + id);
+        await clearQuiz(env,id);
         return json({ ok: true });
       } catch (error) {
         return json({ error: String(error) }, 400);
