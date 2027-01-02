@@ -1,8 +1,8 @@
 {
   "id": "/armeyski-radar/",
-  "name": "Армейски билетен радар",
-  "short_name": "Билетен радар",
-  "description": "Неофициален фенски радар за билетите за домакинските мачове на ЦСКА: статус на живо от tickets.cska.bg, известия при пускане на билети, прогноза, календар и цени.",
+  "name": "Армейски радар",
+  "short_name": "Армейски радар",
+  "description": "Независим фенски сайт за ЦСКА с мачове, новини и ежедневен куиз.",
   "lang": "bg",
   "dir": "ltr",
   "start_url": "/armeyski-radar/?source=app",
@@ -38,22 +38,6 @@
       "purpose": "maskable"
     }
   ],
-  "screenshots": [
-    {
-      "src": "screen-1.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Статус на билетите на живо"
-    },
-    {
-      "src": "screen-2.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Календар на мачовете"
-    }
-  ],
   "shortcuts": [
     {
       "name": "Армейски джаджи",
@@ -76,10 +60,6 @@
           "sizes": "192x192"
         }
       ]
-    },
-    {
-      "name": "Купи билет",
-      "url": "https://tickets.cska.bg/bg/"
     },
     {
       "name": "Стадионът",

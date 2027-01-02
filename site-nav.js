@@ -6,7 +6,7 @@
   window.addEventListener('pageshow', hideLegacyStrip);
  }
  const links=[
-  {href:"./",id:"home",label:"Билети",icon:'<path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v14" stroke-dasharray="2 2"/>'},
+  {href:"./",id:"home",label:"Начало",icon:'<path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3z"/>'},
   {href:"stadium.html?v=51",id:"stadium",label:"Стадионът",icon:'<ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="3"/><path d="M12 5v14"/>'},
   {href:"matchday.html?v=51",id:"matchday",label:"В деня на мача",icon:'<circle cx="12" cy="12" r="9"/><path d="m14.8 9.2-2 5.6-5.6 2 2-5.6 5.6-2Z"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/>'},
   {href:"news.html",id:"news",label:"Новини",icon:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4M16 15h.01"/>'},
@@ -23,7 +23,7 @@
  const nav=document.createElement("nav");nav.className="radar-site-nav";nav.setAttribute("aria-label","Основни раздели");
  links.forEach(item=>{
   const a=document.createElement("a");a.href=item.href;a.title=item.label;a.setAttribute("aria-label",item.label);
-  a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+item.icon+'</svg><span class="radar-sr">'+item.label+'</span>';
+  a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+item.icon+'</svg><span class="radar-sr">'+({stadium:'Стадион',matchday:'Мач',games:'Игри'}[item.id]||item.label)+'</span>';
   if(item.id===current)a.setAttribute("aria-current","page");
   nav.append(a);
  });
@@ -36,6 +36,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a|
   const info=document.createElement("div");
   info.style.cssText="position:relative;text-align:center;padding:20px 14px calc(35px + env(safe-area-inset-bottom));background:#100d10;color:#eee;font:14px/1.8 system-ui;overflow-wrap:anywhere";
   info.innerHTML='Независим фенски проект без връзка с ПФК ЦСКА София<br><a style="color:inherit" href="privacy.html">Поверителност</a> · <a style="color:inherit" href="terms.html">Условия и снимки</a> · <a style="color:inherit" href="mailto:alexandar.photography.bg@gmail.com">Контакт</a>';
+  document.querySelector(".radar-legal-links")?.remove();
   document.body.append(info);
   if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
   const sofia = new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Sofia",dateStyle:"short"});

@@ -1,46 +1,5 @@
 {
-  "status": 7,
-  "onlyLastSeason": null,
-  "occupancy": 0,
-  "sold": "Няма обявена бройка",
-  "estSold": 0,
-  "estLow": 0,
-  "estHigh": 0,
   "updated": "2026-12-21",
-  "checked": null,
-  "forecast": "Мачът е отложен. Прогноза за продажбите и посещаемостта ще има след обявяване на новата дата и достатъчно данни.",
-  "news": [
-    {
-      "d": "20.12",
-      "s": "Novsport",
-      "t": "ЦСКА започва зимна подготовка на 8 януари",
-      "u": "https://www.novsport.com/bg-futbol/qsno-e-koga-startira-cska"
-    },
-    {
-      "d": "18.12",
-      "s": "БНТ",
-      "t": "Цървена звезда или Гент чакат ЦСКА",
-      "u": "https://bntnews.bg/news/carvena-zvezda-ili-gent-chakat-cska-v-bitkata-za-osminafinalite-1428131news.html"
-    }
-  ],
-  "reports": [],
-  "match": {
-    "id": null,
-    "home": "Дунав",
-    "away": "ЦСКА София",
-    "comp": "Първа лига, 16-и кръг",
-    "kick": null,
-    "dateOnly": true,
-    "venue": "Градски стадион, Русе",
-    "gates": null,
-    "subs": null,
-    "free": null,
-    "announced": null,
-    "prices": [],
-    "summary": "Мачът е отложен от БФС заради зимните условия. Новата дата и часът предстои да бъдат обявени. Закупените билети важат за новата дата.",
-    "postponed": true,
-    "source": "https://fcdunav.bg/machat-dunav-cska-se-otlaga/"
-  },
   "fixtures": [
     {
       "d": "2026-10-15T19:45:00+03:00",
@@ -328,5 +287,12 @@
       "dateOnly": true,
       "note": "Предварителен кръг. Точната дата и час предстоят."
     }
-  ]
+  ],
+  "match": {
+    "home": "Дунав",
+    "away": "ЦСКА София",
+    "kick": null,
+    "gates": null,
+    "postponed": true
+  }
 }

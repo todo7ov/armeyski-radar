@@ -46,3 +46,10 @@ html.radar-skip-boot #radar-boot{display:none!important;visibility:hidden!import
 @media(prefers-reduced-motion:reduce){
  ::view-transition-old(root),::view-transition-new(root),::view-transition-group(root){animation:none!important}
 }
+
+.radar-site-shell{background:#101014f5!important;box-shadow:none!important;border-color:#ffffff20!important}
+.radar-site-nav a{width:auto;display:flex;justify-content:center;gap:7px;padding:0 12px;border:0;background:transparent;box-shadow:none;border-radius:12px}
+.radar-site-nav a[aria-current=page]{background:#922137;box-shadow:none}
+.radar-site-nav a[aria-current=page]::after{display:none}
+.radar-site-nav .radar-sr{position:static;width:auto;height:auto;clip:auto;margin:0;font:600 15px "Sofia Sans",sans-serif}
+@media(max-width:700px){.radar-site-nav{gap:1px}.radar-site-nav a{flex-direction:column;padding:0;gap:2px}.radar-site-nav a svg{width:20px;height:20px}.radar-site-nav .radar-sr{font-size:clamp(11px,3vw,13px)}}

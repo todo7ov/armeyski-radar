@@ -2,7 +2,7 @@
   "id": "/armeyski-radar/widgets-app",
   "name": "Армейски джаджи",
   "short_name": "Армейски джаджи",
-  "description": "Бърз начален екран с абонаментните карти, архивни снимки на стадиона и следващия мач на ЦСКА.",
+  "description": "Снимки и програма на ЦСКА",
   "lang": "bg",
   "start_url": "/armeyski-radar/widgets.html?source=home-screen",
   "scope": "/armeyski-radar/",

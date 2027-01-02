@@ -1,5 +1,5 @@
-// Армейски билетен радар: кеш + известия (Web Push), включително при затворено приложение.
-const CACHE = "radar-v54";
+// Армейски радар: кеш + известия (Web Push), включително при затворено приложение.
+const CACHE = "radar-v55";
 const NEW = "/armeyski-radar/";
 const SHELL = ["./","privacy.html","terms.html","fonts/sofia.css", "index.html", "stadium.html", "matchday.html", "manifest.webmanifest", "data.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "conductor.css", "assets/conductor-v2.png", "widget-feed.json", "fan-widgets.js", "quiz.html", "quiz-data.js", "quiz-series-2027.js", "news.html", "games.html", "site-nav.css", "site-nav.js", "radar-interactions.js", "stadium-gallery.css", "stadium-gallery.js", "news-feed.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(path => new Request(new URL(path, self.location.href), {cache: "reload"})))).then(() => self.skipWaiting())); });
@@ -27,7 +27,7 @@ self.addEventListener("fetch", e => {
         throw error;
       }
     }
-    const refreshable = /\.(?:css|js|html)$/.test(u.pathname) || u.pathname.endsWith("/");
+    const refreshable = /\.(?:css|js|html|webmanifest)$/.test(u.pathname) || u.pathname.endsWith("/");
     if (refreshable) {
       try {
         // Revalidate HTML, CSS and scripts even when a phone has a fresh HTTP cache entry.
@@ -53,8 +53,8 @@ self.addEventListener("fetch", e => {
 });
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {body: e.data && e.data.text()}; }
-  e.waitUntil(self.registration.showNotification(d.title || "Армейски билетен радар", {
-    body: d.body || "Ново от tickets.cska.bg", icon: "icon-192.png", badge: "icon-192.png",
+  e.waitUntil(self.registration.showNotification(d.title || "Армейски радар", {
+    body: d.body || "Ново от Армейски радар", icon: "icon-192.png", badge: "icon-192.png",
     tag: "radar-" + Date.now(), vibrate: [200, 100, 200, 100, 300], data: {url: d.url || "./"}
   }));
 });

@@ -51,14 +51,13 @@ main{max-width:760px;margin:0 auto;padding:24px 0 42px}.top{display:flex;justify
 </head>
 <body data-wait-data><div id="radar-boot" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-brand"><span class="boot-halo"></span><img src="icon-192.png" alt=""></div><div class="boot-title">АРМЕЙСКИ РАДАР</div><div class="boot-caption">Сканираме за армейски новини</div><div class="boot-scene"><div class="boot-ticket"><svg viewBox="0 0 72 44" fill="none" aria-hidden="true"><path d="M5 8a5 5 0 0 1 5-5h52a5 5 0 0 1 5 5v6a6 6 0 0 0 0 12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-6a6 6 0 0 0 0-12V8Z" fill="#c8102e" stroke="#ffb5c1" stroke-width="1.5"/><path d="M27 5v34" stroke="#fff9" stroke-width="1.5" stroke-dasharray="3 3"/><path d="m42 15 3 3 6-7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="boot-radar"><i></i></div></div><div class="boot-progress"><div class="boot-percent"><span>ЗАРЕЖДАНЕ</span><span id="radar-boot-percent">0%</span></div><div class="boot-progress-line"><i id="radar-boot-fill"></i></div></div></div></div>
 <main>
-<header class="top"><div class="brand">АРМЕЙСКИ РАДАР<small>Три бързи погледа към ЦСКА</small></div><div class="actions"><a class="btn" href="./">Към радара</a><button class="btn" id="install" type="button" hidden>Инсталирай джаджите</button><button class="btn primary" id="refresh" type="button">Обнови</button></div></header>
+<header class="top"><div class="brand">АРМЕЙСКИ РАДАР<small>Мачове и снимки на ЦСКА</small></div><div class="actions"><a class="btn" href="./">Към радара</a><button class="btn" id="install" type="button" hidden>Инсталирай джаджите</button><button class="btn primary" id="refresh" type="button">Обнови</button></div></header>
 <p class="intro">Информационен екран за началния екран на телефона. Добави страницата към началния екран от менюто на браузъра.</p>
 <div class="grid">
-<section class="card season" aria-labelledby="season-title"><div class="eyebrow">Сезон 2026/27</div><h2 id="season-title">Абонаментни карти</h2><div class="count" id="card-count">—</div><div class="sub" id="card-capacity">Зареждане на данните…</div><div class="meter"><i id="card-meter"></i></div><div class="meta"><span id="card-percent">—</span><span id="card-change">—</span></div><div class="source" id="card-source">Независима оценка, неофициална статистика.</div></section>
-<section class="card photo" aria-label="Галерия на старата Българска армия"><img decoding="async" id="stadium-photo" alt="Снимка от архива на стадион Българска армия" loading="lazy"><div class="counter" id="photo-count">Архив на Армията</div><div class="caption" id="photo-title">Старият стадион</div></section>
+<section class="card photo" aria-label="Галерия на старата Българска армия"><img decoding="async" id="stadium-photo" alt="Снимка от архива на стадион Българска армия" loading="lazy"><div class="counter" id="photo-count">Архив на Армията</div><a class="caption" id="photo-title" href="terms.html">Стадионът</a></section>
 <section class="card match" aria-labelledby="match-title"><div class="eyebrow">Календар на ЦСКА</div><h2 id="match-title">Следващ мач</h2><div class="matchrow"><div><div class="opponent" id="match-opponent">Зареждане…</div><div class="matchmeta" id="match-comp">Проверяваме програмата</div></div><div class="date" id="match-date">—</div></div><div class="matchmeta" id="match-venue"></div><div class="countdown hidden" id="countdown"><div class="unit"><b id="days">—</b><span>ДНИ</span></div><div class="unit"><b id="hours">—</b><span>ЧАСА</span></div><div class="unit"><b id="minutes">—</b><span>МИНУТИ</span></div><div class="unit"><b id="seconds">—</b><span>СЕКУНДИ</span></div></div><p class="status" id="match-note">Данните се обновяват автоматично.</p></section>
 </div>
-<section class="card" style="margin-top:14px"><h2>Добави на началния екран</h2><p class="sub"><strong>iPhone:</strong> отвори тази страница в Safari, натисни бутона за споделяне и избери „Добави към началния екран“.</p><p class="sub"><strong>Android:</strong> отвори менюто на браузъра и избери „Добавяне към началния екран“ или „Инсталиране“.</p><p class="source">Това е отделно инсталируемо PWA приложение с име „Армейски джаджи“, различно от основния Билетен радар. То се отваря самостоятелно от иконата на началния екран. Не е системна iOS WidgetKit джаджа; обновяването във фонов режим се контролира от телефона.</p></section>
+<section class="card" style="margin-top:14px"><h2>Добави на началния екран</h2><p class="sub"><strong>iPhone:</strong> отвори тази страница в Safari, натисни бутона за споделяне и избери „Добави към началния екран“.</p><p class="sub"><strong>Android:</strong> отвори менюто на браузъра и избери „Добавяне към началния екран“ или „Инсталиране“.</p><p class="source">Това е отделно инсталируемо PWA приложение с име „Армейски джаджи“, различно от основния Армейски радар. То се отваря самостоятелно от иконата на началния екран. Не е системна iOS WidgetKit джаджа; обновяването във фонов режим се контролира от телефона.</p></section>
 <p class="foot" id="updated">Данните се зареждат…</p>
 </main>
 <script>
@@ -75,22 +74,10 @@ main{max-width:760px;margin:0 auto;padding:24px 0 42px}.top{display:flex;justify
     if (!response.ok) throw new Error(path + ": HTTP " + response.status);
     return response.json();
   }
-  async function loadSeason() {
-    try {
-      const d = await json("season-cards.json");
-      const count = Number(d.count), capacity = Number(d.capacity);
-      $("card-count").textContent = Number.isFinite(count) ? count.toLocaleString("bg-BG") : "—";
-      $("card-capacity").textContent = capacity > 0 ? "от " + capacity.toLocaleString("bg-BG") + " карти" : "Брой карти";
-      const pct = Number.isFinite(Number(d.percentage)) ? Number(d.percentage) : (capacity > 0 ? count/capacity*100 : 0);
-      $("card-percent").textContent = pct.toLocaleString("bg-BG",{maximumFractionDigits:2}) + "% запълнен капацитет";
-      $("card-change").textContent = Number.isFinite(Number(d.changeToday)) ? (Number(d.changeToday) >= 0 ? "+" : "") + Number(d.changeToday).toLocaleString("bg-BG") + " днес" : "";
-      $("card-meter").style.width = Math.max(0,Math.min(100,pct)) + "%";
-      $("card-source").textContent = (d.source || "Източник") + " · " + (d.sourceUpdated || "последна актуализация") + (d.isOfficial === false ? " · неофициална оценка" : "");
-    } catch (e) { $("card-source").textContent = "Няма връзка с източника. Ще опитаме отново."; }
-  }
   function showPhoto() {
     if (!gallery.length) return;
     const item = gallery[photoIndex % gallery.length];
+    $("photo-title").href="terms.html#photo-"+item.id;
     $("stadium-photo").src = url(item.path);
     $("stadium-photo").alt = item.title || "Снимка от архива на стадиона";
     $("photo-title").textContent = item.title || "Старият стадион";
@@ -144,7 +131,7 @@ main{max-width:760px;margin:0 auto;padding:24px 0 42px}.top{display:flex;justify
   }
   async function refreshAll() {
     $("updated").textContent = "Обновяване…";
-    await Promise.all([loadSeason(),loadGallery(),loadMatch()]);
+    await Promise.all([loadGallery(),loadMatch()]);
     tick();
     $("updated").textContent = "Последна проверка: " + new Intl.DateTimeFormat("bg-BG",{hour:"2-digit",minute:"2-digit",day:"numeric",month:"short"}).format(new Date());
     window.dispatchEvent(new Event("radar:data-ready"));
