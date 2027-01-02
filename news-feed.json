@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T05:18:46.945230+00:00",
+  "updatedAt": "2027-01-02T06:08:17.460809+00:00",
   "items": [
     {
       "title": "ЦСКА отстъпи на Трабзонспор след обрат в първия мач от европейските турнири на новия стадион „Българска армия“ - БТА",
@@ -128,6 +128,15 @@
       "kind": "stadium"
     },
     {
+      "title": "ЦСКА осъществи изненадващ трансфер - Gong.bg",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMmo2N1BSWThCbVNLanVfVmZzM1pxcEhzLWR0WHFxVXJyRzNMTTFiZXlsMndmTGRhTXdiYmJ4bFFvU3JFTHNjMnJpOXdtZVo4TE9tb1YtNVZXdXg0U1NwRnJOS29haWRDQ21lc0VvN0NrMmxadm5XYzFCeUhtUndTVDE3WmNjaW9kdU1DRg?oc=5",
+      "date": "31.12.2026 08:17",
+      "published": "2026-12-31T06:17:00+00:00",
+      "source": "Gong.bg",
+      "description": "ЦСКА осъществи изненадващ трансфер Gong.bg",
+      "kind": "transfer"
+    },
+    {
       "title": "ЦСКА приема на новия си стадион Трабзонспор в Лигата на конференциите - БТА",
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ESmtaR3FST3dCbVRDRWdPQTBfbk9MN3Z4NTFQTVY3SnZ1MlVqcEFPZFA4N0hmUTZFeXBCRlFoVTBiekJzWllXQzNGVXRBQnM3YUJWNDVHbEI?oc=5",
       "date": "30.12.2026 16:36",
@@ -207,15 +216,6 @@
       "source": "БТА",
       "description": "От ЦСКА към феновете: Мечтата ни вече е реалност! БТА",
       "kind": "club"
-    },
-    {
-      "title": "Зимен трансферен прозорец 2027 в Първа лига - Локо София махна опитен играч! - Sportlive.bg",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPQzEyVTdqZ0ZsQmE1MklMYWVQVTk1T0l2SDJUOEl0MDdGc0FSNjBQbWV0cFRWQndqdWRMUEJlMkxNZUVmVDBQcEJWMFFJZVRiVXBsVEJwRXhSalB1OWdURGIxWkU1TjV5VHF6U1RIWER3VWdRYmhQbkNUSjE0MG81Vnl5eTdTQVJMQ3NYa3NkMlJUTEQtTERxQWg1UnNfbXhsVlNwaGkwN3p1LW5hNnVzdGJDajVzVHp0TVdBbEM1c3Q1MnhQZXZvSkJiTkpveUZ4cVJqMFBKSQ?oc=5",
-      "date": "26.12.2026 10:00",
-      "published": "2026-12-26T08:00:00+00:00",
-      "source": "Sportlive.bg",
-      "description": "Зимен трансферен прозорец 2027 в Първа лига - Локо София махна опитен играч! Sportlive.bg",
-      "kind": "transfer"
     }
   ]
 }
