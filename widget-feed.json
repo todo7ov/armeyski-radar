@@ -205,40 +205,49 @@
   ],
   "gallery": [
     {
-      "path": "assets/stadium/sector-a.jpg",
-      "title": "Сектор А · главна трибуна"
+      "path": "commons/8.jpg",
+      "title": "Армията · Biso",
+      "id": 8
     },
     {
-      "path": "assets/stadium/sector-v.jpg",
-      "title": "Сектор В · надпис ЦСКА"
+      "path": "commons/9.jpg",
+      "title": "Новият стадион · Biso",
+      "id": 9
     },
     {
-      "path": "assets/stadium/stands.jpg",
-      "title": "Сектор Б · южна трибуна"
+      "path": "commons/10.jpg",
+      "title": "Хореография · Nicksss93",
+      "id": 10
     },
     {
-      "path": "assets/stadium/aerial.jpg",
-      "title": "Стадионът отгоре"
+      "path": "commons/11.jpg",
+      "title": "Стадионът · Nicksss93",
+      "id": 11
     },
     {
-      "path": "assets/stadium/aerial-day.jpg",
-      "title": "Панорама от въздуха"
+      "path": "commons/12.jpg",
+      "title": "Фасадата · Nicksss93",
+      "id": 12
     },
     {
-      "path": "assets/stadium/facade.jpg",
-      "title": "Фасадата"
+      "path": "commons/13.jpg",
+      "title": "Сектор Г · Nicksss93",
+      "id": 13
     },
     {
-      "path": "assets/stadium/seats.jpg",
-      "title": "Седалките с надпис ЦСКА"
+      "path": "commons/15.jpg",
+      "title": "Скамейките · Biso",
+      "id": 15
     },
     {
-      "path": "assets/stadium/fans.jpg",
-      "title": "Публиката"
+      "path": "commons/7.jpg",
+      "title": "Трибуните · Nicksss93",
+      "id": 7
     },
     {
-      "path": "assets/stadium/choreo.jpg",
-      "title": "Хореография на трибуните"
+      "path": "commons/5.jpg",
+      "title": "Старият стадион · Nicksss93",
+      "id": 5
     }
   ]
 }

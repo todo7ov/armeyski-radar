@@ -286,7 +286,7 @@ main,section,header,footer{overflow-x:clip}
 .awaiting .stub .buy{background:linear-gradient(180deg,#e01a3a,#a50a20)}
 </style>
 <link rel="stylesheet" href="conductor.css?v=15">
-<script defer src="fan-widgets.js?v=12"></script>
+<script defer src="fan-widgets.js?v=13"></script>
 <style id="radar-page-transitions">
 @view-transition { navigation: auto; }
 ::view-transition-group(root) { animation-duration: .72s; }
@@ -363,9 +363,6 @@ main,section,header,footer{overflow-x:clip}
         <span class="livechip" id="livechip"><i></i><span id="livet">Справка</span></span>
         <span class="chip" id="clock">София, --:--</span><a class="chip" href="news.html" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer" aria-label="Отвори новините">Новини</a>
         <button class="sub" id="phone" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Добави на телефона</span></button>
-        <div style="width:100%;font-size:15px;line-height:1.55;color:white;background:#171318;padding:12px;border-radius:14px">По избор получаваш известия за билети и клубни новини. Cloudflare пази адреса и ключовете на абонамента до отписване. <a style="color:inherit;text-decoration:underline" href="privacy.html">Поверителност</a>
-<label style="display:block;margin-top:8px"><input type="checkbox" id="quizOpt"> Искам и напомняния за куиза в 10, 12, 14, 17 и 19 ч. Разрешавам датата на завършване да се пази до 48 часа за спиране на напомнянията и проверка на серията.</label></div>
-        <button class="sub" id="sub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="subt">Включи известия</span></button><button class="sub" id="testNotify" type="button">Тест на нотификациите</button><span id="notifyResult" role="status" aria-live="polite"></span>
         <button class="sub got" id="bought" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M9 12l2 2 4-4"/></svg><span id="boughtT">Купих си билет</span></button>
       </div>
     </div>
@@ -397,6 +394,10 @@ main,section,header,footer{overflow-x:clip}
     </article></div>
   </div>
 </header>
+<section id="notifications" style="position:relative;padding:16px;background:#100e10;color:white"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:760px;margin:auto"><h2 style="font-size:22px;margin:0">Известия</h2><div style="width:100%;font-size:15px;line-height:1.55;color:white;background:#171318;padding:12px;border-radius:14px">По избор получаваш известия за билети и клубни новини. Cloudflare пази адреса и ключовете на абонамента до отписване. <a style="color:inherit;text-decoration:underline" href="privacy.html">Поверителност</a>
+<label style="display:block;margin-top:8px"><input type="checkbox" id="quizOpt"> Искам и напомняния за куиза в 10, 12, 14, 17 и 19 ч. Разрешавам датата на завършване да се пази до 48 часа за спиране на напомнянията и проверка на серията.</label></div>
+        <button class="sub" id="sub" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span id="subt">Включи известия</span></button><button class="sub" id="testNotify" type="button">Тест на нотификациите</button><span id="notifyResult" role="status" aria-live="polite"></span>
+        </div></section>
 <div class="tri"></div>
 
 <main>
@@ -508,7 +509,7 @@ main,section,header,footer{overflow-x:clip}
     </div>
   </div>
 </section>
-<section class="band fan-section" id="fan-widget"><div class="wrap"><h2>Армейски изглед</h2><div class="fan-grid"><article class="glass card"><small>Днес от историята</small><p class="fan-fact" id="dailyFact">Зареждане на факта…</p><a id="factSource" hidden target="_blank" rel="noopener">Източник ↗</a></article><article class="glass card"><small>Посещаемост</small><p id="fanOccupancy">Зареждане…</p><div class="fan-track"><i id="fanFill"></i></div></article><article class="glass card fan-gallery"><small>Галерия „Армията“</small><img id="fanImage" alt="Снимка на стадиона" loading="lazy" decoding="async" hidden><div class="fan-controls"><button class="pill" id="fanPrev" aria-label="Предишна снимка">‹</button><span id="fanCaption"></span><button class="pill" id="fanNext" aria-label="Следваща снимка">›</button></div></article></div></div></section>
+<section class="band fan-section" id="fan-widget"><div class="wrap"><h2>Армейски изглед</h2><div class="fan-grid"><article class="glass card"><small>Днес от историята</small><p class="fan-fact" id="dailyFact">Зареждане на факта…</p><a id="factSource" hidden target="_blank" rel="noopener">Източник ↗</a></article><article class="glass card"><small>Посещаемост</small><p id="fanOccupancy">Зареждане…</p><div class="fan-track"><i id="fanFill"></i></div></article><article class="glass card fan-gallery"><small>Галерия „Армията“</small><img id="fanImage" alt="Снимка на стадиона" loading="lazy" decoding="async" hidden><div class="fan-controls"><button class="pill" id="fanPrev" aria-label="Предишна снимка">‹</button><a id="fanCaption" style="color:inherit" href="terms.html"></a><button class="pill" id="fanNext" aria-label="Следваща снимка">›</button></div></article></div></div></section>
 </main>
 <section class="band">
   <div class="wrap">

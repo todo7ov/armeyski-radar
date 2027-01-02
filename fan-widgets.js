@@ -2,7 +2,7 @@
  const el=id=>document.getElementById(id);
  if(!el("fan-widget"))return;
  let day=Math.floor(Date.now()/86400000),feed=null,gallery=[],index=0,latestData=null;
- function photo(){if(!gallery.length)return;const p=gallery[index];el("fanImage").src=p.path;el("fanImage").alt=p.title;el("fanImage").hidden=false;el("fanCaption").textContent=p.title;}
+ function photo(){if(!gallery.length)return;const p=gallery[index];el("fanImage").src=p.path;el("fanImage").alt=p.title;el("fanImage").hidden=false;el("fanCaption").textContent=p.title;el("fanCaption").href="terms.html#photo-"+p.id;}
  function daily(){
   if(!feed)return;
   const fact=feed.facts[day%feed.facts.length];el("dailyFact").textContent=fact.text;el("factSource").href=fact.source;el("factSource").hidden=false;
