@@ -130,8 +130,14 @@ body[data-radar-page] #top>.radar-photo-rotator{display:block!important;height:c
 body[data-radar-page] #top>.radar-photo-rotator:after{background:linear-gradient(180deg,#08090d44,#08090d55 32%,#08090dbb 70%,#08090d),linear-gradient(115deg,#aa002e55,transparent 58%)!important}
 body[data-radar-page] #top .wrap>.top{display:grid!important;place-items:center;justify-content:center;min-height:var(--sky);margin:0;padding:16px 0 0;text-align:center}
 #top .wrap>.top :is(p,.acts){display:none!important}
-body[data-radar-page] :is(#top .top,.hero) h1{margin:0;font:900 clamp(32px,10.3vw,90px)/1.12 'Sofia Sans Condensed',sans-serif;letter-spacing:-.025em;text-transform:uppercase;transform:skewX(-6deg);padding:0 .12em .08em;background:linear-gradient(175deg,#e1e9fa 5%,#fff 30%,#ffdfe6 44%,#a7b3c9 52%,#efffff 70%,#d1d9e8 90%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 4px #000b)}
-#top .top>div:first-child:after{content:'';display:block;margin:9px auto 0;width:58%;height:2px;background:linear-gradient(90deg,transparent,#e41a3c 35%,#ffd8db,#e41a3c 65%,transparent)}
+body[data-radar-page] :is(#top .top,.hero) h1{
+ margin:0 auto;
+ font:700 clamp(29px,8.5vw,64px)/1.08 'Sofia Sans',system-ui,sans-serif!important;
+ text-align:center;text-wrap:balance;letter-spacing:-.03em;
+ text-transform:none!important;color:#fff!important;background:none!important;
+ text-shadow:0 2px 6px #000b;transform:none!important;filter:none!important;
+}
+
 body[data-radar-page] #top .wrap>.tilt{padding-inline:clamp(10px,3vw,32px)!important}
 body[data-radar-page] #top .ticket{border-radius:22px;background:radial-gradient(ellipse at 0 0,#66152b55,transparent 65%),linear-gradient(145deg,#19161dea,#0e0e14 80%)!important;border-color:#ffffff30!important}
 body[data-radar-page] :is(main>.band,footer.band){background:transparent!important;border-block-color:transparent!important}
@@ -140,7 +146,7 @@ body[data-radar-page="home"]>main:before{content:"";position:absolute;inset:0;po
 body[data-radar-page="home"]>.tri{height:2px;opacity:.5;mask-image:linear-gradient(90deg,transparent,#000 46%,transparent)}
 
 
-@media(forced-colors:active){body[data-radar-page] :is(#top .top,.hero) h1{color:CanvasText;filter:none}}
+@media(forced-colors:active){body[data-radar-page] :is(#top .top,.hero) h1{color:CanvasText!important;text-shadow:none}}
 /* Fade the photo, keeping headings and controls at full opacity. */
 body[data-radar-page]:not([data-radar-page="home"]) :is(#top.hero,.hero){
  background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;
@@ -165,10 +171,15 @@ body[data-radar-page]:not([data-radar-page="home"]) :is(#top.hero,.hero,.band.ph
 }
 body[data-radar-page] #top.hero.ph+.tri{height:2px;opacity:.38;mask-image:linear-gradient(90deg,transparent,#000,transparent)}
 body[data-radar-page] #top.hero.ph .stat b{color:#ffacba!important}
-body[data-radar-page]:not([data-radar-page="home"]) :is(#top.hero,.hero) h1{
- font:900 clamp(32px,10.3vw,76px)/1.12 'Sofia Sans Condensed',sans-serif!important;
- text-wrap:balance;text-align:center;max-width:100%;margin-inline:auto;letter-spacing:-.025em;
-}
+
 body[data-radar-page] #top.hero.ph .wrap>.top{min-height:110px!important;align-content:center;padding-top:0!important}
 body[data-radar-page="games"] main .hero,body[data-radar-page="news"] header.hero{text-align:center}
 body[data-radar-page] .hero p{margin-inline:auto;color:#f5eef2!important;text-shadow:0 1px 5px #000}
+/* Keep the menu in flow as its height changes. */
+body:has(>.radar-site-shell){padding-top:env(safe-area-inset-top,0px)!important;overflow-x:clip}
+body>.radar-site-shell{position:sticky;top:env(safe-area-inset-top,0px);margin-bottom:10px}
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+@media(max-width:700px){
+ body:has(>.radar-site-shell){padding-top:calc(10px + env(safe-area-inset-top,0px))!important}
+ body>.radar-site-shell{top:calc(10px + env(safe-area-inset-top,0px));margin-inline:12px;left:auto;right:auto}
+}
