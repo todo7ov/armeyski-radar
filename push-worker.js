@@ -55,7 +55,47 @@ async function vapid(env) {
   };
 }
 
-async function sendToAll(env, message, campaignKey) {
+const quizPrompts = {
+  10: ["Добро утро, армейци! ☀️", "Днешните 10 въпроса за ЦСКА те чакат. Започни деня с куиза!"],
+  12: ["Обедна пауза за ЦСКА ⚽", "Колко от 10 ще познаеш днес? Провери знанията си в дневния куиз."],
+  14: ["Познаваш ли историята на ЦСКА?", "Провери какво помниш за любимия отбор в днешния куиз."],
+  17: ["Време за дневния куиз!", "Отвори куиза и виж дали ще направиш 10 от 10 преди вечерта."],
+  19: ["Остава време до полунощ 🌙", "Завърши дневния куиз за ЦСКА, преди да се сменят въпросите."]
+};
+
+function quizClock(time) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Sofia", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(time);
+  const {year, month, day, hour, minute} = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  const date = year + "-" + month + "-" + day;
+  const yesterday = new Date(Date.parse(date) - 86400000).toISOString().slice(0, 10);
+  return {date, yesterday, hour: Number(hour), minute: Number(minute)};
+}
+
+async function recordQuiz(request, env) {
+  const {endpoint, auth, day} = await request.json().catch(() => null) || {};
+  const {date, yesterday} = quizClock(Date.now());
+  if (typeof endpoint !== "string" || !endpoint.startsWith("https://") || !auth || (day !== date && day !== yesterday)) {
+    return json({error: "Invalid quiz completion"}, 400);
+  }
+  const id = await hashEndpoint(endpoint);
+  const sub = await env.SUBSCRIPTIONS.get("sub:" + id, "json");
+  if (!sub || sub.keys?.auth !== auth) return json({error: "Unknown subscription"}, 403);
+  await env.SUBSCRIPTIONS.put("quiz:" + day + ":" + id, "done", {expirationTtl: 172800});
+  return json({ok: true});
+}
+
+async function remindQuiz(env, time) {
+  const slot = quizClock(time);
+  const {date, hour, minute} = slot;
+  if (!quizPrompts[hour] || minute !== 0 || (date === "2027-01-02" && hour === 10)) return;
+  const [title, body] = quizPrompts[hour];
+  return sendToAll(env, {title, body, url: "https://todo7ov.github.io/armeyski-radar/quiz.html"}, "quiz:" + date + ":" + hour, slot);
+}
+
+async function sendToAll(env, message, campaignKey, slot) {
   const vapidKeys = await vapid(env);
   let cursor;
   let total = 0;
@@ -74,31 +114,44 @@ async function sendToAll(env, message, campaignKey) {
         skipped++;
         continue;
       }
+      let payload = message;
+      if (slot) {
+        const id = key.name.slice(4);
+        if (await env.SUBSCRIPTIONS.get("quiz:" + slot.date + ":" + id)) {
+          skipped++;
+          continue;
+        }
+        if (slot.hour >= 17 && await env.SUBSCRIPTIONS.get("quiz:" + slot.yesterday + ":" + id)) {
+          payload = slot.hour === 17
+            ? { ...message, title: "🔥 Продължи серията си!", body: "Вчера се справи. Завърши и днешния куиз, за да запазиш серията си." }
+            : { ...message, title: "🔥 Серията ти е в риск!", body: "Завърши куиза до полунощ, за да не изгубиш серията си." };
+        }
+      }
       const raw = await env.SUBSCRIPTIONS.get(key.name);
       if (!raw) continue;
       try {
         const subscription = JSON.parse(raw);
         const result = await WebPush.send({
           subscription,
-          payload: JSON.stringify(message),
+          payload: JSON.stringify(payload),
           vapid: vapidKeys,
-          ttl: 3600,
+          ttl: slot ? 900 : 3600,
           urgency: "high"
         });
         if (result.kind === "gone") {
           await env.SUBSCRIPTIONS.delete(key.name);
           removed++;
-          if (deliveryKey) await env.SUBSCRIPTIONS.put(deliveryKey, "gone");
+          if (deliveryKey && !slot) await env.SUBSCRIPTIONS.put(deliveryKey, "gone");
         } else {
           sent++;
-          if (deliveryKey) await env.SUBSCRIPTIONS.put(deliveryKey, new Date().toISOString());
+          if (deliveryKey) await env.SUBSCRIPTIONS.put(deliveryKey, new Date().toISOString(), slot ? {expirationTtl: 86400} : {});
         }
       } catch (error) {
         const status = Number(error?.status || error?.response?.status || 0);
         if (status === 404 || status === 410 || error?.name === "InvalidInputError") {
           await env.SUBSCRIPTIONS.delete(key.name);
           removed++;
-          if (deliveryKey) await env.SUBSCRIPTIONS.put(deliveryKey, "gone");
+          if (deliveryKey && !slot) await env.SUBSCRIPTIONS.put(deliveryKey, "gone");
         } else {
           failed++;
           console.error("Push send failed", status, String(error));
@@ -245,6 +298,8 @@ export default {
       }
     }
 
+    if (request.method === "POST" && url.pathname === "/quiz-complete") return recordQuiz(request, env);
+
     if (request.method === "POST" && url.pathname === "/subscribe") {
       try {
         const subscription = await request.json();
@@ -313,14 +368,10 @@ export default {
         body: "Фабрицио Романо съобщи за споразумението с Парма. Благодарим ти, Цварц, за головете, емоциите и всички моменти с червената фланелка! Успех в Италия!",
         url: "https://todo7ov.github.io/armeyski-radar/"
       }),
-      runCampaign(env, "campaign:daily-quiz-2027-01-02", {
-        title: "🔥 Запази серията си, армеецо!",
-        body: "Завърши днешния куиз за ЦСКА и добави още един ден към серията си!",
-        url: "https://todo7ov.github.io/armeyski-radar/quiz.html"
-      })
+      remindQuiz(env, controller.scheduledTime)
     ]).then(results => results.forEach((result, index) => {
       if (result.status === "rejected") console.error(
-        ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed", "Daily quiz campaign v3 failed", "Radar update campaign failed", "New Year campaign failed", "Joel Zwarts Parma campaign failed", "CSKA Zwarts 3m campaign failed", "Daily quiz 2027-01-02 failed"][index],
+        ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed", "Daily quiz campaign v3 failed", "Radar update campaign failed", "New Year campaign failed", "Joel Zwarts Parma campaign failed", "CSKA Zwarts 3m campaign failed", "Daily quiz reminder failed"][index],
         String(result.reason)
       );
     })));
