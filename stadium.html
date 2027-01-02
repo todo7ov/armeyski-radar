@@ -400,7 +400,27 @@ main,section,header,footer{overflow-x:clip}
 </style>
 <link rel="stylesheet" href="site-nav.css?v=home1">
 <link rel="stylesheet" href="stadium-gallery.css?v=rights1">
-</head>
+<style>
+#mapc{padding:10px;background:#15191c!important;color:white;min-width:0}
+#mapc .legend{color:#eee;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}
+#mapc .legend i{flex:none}
+#mapc .park{fill:#162c25}
+#mapc .tiny,#mapc .small-t{fill:white}
+#mapc .compass text{fill:#151515}
+#mapc .park-t{fill:#addbc5}
+#mapc .st.sel path:first-child{stroke:#ffe284;stroke-width:6}
+.plan-view{overflow:auto;border-radius:14px}
+.plan-view.zoom svg{min-width:720px}
+#mapc summary{cursor:pointer;padding:14px 6px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tools button,#armyOpen{font:700 16px "Sofia Sans",sans-serif;border:1px solid #ffffff36;color:white;background:#202025;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer}
+#armyOpen,.tools button[aria-pressed=true]{background:#ae1230}
+#armyOpen{margin-bottom:18px}
+#arena{background:#12161b;border-radius:18px;overflow:hidden;padding:10px;margin-bottom:22px;color:white}
+#arena canvas{display:block;width:100%;height:clamp(320px,55vh,620px);border-radius:12px;touch-action:none}
+#arena small{display:block;color:#ddd;padding:6px}
+#arena a{color:white;text-decoration:underline}
+</style></head>
 <body>
 <style>
 body[data-radar-page]:not([data-radar-page="home"]) #top.hero.ph > .radar-photo-rotator{--fade:linear-gradient(transparent 0%,#0004 min(5%,22px),#000c min(14%,60px),#000 min(24%,104px),#000e 44%,#0008 67%,#0002 88%,transparent 100%);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
@@ -433,11 +453,17 @@ body[data-radar-page]:not([data-radar-page="home"]) #top.hero.ph > .radar-photo-
 
 <section class="band" id="map">
   <div class="wrap">
+    <button id="armyOpen" aria-expanded="false" aria-controls="arena">Виж Армията · 3D</button>
+    <div hidden id="arena"><canvas aria-label="Интерактивен модел на Българска армия"></canvas>
+    <div class="tools"><button>Отвън</button><button>Отгоре</button><button>Терен</button><button>Без козирка</button><button aria-label="Завърти наляво">←</button><button aria-label="Завърти надясно">→</button><button aria-label="Приближи">+</button><button aria-label="Отдалечи">−</button></div>
+    <small id="arenaHint">Плъзни за завъртане. Авторска визуализация с приблизителни размери · <a href="https://armiyata360.com/aktualen/">Армията 360° ↗</a></small></div>
+    <script defer src="arena.js"></script>
     <h2 class="rv">Схема на стадиона</h2>
     <p class="small rv" style="margin:-6px 0 18px">Север е горе. Теренът е по дължина от Г към Б, там са вратите. Натисни трибуна, вход или знак, за да видиш подробности.</p>
     <div class="mapw">
       <div class="glass map rv l" id="mapc">
-<svg viewBox="0 0 720 880" role="group" aria-label="Подробна схема на стадион Българска армия">
+<div class="tools" id="planTools"><button data-sector="A">А</button><button data-sector="B">Б</button><button data-sector="V">В</button><button data-sector="G">Г</button><button id="zoomPlan">Увеличи</button></div>
+<div class="plan-view"><svg viewBox="0 0 720 880" role="group" aria-label="Подробна схема на стадион Българска армия">
 <defs>
 <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8f4e"/><stop offset=".5" stop-color="#28a65d"/><stop offset="1" stop-color="#1f8f4e"/></linearGradient>
 <pattern id="mow" width="10" height="48" patternUnits="userSpaceOnUse"><rect width="10" height="24" fill="rgba(255,255,255,.07)"/></pattern>
@@ -488,7 +514,7 @@ body[data-radar-page]:not([data-radar-page="home"]) #top.hero.ph > .radar-photo-
 <g class="en fac-i" data-e="fb1" tabindex="0" role="button" aria-label="Тоалетни и храна WC · 🍔"><rect x="280.0" y="739" width="100" height="26" rx="8" fill="#fff" stroke="#1d0b0d" stroke-width="1.5"/><text x="330" y="758" text-anchor="middle" class="wc-t">WC · 🍔</text></g>
 <g class="en fac-i" data-e="faw" tabindex="0" role="button" aria-label="Тоалетни и храна WC"><rect x="225.0" y="699" width="60" height="26" rx="8" fill="#fff" stroke="#1d0b0d" stroke-width="1.5"/><text x="255" y="718" text-anchor="middle" class="wc-t">WC</text></g>
 <g transform="translate(672 112)" class="compass"><circle r="26" fill="#fff" stroke="#1d0b0d" stroke-width="2"/><path d="M0 -20 L7 4 L0 0 L-7 4Z" fill="#c8102e"/><text y="20" text-anchor="middle" class="tiny">С</text></g>
-</svg>
+</svg></div><details><summary>Легенда и входове</summary>
         <div class="legend">
           <span><i style="background:#7a0a17">А</i>Главна трибуна</span>
           <span><i style="background:#e0606f">В</i>Източна трибуна</span>
@@ -502,7 +528,7 @@ body[data-radar-page]:not([data-radar-page="home"]) #top.hero.ph > .radar-photo-
           <span><i style="background:#fff;color:#1d0b0d;border:1px solid #1d0b0d">WC</i>Тоалетни (натисни за брой)</span><span><i style="background:#fff;border:1px solid #1d0b0d">🍔</i>Павилиони за храна</span>
           <span><i style="background:#fff;color:#c8102e;border:2px solid #c8102e;border-radius:99px">+</i>Подход за линейки</span>
           <span><i style="background:#1d0b0d;border:1px dashed #fff">T</i>Тунел за спешни коли</span>
-        </div>
+        </div></details>
       </div>
       <div class="glass panel rv r" id="panel" aria-live="polite"></div>
     </div>
@@ -684,6 +710,6 @@ document.querySelectorAll(".slides").forEach((box, j) => {
 </script>
 
 <script src="site-nav.js?v=home1"></script>
-<script src="stadium-gallery.js?v=rights1" defer></script>
+<script src="stadium-gallery.js?v=clean2" defer></script>
 </body>
 </html>

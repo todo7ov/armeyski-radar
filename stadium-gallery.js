@@ -40,18 +40,11 @@
   // Only transition between frames that have actually loaded.
   const frames = Array.from(layer.children);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const credit=document.createElement("a");
-  credit.style.cssText="position:absolute!important;inset:auto 12px 8px auto!important;z-index:5!important;background:#080808cc;color:white;font:12px/1.35 system-ui;padding:5px 8px;border-radius:8px;pointer-events:auto";
-  host.append(credit);
-  const authors=["dimnikolov","Wiöldcard","Wiöldcard","dimnikolov","Nicksss93","Olos88","Nicksss93","Biso","Biso","Nicksss93","Nicksss93","Nicksss93","Nicksss93","Inot","Biso"];
   let current;
   function show(frame) {
    frame.style.setProperty('opacity','1','important');
    if(current) current.style.setProperty('opacity','0','important');
    current = frame;
-   const id=Number(frame.getAttribute("src").match(/\d+/)[0]);
-   credit.href="terms.html#photo-"+id;
-   credit.textContent="Снимка · "+authors[id-1]+" ↗";
   }
   for(const frame of frames){
    frame.style.setProperty('animation','none','important');
