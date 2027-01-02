@@ -1,11 +1,6 @@
 import * as WebPush from "@portable/web-push";
 
 const SITE_ORIGIN = "https://todo7ov.github.io";
-const DATA_URL = "https://todo7ov.github.io/armeyski-radar/data.json";
-const SEASON_CARDS_URL = "https://todo7ov.github.io/armeyski-radar/season-cards.json";
-const STATE_KEY = "ticket-status-v1";
-const SEASON_STATE_KEY = "season-card-threshold-v1";
-
 function json(data, status=200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -96,7 +91,7 @@ async function remindQuiz(env, time) {
   const {date, hour, minute} = slot;
   if (!quizPrompts[hour] || minute !== 0 || (date === "2027-01-02" && hour === 10)) return;
   const [title, body] = quizPrompts[hour];
-  return sendToAll(env, {title, body, url: "https://todo7ov.github.io/armeyski-radar/quiz.html"}, "quiz:" + date + ":" + hour, slot);
+  return sendToAll(env, {title, body, url: "https://todo7ov.github.io/armeyski-radar/games.html#daily-quiz"}, "quiz:" + date + ":" + hour, slot);
 }
 
 async function sendToAll(env, message, campaignKey, slot) {
@@ -187,87 +182,6 @@ async function runCampaign(env, campaignKey, message) {
 }
 
 
-async function checkSeasonCards(env) {
-  const response = await fetch(SEASON_CARDS_URL, { cf: { cacheTtl: 0, cacheEverything: false } });
-  if (!response.ok) throw new Error("Cannot read season card data: " + response.status);
-  const data = await response.json();
-  const count = Number(data?.count);
-  if (!Number.isFinite(count) || count < 0) throw new Error("Invalid season card count");
-  const previous = await env.SUBSCRIPTIONS.get(SEASON_STATE_KEY, "json");
-  const previousLevel = Number.isFinite(previous?.lastNotifiedLevel)
-    ? previous.lastNotifiedLevel
-    : Math.floor(Number(previous?.count || count) / 500);
-  if (!previous) {
-    await env.SUBSCRIPTIONS.put(SEASON_STATE_KEY, JSON.stringify({
-      count,
-      lastNotifiedLevel: Math.floor(count / 500),
-      checkedAt: new Date().toISOString()
-    }));
-    console.log("Season card threshold baseline stored", count);
-    return;
-  }
-  const currentLevel = Math.floor(count / 500);
-  const crossed = [];
-  for (let level = Math.max(previousLevel + 1, 32); level <= currentLevel; level++) crossed.push(level * 500);
-  if (crossed.length) {
-    const last = crossed[crossed.length - 1];
-    await sendToAll(env, {
-      title: "Ново ниво при абонаментните карти!",
-      body: "Независимата оценка премина " + last.toLocaleString("bg-BG") +
-        " карти за сезон 2026/27. Следващото важно ниво е " +
-        (last + 500).toLocaleString("bg-BG") + ".",
-      url: "https://todo7ov.github.io/armeyski-radar/"
-    });
-    console.log("Season card threshold crossed", crossed);
-  }
-  await env.SUBSCRIPTIONS.put(SEASON_STATE_KEY, JSON.stringify({
-    count,
-    lastNotifiedLevel: Math.max(previousLevel, currentLevel),
-    checkedAt: new Date().toISOString()
-  }));
-}
-
-async function checkTickets(env) {
-  const dataResponse = await fetch(DATA_URL, { cf: { cacheTtl: 0, cacheEverything: false } });
-  if (!dataResponse.ok) throw new Error("Cannot read radar data: " + dataResponse.status);
-  const data = await dataResponse.json();
-  const eventId = data?.match?.id;
-  if (!eventId) {
-    console.log("No active match ID in data.json; waiting for the next match.");
-    return;
-  }
-
-  // Only editorial updates, never query the ticket platform.
-  if (!data.checked || !Number.isInteger(data.status)) return;
-  const state = {eventId,status:data.status,onlyLastSeason:data.onlyLastSeason,checkedAt:data.checked};
-  const previous = await env.SUBSCRIPTIONS.get(STATE_KEY, "json");
-  await env.SUBSCRIPTIONS.put(STATE_KEY, JSON.stringify(state));
-
-  // Establish a baseline on first run; do not send a misleading first notification.
-  if (!previous || previous.eventId !== state.eventId) {
-    console.log("Ticket status baseline stored", state);
-    return;
-  }
-  if (previous.status === state.status && previous.onlyLastSeason === state.onlyLastSeason) return;
-
-  let title = "Промяна в продажбата на билети";
-  let body = "Провери актуалния статус в Армейския билетен радар.";
-  if (state.status === 3 && state.onlyLastSeason === false) {
-    title = "Билетите са в свободна продажба!";
-    body = "Фенска информация. Вече можеш да провериш наличностите.";
-  } else if (state.status === 3 && state.onlyLastSeason === true) {
-    title = "Продажбата за абонати започна";
-    body = "Фенска информация. Провери условията за достъп.";
-  } else if (state.status === 7) {
-    title = "Статусът на билетите се промени";
-    body = "Радарът показва „Очаквайте скоро“. Следи радара за нова информация.";
-  } else {
-    title = "Промяна в статуса на билетите";
-    body = "Радарът отчита нов статус. Отвори радара за подробности.";
-  }
-  await sendToAll(env, { title, body, url: "https://todo7ov.github.io/armeyski-radar/" });
-}
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -328,50 +242,6 @@ export default {
   },
 
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(Promise.allSettled([
-      checkTickets(env),
-      checkSeasonCards(env),
-      runCampaign(env, "campaign:daily-quiz-2026-12-30-v2", {
-        title: "Време е за дневния куиз!",
-        body: "Провери знанията си за ЦСКА и запази своя streak.",
-        url: "https://todo7ov.github.io/armeyski-radar/quiz.html"
-      }),
-      runCampaign(env, "campaign:season-cards-2026-12-30-v2", {
-        title: "Виж абонаментните карти!",
-        body: "Провери актуалната информация за абонаментните карти за сезон 2026/27 в Армейския радар.",
-        url: "https://todo7ov.github.io/armeyski-radar/season-cards.html"
-      }),
-      runCampaign(env, "campaign:daily-quiz-2026-12-30-v3", {
-        title: "Време е за дневния куиз!",
-        body: "Изиграй днешния куиз за ЦСКА и продължи своя streak!",
-        url: "https://todo7ov.github.io/armeyski-radar/quiz.html"
-      }),
-      runCampaign(env, "campaign:radar-update-2026-12-30-v3", {
-        title: "Ново известие от Армейския радар",
-        body: "Отвори радара и провери последната актуална информация за ЦСКА.",
-        url: "https://todo7ov.github.io/armeyski-radar/"
-      }),
-      runCampaign(env, "campaign:new-year-2027-v1", {
-        title: "Честита Нова година, армейци!",
-        body: "Нека 2027 г. бъде червена и успешна! Започни годината с дневния куиз за ЦСКА и продължи своя streak!",
-        url: "https://todo7ov.github.io/armeyski-radar/quiz.html"
-      }),
-      runCampaign(env, "campaign:joel-zwarts-parma-2027-v1", {
-        title: "ФАБРИЦИО РОМАНО: ЖОЕЛ ЦВАРЦ В ПАРМА!",
-        body: "Благодарим ти, Цварц, за головете, емоциите и всички незабравими моменти с червената фланелка! Успех в Италия!",
-        url: "https://todo7ov.github.io/armeyski-radar/"
-      }),
-      runCampaign(env, "campaign:cska-sells-zwarts-3m-2027-v1", {
-        title: "ЦСКА ПРОДАВА ЦВАРЦ ЗА 3 МЛН. ЕВРО!",
-        body: "Фабрицио Романо съобщи за споразумението с Парма. Благодарим ти, Цварц, за головете, емоциите и всички моменти с червената фланелка! Успех в Италия!",
-        url: "https://todo7ov.github.io/armeyski-radar/"
-      }),
-      remindQuiz(env, controller.scheduledTime)
-    ]).then(results => results.forEach((result, index) => {
-      if (result.status === "rejected") console.error(
-        ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed", "Daily quiz campaign v3 failed", "Radar update campaign failed", "New Year campaign failed", "Joel Zwarts Parma campaign failed", "CSKA Zwarts 3m campaign failed", "Daily quiz reminder failed"][index],
-        String(result.reason)
-      );
-    })));
+    ctx.waitUntil(remindQuiz(env,controller.scheduledTime));
   }
 };
