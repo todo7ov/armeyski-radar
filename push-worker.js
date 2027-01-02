@@ -312,10 +312,15 @@ export default {
         title: "ЦСКА ПРОДАВА ЦВАРЦ ЗА 3 МЛН. ЕВРО!",
         body: "Фабрицио Романо съобщи за споразумението с Парма. Благодарим ти, Цварц, за головете, емоциите и всички моменти с червената фланелка! Успех в Италия!",
         url: "https://todo7ov.github.io/armeyski-radar/"
+      }),
+      runCampaign(env, "campaign:daily-quiz-2027-01-02", {
+        title: "🔥 Запази серията си, армеецо!",
+        body: "Завърши днешния куиз за ЦСКА и добави още един ден към серията си!",
+        url: "https://todo7ov.github.io/armeyski-radar/quiz.html"
       })
     ]).then(results => results.forEach((result, index) => {
       if (result.status === "rejected") console.error(
-        ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed", "Daily quiz campaign v3 failed", "Radar update campaign failed", "New Year campaign failed", "Joel Zwarts Parma campaign failed", "CSKA Zwarts 3m campaign failed"][index],
+        ["Ticket check failed", "Season card check failed", "Games campaign failed", "Second season cards campaign failed", "Daily quiz campaign v3 failed", "Radar update campaign failed", "New Year campaign failed", "Joel Zwarts Parma campaign failed", "CSKA Zwarts 3m campaign failed", "Daily quiz 2027-01-02 failed"][index],
         String(result.reason)
       );
     })));
